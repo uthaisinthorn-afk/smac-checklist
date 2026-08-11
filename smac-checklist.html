@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>ตรวจวัดห้องแรงดันพิเศษ (SMAC)</title>
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+<style>
+  :root{
+    --navy:#0e2a3d; --teal:#0f7a72; --green:#1c9c63; --amber:#c9821a; --red:#c0392b;
+    --line:#e4e4e0; --muted:#6b7178; --bg:#f6f6f2;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:"Sarabun","Tahoma",sans-serif;background:var(--bg);color:var(--navy);}
+  .topbar{background:var(--navy);color:#fff;padding:16px 18px;}
+  .topbar h1{font-size:16px;margin:0 0 2px;}
+  .topbar .sub{font-size:12px;opacity:.7;}
+  .wrap{max-width:560px;margin:0 auto;padding:16px;padding-bottom:110px;}
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px;}
+  .scan-btn{width:100%;background:var(--teal);color:#fff;border:none;border-radius:12px;padding:14px;font-size:15px;font-weight:700;cursor:pointer;margin-bottom:10px;}
+  input[type="text"],select,textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font-size:14.5px;font-family:inherit;}
+  textarea{min-height:60px;resize:vertical;}
+  label{display:block;font-size:13px;font-weight:700;margin-bottom:6px;margin-top:12px;}
+  label:first-child{margin-top:0;}
+  .item-list{margin-top:10px;max-height:280px;overflow:auto;}
+  .item-row{display:flex;justify-content:space-between;align-items:center;padding:10px 4px;border-bottom:1px solid var(--line);cursor:pointer;}
+  .item-row:last-child{border-bottom:none;}
+  .item-row .name{font-weight:700;font-size:13.5px;}
+  .item-row .meta{font-size:11.5px;color:var(--muted);}
+  .back-link{display:inline-block;margin-bottom:12px;color:var(--muted);font-size:13px;text-decoration:none;cursor:pointer;}
+  .room-title{font-size:17px;font-weight:700;margin:0 0 2px;}
+  .room-sub{font-size:12.5px;color:var(--muted);margin-bottom:14px;}
+
+  .reading-row{display:flex;align-items:center;gap:10px;margin-bottom:4px;padding:8px 0;border-bottom:1px solid var(--line);}
+  .reading-row:last-child{border-bottom:none;}
+  .reading-row .rinfo{flex:1;min-width:0;}
+  .reading-row .rtitle{font-size:13px;font-weight:700;}
+  .reading-row .rrange{font-size:11px;color:var(--muted);}
+  .reading-row input{width:100px;flex-shrink:0;text-align:right;}
+  .reading-row .runit{width:36px;flex-shrink:0;font-size:11.5px;color:var(--muted);}
+
+  .toggle-pair{display:flex;gap:8px;margin-bottom:4px;}
+  .tbtn{flex:1;padding:12px 8px;border-radius:8px;border:2px solid var(--line);background:#fff;color:var(--muted);font-size:13.5px;font-weight:800;cursor:pointer;}
+  .tbtn.ok.active{background:#e3f6ea;border-color:var(--green);color:var(--green);}
+  .tbtn.bad.active{background:#fdeceb;border-color:var(--red);color:var(--red);}
+
+  .footer-bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:12px 16px;}
+  .footer-bar .inner{max-width:560px;margin:0 auto;}
+  .submit-btn{width:100%;background:var(--green);color:#fff;border:none;border-radius:12px;padding:14px;font-size:15px;font-weight:700;cursor:pointer;}
+
+  .qr-overlay{position:fixed;inset:0;background:#000;display:none;flex-direction:column;z-index:50;}
+  .qr-overlay.show{display:flex;}
+  .qr-overlay video{flex:1;width:100%;object-fit:cover;}
+  .qr-overlay .scanHint{color:#fff;text-align:center;padding:14px;font-size:13.5px;}
+  .qr-overlay .closeBtn{position:absolute;top:14px;right:14px;background:rgba(255,255,255,.15);color:#fff;border:none;border-radius:50%;width:38px;height:38px;font-size:18px;cursor:pointer;}
+  .qr-guide{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(65vw,280px);height:min(65vw,280px);border:3px solid #3fd38a;border-radius:16px;box-shadow:0 0 0 2000px rgba(0,0,0,.35);pointer-events:none;}
+
+  .toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:11px 20px;border-radius:999px;font-size:13.5px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:60;}
+  .toast.show{opacity:1;}
+  .toast.err{background:var(--red);}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <h1>🏥 ตรวจวัดห้องแรงดันพิเศษ (SMAC)</h1>
+  <div class="sub">สแกน QR หน้าห้องเพื่อเริ่มตรวจ</div>
+</div>
+
+<div class="wrap" id="app"></div>
+
+<div class="qr-overlay" id="qrOverlay">
+  <button class="closeBtn" id="qrCloseBtn">✕</button>
+  <video id="qrVideo" playsinline muted></video>
+  <div class="qr-guide"></div>
+  <div class="scanHint" id="qrHint">ส่องกล้องไปที่ QR code หน้าห้อง</div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const CONFIG = {
+  GAS_URL: "" // <-- ใส่ URL ของ Apps Script Web app หลัง deploy ตรงนี้
+};
+
+let rooms = [];
+let staffList = [];
+let currentRoom = null;
+
+function showToast(msg, kind){
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.className = "toast show" + (kind==="err" ? " err" : "");
+  setTimeout(()=> el.classList.remove("show"), 2600);
+}
+
+const params = new URLSearchParams(location.search);
+const idParam = params.get("id");
+
+async function init(){
+  if (!CONFIG.GAS_URL){ document.getElementById("app").innerHTML = "<div class='card'>⚠️ ยังไม่ได้ตั้งค่า GAS_URL ในไฟล์นี้</div>"; return; }
+  document.getElementById("app").innerHTML = "<div class='card'>⏳ กำลังโหลดข้อมูล...</div>";
+  try{
+    const [roomsResp, staffResp] = await Promise.all([
+      fetch(CONFIG.GAS_URL + "?action=rooms"),
+      fetch(CONFIG.GAS_URL + "?action=staff")
+    ]);
+    rooms = await roomsResp.json();
+    try{ staffList = await staffResp.json(); }catch(e){ staffList = []; }
+
+    if (idParam && rooms.some(r=>r.id===idParam)){
+      openRoom(idParam);
+    } else {
+      renderPicker();
+    }
+  }catch(e){
+    document.getElementById("app").innerHTML = "<div class='card'>เชื่อมต่อไม่สำเร็จ ลองรีเฟรชอีกครั้ง</div>";
+  }
+}
+
+function renderPicker(){
+  const app = document.getElementById("app");
+  app.innerHTML = `
+    <div class="card">
+      <button class="scan-btn" id="scanBtn">📷 สแกน QR เพื่อเลือกห้อง</button>
+      <input type="text" id="searchBox" placeholder="พิมพ์ชื่อห้อง/หมายเลข/ชั้น...">
+      <div class="item-list" id="itemList"></div>
+    </div>
+  `;
+  document.getElementById("scanBtn").addEventListener("click", startQrScan);
+  const listEl = document.getElementById("itemList");
+  function renderList(list){
+    listEl.innerHTML = list.map(r => `
+      <div class="item-row" data-id="${r.id}">
+        <div>
+          <div class="name">${r.name}</div>
+          <div class="meta">${r.code} · ชั้น ${r.floor}</div>
+        </div>
+      </div>
+    `).join("");
+    listEl.querySelectorAll(".item-row").forEach(el=>{
+      el.addEventListener("click", ()=> openRoom(el.getAttribute("data-id")));
+    });
+  }
+  renderList(rooms);
+  document.getElementById("searchBox").addEventListener("input", (e)=>{
+    const q = e.target.value.trim().toLowerCase();
+    renderList(q ? rooms.filter(r => r.name.toLowerCase().includes(q) || r.code.toLowerCase().includes(q) || r.floor.toLowerCase().includes(q)) : rooms);
+  });
+}
+
+async function openRoom(id){
+  currentRoom = rooms.find(r=>r.id===id);
+  if (!currentRoom){ showToast("ไม่พบห้องรหัส " + id + " ในระบบ", "err"); return; }
+  history.replaceState(null, "", "?id="+encodeURIComponent(id));
+  renderForm();
+}
+
+function fieldRow(key, title, sign, target, unit){
+  if (target === "N/A" || target === "ไม่มีห้อง"){
+    return ""; // ห้องนี้ไม่มีจุดวัดนี้ (เช่น ห้องน้ำในบางห้อง) — ไม่ต้องแสดงช่องกรอก
+  }
+  return `
+    <div class="reading-row">
+      <div class="rinfo">
+        <div class="rtitle">${title} (${sign})</div>
+        <div class="rrange">เกณฑ์: ${target}</div>
+      </div>
+      <input type="text" id="read_${key}" inputmode="decimal">
+      <div class="runit">${unit}</div>
+    </div>
+  `;
+}
+
+function renderForm(){
+  const app = document.getElementById("app");
+  const r = currentRoom;
+  const lastInspector = localStorage.getItem("smac_last_inspector") || "";
+
+  app.innerHTML = `
+    <a class="back-link" id="backLink">← เลือกห้องอื่น</a>
+    <div class="card">
+      <div class="room-title">${r.name}</div>
+      <div class="room-sub">${r.code} · ชั้น ${r.floor}</div>
+
+      ${fieldRow("antilock","ANTI LOCK", r.antilockSign, r.antilockTarget, "Pa")}
+      ${fieldRow("patient","ห้องพัก/ห้องผ่าตัด", r.patientSign, r.patientTarget, "Pa")}
+      ${fieldRow("bathroom","ห้องน้ำ", r.bathroomSign, r.bathroomTarget, "Pa")}
+      <div class="reading-row">
+        <div class="rinfo"><div class="rtitle">อุณหภูมิ</div><div class="rrange">เกณฑ์: ${r.tempTarget}</div></div>
+        <input type="text" id="read_temp" inputmode="decimal">
+        <div class="runit">°C</div>
+      </div>
+      <div class="reading-row">
+        <div class="rinfo"><div class="rtitle">ความชื้น</div><div class="rrange">เกณฑ์: ${r.rhTarget}</div></div>
+        <input type="text" id="read_rh" inputmode="decimal">
+        <div class="runit">%RH</div>
+      </div>
+
+      <label style="margin-top:16px;">สถานะโดยรวม</label>
+      <div class="toggle-pair" id="tp_overall">
+        <button type="button" class="tbtn ok" data-val="ผ่านเกณฑ์">✅ ผ่านเกณฑ์</button>
+        <button type="button" class="tbtn bad" data-val="ไม่ผ่านเกณฑ์">⚠️ ไม่ผ่านเกณฑ์</button>
+      </div>
+
+      <div id="problemSection" style="display:none;">
+        <label>ปัญหาที่พบ</label>
+        <textarea id="problemInput" placeholder="ระบุปัญหาที่พบ..."></textarea>
+      </div>
+
+      <label>หมายเหตุ (ถ้ามี)</label>
+      <textarea id="remarkInput" placeholder="รายละเอียดเพิ่มเติม..."></textarea>
+
+      <label>วันที่เปลี่ยนฟิลเตอร์ล่าสุด (ถ้ามี)</label>
+      <input type="text" id="filterInput" placeholder="เช่น 1/8/2569">
+
+      <label>ผู้ตรวจ</label>
+      <select id="inspectorSelect">
+        <option value="">-- เลือกผู้ตรวจ --</option>
+        ${staffList.map(n => `<option value="${n}" ${n===lastInspector?"selected":""}>${n}</option>`).join("")}
+        <option value="__other__">อื่นๆ (พิมพ์ชื่อเอง)</option>
+      </select>
+      <input type="text" id="inspectorOther" placeholder="พิมพ์ชื่อผู้ตรวจ" style="display:none;margin-top:8px;">
+    </div>
+
+    <div class="footer-bar">
+      <div class="inner">
+        <button class="submit-btn" id="submitBtn">📤 บันทึกผลตรวจ</button>
+      </div>
+    </div>
+  `;
+  document.getElementById("backLink").addEventListener("click", ()=>{ location.href = location.pathname; });
+  document.getElementById("inspectorSelect").addEventListener("change", (e)=>{
+    document.getElementById("inspectorOther").style.display = (e.target.value === "__other__") ? "block" : "none";
+  });
+
+  let overall = null;
+  document.querySelectorAll(".tbtn").forEach(btn=>{
+    btn.addEventListener("click", ()=>{
+      overall = btn.getAttribute("data-val");
+      document.querySelectorAll(".tbtn").forEach(b=>b.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById("problemSection").style.display = (overall === "ไม่ผ่านเกณฑ์") ? "block" : "none";
+    });
+  });
+
+  document.getElementById("submitBtn").addEventListener("click", ()=> onSubmit(()=>overall));
+}
+
+async function onSubmit(getOverall){
+  const overall = getOverall();
+  if (!overall){ showToast("กรุณาเลือกสถานะโดยรวม", "err"); return; }
+
+  const selectEl = document.getElementById("inspectorSelect");
+  const inspector = selectEl.value === "__other__" ? document.getElementById("inspectorOther").value.trim() : selectEl.value;
+  if (!inspector){ showToast("กรุณาระบุชื่อผู้ตรวจ", "err"); return; }
+
+  let problem = "";
+  if (overall === "ไม่ผ่านเกณฑ์"){
+    problem = document.getElementById("problemInput").value.trim();
+    if (!problem){ showToast("กรุณาระบุปัญหาที่พบ", "err"); return; }
+  }
+  localStorage.setItem("smac_last_inspector", inspector);
+
+  const getVal = id => { const el = document.getElementById(id); return el ? el.value.trim() : ""; };
+
+  const payload = {
+    action: "submit_reading", roomId: currentRoom.id,
+    antilock: getVal("read_antilock"), patient: getVal("read_patient"), bathroom: getVal("read_bathroom"),
+    temp: getVal("read_temp"), rh: getVal("read_rh"),
+    overall, problem, remark: document.getElementById("remarkInput").value.trim(),
+    filterChanged: document.getElementById("filterInput").value.trim(),
+    inspector
+  };
+
+  const btn = document.getElementById("submitBtn");
+  btn.disabled = true; btn.textContent = "กำลังบันทึก...";
+  try{
+    const resp = await fetch(CONFIG.GAS_URL, { method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body: JSON.stringify(payload) });
+    const data = await resp.json();
+    if (data.status === "ok"){
+      showToast("บันทึกผลตรวจสำเร็จ", "ok");
+      setTimeout(()=>{ location.href = location.pathname; }, 1200);
+    } else {
+      showToast(data.message || "เกิดข้อผิดพลาด", "err");
+      btn.disabled = false; btn.textContent = "📤 บันทึกผลตรวจ";
+    }
+  }catch(e){
+    showToast("เชื่อมต่อไม่สำเร็จ ลองใหม่อีกครั้ง", "err");
+    btn.disabled = false; btn.textContent = "📤 บันทึกผลตรวจ";
+  }
+}
+
+// ---------- QR scanner ----------
+let qrStream = null;
+let qrRAF = null;
+async function startQrScan(){
+  const overlay = document.getElementById("qrOverlay");
+  const video = document.getElementById("qrVideo");
+  const hint = document.getElementById("qrHint");
+  overlay.classList.add("show");
+  try{
+    qrStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
+    video.srcObject = qrStream;
+    await video.play();
+    hint.textContent = "ส่องกล้องไปที่ QR code หน้าห้อง";
+    scanFrame();
+  }catch(e){
+    hint.textContent = "เปิดกล้องไม่สำเร็จ — ตรวจสอบสิทธิ์การใช้กล้อง";
+  }
+}
+function stopQrScan(){
+  if (qrRAF) cancelAnimationFrame(qrRAF);
+  if (qrStream) qrStream.getTracks().forEach(t=>t.stop());
+  qrStream = null;
+  document.getElementById("qrOverlay").classList.remove("show");
+}
+function scanFrame(){
+  if (!qrStream) return;
+  const video = document.getElementById("qrVideo");
+  if (!video.videoWidth){ qrRAF = requestAnimationFrame(scanFrame); return; }
+  if (typeof jsQR !== "function"){
+    document.getElementById("qrHint").textContent = "⚠️ โหลดตัวอ่าน QR ไม่สำเร็จ (เช็คอินเทอร์เน็ต) ลองรีเฟรชหน้าเว็บ";
+    return;
+  }
+  try{
+    const canvas = document.createElement("canvas");
+    canvas.width = video.videoWidth; canvas.height = video.videoHeight;
+    const ctx = canvas.getContext("2d");
+    ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+    const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+    const code = jsQR(imageData.data, imageData.width, imageData.height, { inversionAttempts:"dontInvert" });
+    if (code && code.data){ handleQrDecoded(code.data); return; }
+  }catch(err){ console.error(err); }
+  qrRAF = requestAnimationFrame(scanFrame);
+}
+function handleQrDecoded(text){
+  let id = null;
+  try{ const url = new URL(text); id = url.searchParams.get("id"); }catch(e){ id = text.trim(); }
+  stopQrScan();
+  if (id && rooms.some(r=>r.id===id)){
+    openRoom(id);
+  } else {
+    showToast("QR นี้ไม่ตรงกับห้องในระบบ", "err");
+  }
+}
+document.getElementById("qrCloseBtn").addEventListener("click", stopQrScan);
+
+init();
+</script>
+</body>
+</html>
