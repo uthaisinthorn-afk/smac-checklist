@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>พิมพ์ QR Code ห้อง SMAC (97 ห้อง)</title>
+<style>
+  @page { size: A4; margin: 10mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Sarabun","Tahoma",sans-serif; margin:0; padding:16px; background:#f2f2f2; }
+  .toolbar { max-width:900px; margin:0 auto 16px; text-align:center; }
+  .toolbar button { background:#0f7a72; color:#fff; border:none; border-radius:8px; padding:10px 22px; font-size:14px; cursor:pointer; }
+  .sheet { max-width:900px; margin:0 auto; background:#fff; padding:10px; display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
+  .qr-card { border:1.5px dashed #999; border-radius:10px; padding:10px 6px; text-align:center; page-break-inside:avoid; }
+  .room-name { font-size:11.5px; font-weight:700; color:#0e2a3d; line-height:1.25; min-height:42px; }
+  .room-meta { font-size:10.5px; color:#6b7178; margin:2px 0 6px; }
+  .qr-img { width:100%; max-width:110px; height:auto; }
+  .room-id { font-size:10px; color:#999; margin-top:4px; }
+  @media print { body{background:#fff;padding:0;} .toolbar{display:none;} }
+</style>
+</head>
+<body>
+  <div class="toolbar"><button onclick="window.print()">🖨️ พิมพ์ QR Code ห้อง SMAC (97 ห้อง)</button></div>
+  <div class="sheet">
+    <div class="qr-card">
+      <div class="room-name">ห้องพิเศษ 1</div>
+      <div class="room-meta">27C01 · ชั้น 27th</div>
+      <img class="qr-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAACUUlEQVR4nO2ZQWojQQxFX6UaeinfYI4i38zkZpWj5AAD8jKg5s9C7WQWgxPIkHRBhCkK/0V/l6WvX+om7sX2cBeGH/xzOAqArgGuIE1po4cD4Pnd/D6AuyRw6bH90hr0YDvRJcUh+N0PhYP3AFOXpNHD09SDHsc//+V1l0sTT46/LKz5Vc//b7gDW7u01jBxPX/18z+BSwPABHSN9bm9nMCUB+H3Dv7UWgPW5/MacL2Ar8HWWjsdgt/9UEU4pjQlpAnbvz58/Zb+0DUSx1RdoKtyaQr+VAuoRoYJU0koNgX/OvCxr1KXsIEpJ+i/SCMh8bShcGlUFQCaoH8hCRs9qBS6Zf4AZvA/KJCGAqxWpamM3Cz60wNsVAuWRpdqP0n+q2vsLRiw0asK8JxEf9LUw3v4qxbtV4Ap+EuJKzwhbWCDElVNov8qzi4p93LwBPA59Oev/C/l6VJ1sUn0f6SNna0py0UHPXwG//PA9QIkT8AacG1pJT6Pk/h/1qCdvJ3Y2nkN70Htt3Y+BL+7UbahqrjfLESamEP/H7ieF9NyvdTYZLGxtbbGUw+WQ/B7JxRUwwX2M7eh8LQxi/9JG+CJd5URHfVD5tD/cKnOnB5eWlqfOfxbeA/vGrnXsr9hE9Tv2/zhtQRqVTBJ/gP7/Zfy/+H1p0yU/+WfsdE1MJWRnuT8a/7se8HauCE+w/z5Dd9aW+xxfT6nqYT0WPz+HX/Pz8nlklfW3y1PkYxt8W/n99H8lyj/r1EXmariw+fPTX/CsVEzkx7c8uf4/NvP+9Nvxf8AEBkZr+C68JEAAAAASUVORK5CYII=">
+      <div class="room-id">SMAC-001</div>
+    </div>
+    
+    <div class="qr-card">
+      <div class="room-name">ห้องพิเศษ 2</div>
+      <div class="room-meta">27C02 · ชั้น 27th</div>
+      <img class="qr-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAACZUlEQVR4nO2ZQW7jMAxFnyoBWdI36FHoG8yRitxMOcrcgFoGkPFnISezmiaYAo0FlMgi1l/4mya/PuUkPovt7VMYfvCv4i2llEpL23KhrbS1AJBSSmk9AL8HoXBJWbUDuFQV5PAsKby/mt8zeEorbc2B4rKldVvYFmipHITfM7gJq1g9qY4/B+P3GC/tIy0Ap0Dx/ff/P7wAgtIWFtQW4QDtFyba6/k9gV9SSuA5vOClrbSPAltKaTkEv89DtwDPUsc7nm+Lh9cfFJ4lrA4JzRK4wrspT6GfVreUeluBU3BdLkBaKFy25Qj8HoSCkf897Xi32vEcPkP+Uey/Dv3WAgo6Pkf9q4Jn1ax6L36FZ9UZ/MOeeQXgHUbxdMCm4P+GKUtlPIKJtmJnrOZgBv+z14+kblLQTVnqVoHO8fOPwof4dMiq3Wo3gWOz7F+wv4XBXwz9VGWK/Es5HFNWxdRNHUZTzNC/e/0onNuz5PBukuoc9SN1nGGbxzgZLml/F6/m95T/DEa2Me27ALPMv2N+rzlcAVaxkfk6FmfgTx9SiWN7/Uvq0+g/Gsrzd8UV8+j/MJwSNy0amcemqP83WjoFpa33pWLCzvq9fs/9v4bv8+++bd1aAJNU59DP2M0DeB69HD56YZb637eAIAfD+efYp5jD87+dP+Pb4td3AWOWL0fh9xAfbuF80jnHJUsFvy70w/B7iKe0AtfbsbMCuKRxeQR+T+JtPQXg20KxqricVI/E71O8fRTTtrC9nwHaui1OWw/D759x//7C8P+SwvdDoSn0MwDGzMLwbPh9qDk8//Tz/fSl+B+XWQEWjE2eugAAAABJRU5ErkJggg==">
+      <div class="room-id">SMAC-002</div>
+    </div>
+    
+    <div class="qr-card">
+      <div class="room-name">ห้องพิเศษ 3</div>
+      <div class="room-meta">27C03 · ชั้น 27th</div>
+      <img class="qr-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAACcUlEQVR4nO2ZQW7dMAxEnyIBXtI3yFHkG/RIQW5GHyUHCEAvA8iYLqTfrvp/0AKNBYRLz8Jj/eFoyJ/EvTqf7sLwjf8bjgIgB5grqqJmSeo/S21fze8TeJWEeYO0gr22I5Vjy5LiEvzul6JCzUEDBQ0a9Cc5pjh/AEyYn8++yDHH/GL8HuL78vZSAFhiNMV/ff9f4gUQlGNrBR2rqADHD0wcX8/vE/ieUoK6RC3UcmwcLwXOlNJ6CX73S6N8GBG1MSxU0uX7l274mHfzyRJURW2mOfzH/ExbN/8l+Fh3IK0U9nO9Ar8HpUBSlmdJURu1mTdqjjrD+aNAQTOXvCu/URU06gz6f8L8XOsSFFjkZ9pyAHXRK8d2AX4PSvJmrqhAgy6exohzlz9/FFVSDrrnjE8wz/I59H9z/maeg2bKUjMH2gT5GUXNMfJb11IzQcWmuL+eYD9XGnsOCkAt7A1y7ClN0b/qVo85pt4CmMZ18NX8PjW/mDcq5r++pZkkn0E/9MzWBy66HUWfKNVsBv5RFUguOdbzJyOCzqGf3gLkoJlj/eRds/j/CD8CsKF/SW0e/29UGJcvtxaYxP9R17mNCNEXQa3fXxPo54kjlT7G33YmxYS96m27Br8HJan1ozbvsSEP8fgk/kmW98zf85uijkaYRf+SYgS5nvxzv8Um0H/hWIH8zrnCs05oZctQ3i/B7xP42D8vUo49S4X6sfYt7iX4PcRT2oCPtJ0rHEkB7Gllhv3Jb3zRqwKo50oxV+yL/EL8/lC3/f8YAfr8To9wE/TvbX6X57HI0kikMYl/BkDPbPTMRs8/U+xP0vf/p1+K/wTm+A4tl/Dy4gAAAABJRU5ErkJggg==">
+      <div class="room-id">SMAC-003</div>
+    </div>
+    
+    <div class="qr-card">
+      <div class="room-name">ห้องพิเศษ 4</div>
+      <div class="room-meta">27C04 · ชั้น 27th</div>
+      <img class="qr-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAACaklEQVR4nO2ZQW7cSgxEX7sFzJK6QY5C3SBHCnwzzlF8A2ppgEJl0XLyN98zyAe+1UCIWQiqxVRL7OoqqonP6nj5FIa/+H/DUQL0BAtMSu+SNF6L11fze4K/S+qKAnAplPSxirw+/xegtY1960lxP9p2rBwr7G25CL9ncNPxLbripsACi4vxe4jfb28/2gpwy3NT/K///4f4AgiWfWP1/vYdHGD/jon96/k9gd9ba+A9Adg39h8LHK219RL8Pi99VOFdKnxcnDe/mt8z+tklTD0p6BK40svUp9BPe61901s7Vm7J+3oH2srC/VivwO9BKcEEnAcWXhaF9/QZnj9KlJRFwa8toKTwOfpfAd4VXfGr+ZXeFTP4B6So08V5MV6EF2CT8E+U3tPHRjiXYNEVc/S/ApMUWCgpU5fKAqgp/LPiPHlxKcqiTODYNOcXp2YiRZkY+qmYI79IQ+oBTGUqwDRJfkHpZaF0/rGWMkkxQ/+8YDEMZ09aawU1rlefxD+4FOOH6TwFmCX/IknpfWQuC0yYykKz6P9pdQIYnrmnS6p59P/snKE8o6NyHv2XlCOFhdL5MKJjlnV5/i/sbcGXfWttG7cWE/aqt+0a/B6UpJF2y2LYhn42T5TN0D9JVwA9vSc12mZAs/S/pHQlI8Jj0fNMMZfn/8LeWmsLtJX3bwJq3xiDrUvwe4i7JOy1S7e8d2nB31fqMvwe4q1t4Edr7yvsTQnc25hCX4HfU/i9LG4J+LGyWCjvN8V1+P1bjfwyNBOLkd8ZFm6C/fv7+0vPj7MgfQyF5tDPBBiejeHZGP5nivlJ+/v99Evxn+DwFAtfTazKAAAAAElFTkSuQmCC">
+      <div class="room-id">SMAC-004</div>
+    </div>
+    
+    <div class="qr-card">
+      <div class="room-name">ห้องพิเศษ 5</div>
+      <div class="room-meta">27C05 · ชั้น 27th</div>
+      <img class="qr-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAACa0lEQVR4nO2ZwW0kIRREHwZpjnQGDuVPBg7JmszoUJzB52iJVu3hY+9pZ6xdad1I/uIyXYcp4FNdRSdxr46nuzD84P+GIwfIzqiNKrllSYptsfHd/L6AmyRqA+hX6m30VPo1S/JT8LtfcgPLzuD3iCfZl1h/AKqyGrVd1KhtbseJ+D3GS38tAFx8Hor/+/9/hxdAUPo2iuW3FzCA/kIV/fv5fQHfU0pgFwegX+mvBY6U0nYKfvdLs9oIIcIGU0Ilnf78EoJPjSmQJTC5jao19KfeRk/yvcDFed92IG0U9mM7A78HJWdUZWcuOzZqG1h2W2H9kX8Mtej8gcmJ47AA/0m7ZbXP5pdbVtMi6z9qkxthHmob2ADqIvzV5Jbd5FA1p1BbVluh/wuQqsMtVZW3NKqXwQFHYhT7dn5fw/e0ET0D+/tG6a/T0Z2D350K/yy1GKOKOk/0CvkFSdmNeAVUjapB2GmtcX59vrCoLeaS3UaV1BbRf4Flt/nTTR6JUqOuwf+j+UUN/8m0oEv0j5qc7PZ5BUHVqE1r6D9yxoeLCM+c3STFLizAXxrYjI3xxE1u1EXySyx19IwbtcXKx13W6fk/0dPFLcJLVKmi3vR2PQe/BzWlMjwn8SKzGSeX0E9Havm3BEkec2GV/pc0M4tPF5d9ppjT83+ip5RSYU8bx7OA0a+EsT4Fv4f4vH/Ousn3LBXsPez0Ofg9xFO6gh2bpQ16khOJYIX7k098z2/B3I6NUpt8vyyQXz7w/gqWNo7nG0C/HpvRr6fh98cKt5zViCwztSh0dQX9dIDILIRnI/zPEvcn6ef76bfivwDcPAXnh/BsmwAAAABJRU5ErkJggg==">
+      <div class="room-id">SMAC-005</div>
+    </div>
+    
+    <div class="qr-card">
+      <div class="room-name">ห้อง VIP 1</div>
+      <div class="room-meta">27C06 · ชั้น 27th</div>
+      <img class="qr-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAACaUlEQVR4nO2ZQY7bMAxFnyIDWVI36FHoG/RIg7mZfJS5Ab0MION3IU266iRogcYChqvEf5Efivz8lJP4Ko7LlzB84/+GowDIgYKGKzxLUj8Wb6/m9wR/l5RVpZolqSrI/V/E+flfgJRW9vUo3FI60noUjgJ7Wk7C7xncBGTVqypWsXoyfo/x68dbKgDXGE3xf3//7/AFECx7oZA/SsYB9p+Y2F/P7wl8SymB53Bw9pX9bYEjpVROwe/r0Gc0PEsN7x/Gw1fze0Y/s4RJQYMsgSu8mfIU+mn1lta2J6xeg1vZgFRY2I5yBn4PQkEzZdWRdrxZbXgOnyH/aDgHpHpvgeElpqh/VfA+s+7Fr/CsOoN/6GnvA8sb9OJpgE3B/8L+lsMXXMFiYl+xd6zmYAb/g8Lpp2D1s5fVrAJtCv88rP5QoWa1mcCxKebXhT11Cbp+JAB8YWuQY0tpPQG/B3F3DgCmZmqAaZL9BYV/1gySxtgySXWG+vnMf/j4Gt43ynEWr+b3lP+M4UIxjSnALPvvYJ7Dc4BVrGe+SnUS/zOqnS6h4TlcUptH/++C3/qTcMUs+s898w1yOFZ75rEp6v/CvoIv+7pY7flfTNi7PtZz8HsQkobnH0ZaeRRPnUM/A6nmADwHrZdNh+aof0kaO0vQnX+OscWcnv+FPaWUFjgKxw8BbV/pF1un4PcQ727h/aqaY8vSgt8K7TT8HuIprcBRuBW6nYYt9VvoM/B7DldsvYuPwmJVsV1VT8TvD6Hwcflpwmrf3+kWboL+/f3+Bat9Fii8b2Rz6GcAdM9G92x0/zPF/Un6fn/6UvwXSmIPlWHZ6DgAAAAASUVORK5CYII=">
+      <div class="room-id">SMAC-006</div>
+    </div>
+    
+    <div class="qr-card">
+      <div class="room-name">ห้องพิเศษ 7</div>
+      <div class="room-meta">27C07 · ชั้น 27th</div>
+      <img class="qr-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAACa0lEQVR4nO2ZwY3dMAxEn1YG/pHuIKXQHaSkRTqjS0kH9PEDMiYHaZPb348skG8B0cnwHDyWR5whXcSjdb49hOE//jUcJUBNatJwpVdJ6p/F26v5PcHfJVWFkiqpX/S3yOvzfwNK2Tg2LO6lnGU7V84VjrJchN8zuAnA4qbAAot//Pwv4/tyvC8A3HIcin/6/L/EF0CwHFtbqD/XigMc3zFxvJ7fE/heSgG/pYNzbBzvC5yllPUS/B4vjRUNlwTeGCVU0uXrD73gY6qKBlUCV3oz1Snqp8W9lMZ+L9stua87UFYW9nO9Ar9PlhJMWAzDwptFw2v6DPuPEiVSNOjKb7h6lphC/4qGd8/6LX6lV8UM+QElzULpQIMungbYJPwlpdd0pWMar2BRFZPo3+kqMtWkmarULIA2RX6Was9suBTNopnAsVn8CyVd8FXRTPT6qZijf5EaDl4TTM3UANMk/QtKbxaSsJA0bMskxRz6kRhuC72dTJc0vsWr+T3V/2ZPoYH1/DmMeA79KKSoOYwM6zvfb87Af+g/GiMz13RJbZr6HyOC/r7z4cUznN83YPlwgZqOxbnu5wrAsV2C32P82M7VF1igAbCYsB/6uV2D3yerl0pJSnpsqEM8MUn9pCqAbsHNehcG3Zpfze/Z+UO6xggXLHqcnqH+v3GUUkrv1u/fBLRjow+2LsHvU7ynhbgpau5VWvD7Os7yFfh9ipeyAWfZygpHUQJ76VPoK/B7Gq8J+LmyWCj3m+Ja/B7gx3tNP1fObz+Abgoz+Nef/y9VIY225WMoNEP9TIDes9AzGz3/TDE/Kf//n74U/wXbUREI64497wAAAABJRU5ErkJggg==">
+      <div class="room-id">SMAC-007</div>
+    </div>
+    
+    <div class="qr-card">
+      <div class="room-name">ห้องพิเศษ 8</div>
+      <div class="room-meta">27C08 · ชั้น 27th</div>
+      <img class="qr-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAACa0lEQVR4nO2ZQY7cOgxEn0YGeknfYI4iA/9gg74ZfZQcIIC8HIBGZUH1ZPW7A2QxFhCuZHFTpkvFEl3EszjfnqbhX/7v8qgD1I46tTf1ViUpP0uL78b3B/kmCXPMAeweR1mOrUrql8D3PNQbtKx/mAcE5E7tU9QfANP57rVzk//+FhfC93+xPBb7fz9XrAO32H+L0nfj+xP+SKq9QRtr+TjFc/BnL6UAtbPAcmwcHwucpZT1Evieh0Y4tCoFLRgSKuny9Sepgql2AqqURArTHPpj97NswR7mt87nugNlZWE/1yvgexHqhI1uq96CFuZBq73NUP+0DSj71+MI5HoO/suhYV7lX+RXb6miE+DvxMPFBWkhWgA2Bf63tDoL1A4mjg27Y56bV8D3PNJ8SoqUUFOVwhyICfwz6qT+h3mVh3mYoGFT9K834LNswc7DOS/sAbXvpWyXwPc0vsxb8j9MAZgm8W/pP7NhjXepvYVJ8jn4Y36Wj1sHKKXk/at2ytom8Q9NHcklxwQtGI14Dv7Ic/JQe8McG1ok+Rz+R4qUSkjPXHsbj1PovzxomCdzGIyaRf8HfklhnhTKymNT8P+NY8tr7zL6F4sJu+vHdg18L0LSKLV52oY6yONhM/CnU+VAtuDId8nUHPyXJI35Len8c5A7Cf9LKWWhlbWd7wLi2PgazH0/vpf5nD/fJVffq7TQPtdxlq+A72W+lA1aWfdzhaOoA3tZmcH/fOX3+mO7daCdK4u5+n6TXwffi/zxca7tXDnf7wDHdq6NY4b7y2PmXOXSuLakHM2hnx0gPRvp2Uj/M8X8pPz7f/qt+V+YZAbjlFCJ/QAAAABJRU5ErkJggg==">
+      <div class="room-id">SMAC-008</div>
+    </div>
+    
+    <div class="qr-card">
+      <div class="room-name">ห้องพิเศษ 5</div>
+      <div class="room-meta">24C11 · ชั้น 24th</div>
+      <img class="qr-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAACdUlEQVR4nO2ZwWrkMBBEnyKDj23YD2r/2TJ/JsP+SD4g0D4G2tQe5NnbZoYNJBZsMyfXwSW5VKruKeKjOl4+hOE//jkcBUCN/nOFV0nqn8Xzu/k9gbskrGV/YLfcy7SvVVJcgt/HpXDwGiSktYSE/qTGEPsPgKmqAbMa1rD2xe//PD7t64QDc5yH4mvf/++41NjX98X1uiYOsK+Y8iL8HuBbKQWYgwmmfWX/OcFRSlkuwe/j0r1OI8KT00IlXf780g0fk9QSal9IeJrG8B+7HaXkXo6yzsH7sgFlYWI7livwe1AKMNWgSgpPPK0lXsNH2H8U1CCtnbSlxBUkPoL+X7D2vvgEczCrHWWtAfisG/t6AX4PSmppraeIe4TwBKxpCP1IOsMnaTqXYK2qjaF/CWuS0pqCNFUprQE5QH7uUcfBuWspTeDYEPfXC5Ag3e6ZzSe2hBpbKUOcX9V+BQOmfgQwndfBd/N7Jj9ITeFV7VxLeJqkNoJ+JqwV/NcbRwHQTu7UoFgcP+Lb+T3pn323MZ23QI+gQ+hHUngNFJ7WMGFKaxrH/9Pamfzt1L+kHMX/JakBf3p2hStG8X+6+XTDqeGcIxTHhtD/C/talrPz7SOsyYTd9Lpeg9+DknrgUR9bYaqneFraCPoJpNYzf4+gCu8fYhD967wC4pwiYq0PckfQ/8S+APWNAvlDB+S0VpjeLsHvCdzvLUCbY6vShL8v5GX4PcRLWcFL+XkssBcFsJWFEeYnf/AtrbcAfixM1hTbrHYdfn+r+/y/T+HOKQo9wg1wfnv+V1XrXXCPnYruqyP4ZwD0noWe2ej5Z4j5Sfn//+m34r8Be8kRIHS0lWUAAAAASUVORK5CYII=">
+      <div class="room-id">SMAC-009</div>
+    </div>
+    
+    <div class="qr-card">
+      <div class="room-name">ห้องพิเศษ 6</div>
+      <div class="room-meta">24C12 · ชั้น 24th</div>
+      <img class="qr-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAACTklEQVR4nO2ZQWpjSwxFT3UZ3lDeQS9F2VnIzpSlZAEf5GGDzO2BnpMeNO7w/yd+BS2MMaWB7ytfHanKQ9yL67e7afib/295lABTUThQprKY6QB4PVrfJ/IuCXzqZaZvb08zuZ6ZkvIQ+u6H0sFnMqWZLsVML9NMZh5//0/vn+pyFi/gP05s9VXf///lr2eu43mMgYnL05d//7/PSwFgAqZiexs/zmCqg+j7Q/51jAG+vT1tCZdn8C25jjHOh9B3P9SRYFEmoEzYvnz4+m3+MKWWDa5kSvvio/V9rn+5pJkUYMLUCMWW0O9tHimmQtKUsMBUC/TfHT79FEqXopo8oAX6F1IPPJTpF+cHsML8gxRSKB0LJZj6QcqW4c9MxwIokGJK9Cy6xP4nU5ICvACLnuIKryX4o2j/S+oqnvuKr8HP3moci7JoIyldWoT/CulG+1s5FIAvwh+VRTv/HaHdxRbhf5TFlPaC7Sk6melrzD9SWbcAplRQFt2IF+E/8+Z/8IZns3QV/ivff4Xd/2ViDf5/A04WJ15nMs6cLK5jbPk6k9NB9N2NHjvLouzWcy16ZRH/73c+kqa6EUebZw3+p5dp5096s7Rfi9Svz/Sp0G0E+sgtUL/v9w+u25ml33coPVrf587v7NNCz//p+6FgEf/05cNMsOheth+H19j/ve3OpPCyuGV8hfvnj3wB9rK9PZXtID2Wvt/Hx/359Xtwea4L2z+jzlnE9eQP1/dZ/0tTsTcCqaCr+PD+ufEnfT+/dC3v/jm+/vH3/9OH5n8Cj1E2ERmjHRcAAAAASUVORK5CYII=">
+      <div class="room-id">SMAC-010</div>
+    </div>
+    
+    <div class="qr-card">
+      <div class="room-name">ห้องพิเศษ 1</div>
+      <div class="room-meta">20C01 · ชั้น 20th</div>
+      <img class="qr-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAACZElEQVR4nO2ZQYrkSAxFX5QMtZShD1BHCd+s6JvJR6kDDMjLAZk/i8jsbgYmO2EW6YAWxgtr8xCKrx9yE4/ifHuYhj/5/5dHCWAJdKBc5WHZAej1ar4n8l0SUP69wHLn2ApMUl6C72EsQKPjOo8Nz+aJdoBjtb9ez/cMP8CxFtS3XXAuWMVyDb5n8x6meP/azhXL/nfbLsb3X7EAgoV+LgidgAdicXG8nu9p/en/eoAZ9AeNSCyRApey6x4T8GfHA48h+0pMgm6KmqL+Od4djwJcuCx7ufAZ6i8V3bJLUa4xiCXVSL2a75n+MYUUcKs5IIWy2xT8Eh6WlOve/JgCmER/YjSMZYde4ywMLzcFf4LLpHLd9XOYtz7D+X0DLCn25WitbbAv9GI/V+oifA9DCXQb1eZH/0sKyyn656daKpFUrnLhk8wvxSi18nZ4LXsB9Dn0J7tJkkxhimEe8FBSk5xfjtbWHajjE/byAM4V+9quwfcolL08fg5cKA9ll2IO/yCVB3SThoWu+1CYh1/lUVB06EqUfejqBPzZoVuORtJwPqawOeYvUtzgb1us240A+iz6X8NwegDjLmCSKWbQz1/nb1j28jBpPDPU/w2P1tpCP1fOj+/vCex1tLNt73kFvt/Er/sH023sDjsxg39742ittQUKzrbh8f61FSxwrlfg+21+7J97+5BJHJ9AWylm8f99bHvGtWtcxG5COsH8veePz/YR57pzNAAPy74c1/dv9/05e33DvlZzNd/HFxGX//910/+xLRx39h8ubo79T8LYPyvKJWkI6VjEXZ6//fl/+tL8Pw/eEgKFGACzAAAAAElFTkSuQmCC">
+      <div class="room-id">SMAC-011</div>
+    </div>
+    
+    <div class="qr-card">
+      <div class="room-name">ห้องพิเศษ 2</div>
+      <div class="room-meta">20C02 · ชั้น 20th</div>
+      <img class="qr-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAACZklEQVR4nO2ZQY7bMAxFn0YCsqRv0KPIN+iRirmZfJS5Ab0MQON3Qc+gi2IStEDHAkpkkfgv8kN9kZ9MEZ/F8fIpDP/xv8ORA1QnbECX9ypJeSw9vprfE3iXhA2gasAWe2n7WiX5Jfg9xEtZ2df6tgbbsZAv9tIuwu8Z3ISNY+GmgY08jivxe4y3/UcD4Obnpfi33/9neAMEbf9+b2hfRAfYv2Ni/3p+T+BbKQW4eW/0tq/sPxocpZTlEvw+D71Hvg96cJZQSZevn2TBxySNgCplFwhT9Rnqv42jrMF2lLU692UDykJjO5Yr8HsQcrJ/Ve/yHvSwEfTqfYb8I6c6KZ5UftDlBH0O/WtArxrY+BC/vFcNTZL/sJENKyDFE4BNwf8FenUayGkm9hV7xUY+vAK/T6MBBYSOb2IvYd6CA45CtP7l/J7Rf/WOjQBphI0wQcem6V+ANORUjTCR9VNjhvnl9AxVqg6mMAVgqtIM9xd5l8aH/znblikfTsBfgk7a5vw5nhOlwubgL+c8AhP0j0Y8j35U/WxkWGZ+ZF2agL9OtgHpmat3SXkKE/B30i2Qlef9CkxT/6VM+K+NLLJ/TaCfF/ZyLDQoZc38NxP2qrf1GvwexDnn0nN/iKme4hlz1E+nalSneq9OpGwSmkT/ZwtI/vAxS86i/1JKox8L928CYl9JY30Jfg/xc/980+vNtyo1+n0hLsPvIV7KCtv9fe0sB7aSH6/A72m8OtCPhWZDvt00rsXvdyHv5LZHwkbO76SFm+D+vvs3DWxI59giP/daM/AHSAtBejbS/0yxPyn//z/9UvwnMdYOuufPDNcAAAAASUVORK5CYII=">
+      <div class="room-id">SMAC-012</div>
+    </div>
+    
+    <div class="qr-card">
+      <div class="room-name">ห้องพิเศษ 3</div>
+      <div class="room-meta">20C03 · ชั้น 20th</div>
+      <img class="qr-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAACaklEQVR4nO2ZQW7jMAxFnyoDWdI36FHkG8yRgt6MPkpvQC0LyPizkDIDzKIJpkBjASWyCPwX/pK+yE86ic/iePkUhh/8azgKgBxgDkVRsiT1Yynt2fwe4F8kZXmDLClQkPsq4vz8X4CUNuoGNPZjpf+oaTkJv0dwE+bARY55//+d7/8yvl/er2kFuMS4FN/6/v/EF0Cw1OuxorqKAlB/YaI+n98D+J5SAnKUhbLUjXpd4Egprafg93lohANZgtIYKVTS6fMPPeFjykG7LUFRmilPkT/Nj5RaTc08Bx/rDqSVhf1Yz8DvTijIUpZjUpRGaeaNkqPMsP+92tJA8q78RlHQKHPof9B2zP+IX1GyfAb/0PmjKFAadPE0wGbhL8lzr7mmsQTzLJ9E/wWQ1PNPM2WpmQNtCv8sxwRgnuXNvJmgYFPUrxfqlZqaeRtPysLeIMee0nYCfndCUqPQbZupmRpgmqR/6f2XNxPmkkbZMkk+g37+7n8O6MuJImmcxbP5PbT/geS3i1waDAs6h36QPEcZIwjrO++aJf9LXe0wPHOOIqnNkv+72v95ErPkf9R7Luv1t2Ded37Y6Wfze6B+JWCp2yXoJWwxYW96387B707c9K8G3TbkIR6fJH8ymvco3b8pSj+IWfSvv2NPuvPPMbqY0/N/oaaU0gLHyvEqoNWNPtg6Bb+7+HALF0mxZ2mhfKzjLp+B3108pQ32j7T1sbMC2FOfQp+B32P4JfYcQDlWFnPFfpGfiN/neL0ea0krx+sbQN2OtVBn6F9u31+yXBptS09Hc+TPAOg9C92z0f3PFPOT9PP99Kn4b+BqDm7eAn6XAAAAAElFTkSuQmCC">
+      <div class="room-id">SMAC-013</div>
+    </div>
+    
+    <div class="qr-card">
+      <div class="room-name">ห้องพิเศษ 4</div>
+      <div class="room-meta">20C04 · ชั้น 20th</div>
+      <img class="qr-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAACVklEQVR4nO2ZQYrrQAxEX6cNWbbhH0i+WcjNOkfJAQbkZUCh/kL2LDOBgRk3jBbGuBYu2lKpJBfxKp6nlzD84d/DkQNUN6kHyImmwACw+G1+b/A3SVU9MEm0LkluVZIfn/8JKGUBqnqZb9V5zjxnWMt0EH7v4OsycdP9Anb229mPxu9L3B7lMgHwmHnMP/7+b+BSB2jXgEdZzvfL2aEpDsLvC/xWSgHO98sEn5nzLKXMh+D3OpThVCcgoLqB5ePD6w9ykxsYkEIqt2g9oSH458nnTXVoPTA5tBHOX6KpqgPVrSqbr0VTHSN/UmqsOlKv6tUtUnzGOP9e1au0qSiARetVGsX/0Hq0ThNQnb14GUV/qkOT1LMQAqP1gBHyP3FLFx3wmKF13S8TxrochN+L2M+/ZxdI2anqtD5I/SrVPmnXrZfZMPrjgG1q07SJZ1OOMyPwT7fT5Wl+yM+RfW0A/lvakIKTnyOA1kfQn61/pf+JJknRBDZO/rDrv3YVgtYZQ/93/6/+6T8DCwisDuGf1TcL6qQKpf8ZRv+3sctoklvur8ByL3R4/hNNTyw3D9NHPiq0a2l+BH5vzS97Fadt2GeBIeaXE2sJbMICe84WMEFAKctzPgK/r/DNM0O76l72/YnJkR+B3+uYWGegflCal6YJ4l9nr4Vf5/cGnmvna0CsS0C9L0BwK+X4/v9E7p/XpWbyrJcyA7cyU/0Y/F5G+s+qHvsIGds43Mfovxt/5eSe1/SiI+jn5/8X7bR7DjJyG8U/QDYvVSn3t/s65fj5U/7+n/4q/h8BxvX8Nht7iQAAAABJRU5ErkJggg==">
+      <div class="room-id">SMAC-014</div>
+    </div>
+    
+    <div class="qr-card">
+      <div class="room-name">ห้องพิเศษ 5</div>
+      <div class="room-meta">20C05 · ชั้น 20th</div>
+      <img class="qr-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAACaklEQVR4nO2ZQa7bSAxEH9MCvGzdIEehbvCPFPhm1FFyA/bSQAuVRcuT1XwbGWC+GgjhjVQLF1rFYlEy8Vkd3z6F4S/+X/FmZrY0O9YdoG0LAGZmtl2A34tSuqSi6FAkJUpKepGU3r+a3zu42UbbgMe6HyvjR7PlIvzewauKoiQ3BTWocTF+r/Gl/bAV4JYo/////zN8AQRL+zhWLz8/wAHaB1W0r+f3Br6bGVASgLbRfixwmNl6CX6fl846/Qe84+V5dwL/adsCtnJTPMyKYoHetmNlaTP4v0LpSjoo6TXAwakB1/d/lFBVkpKu9I73Gh0v6WWC+TWmLVJIMZTfGY/D59B/jcfq/7TAYVtJwG+602bQ/6l8B+8wxNOBGrPkn5Isz0agbdQ7NcbNS/D7tJRODSlGF/eqIvUaQJ/Df7wM8VRJ0Wv0KnDqJPOL/ViR7gs7AL6wdyi5z7G/SMM2i4KqXtUZcXqK/QWlF0Wvooakc2xVSTGDfp7nn35epo+N8nwWX83vvfwZ47SpOqcAs+y/Z34rSUmoQR0nH1LMkX9G4NGzbdNLnpdz+L8kCTid59kCk/g/0nPsJiWdGuPkqVPo/xvNjtWXtg3mwFJFvevndg1+L+q3VY7Nq6qc4ok5/DMpCgB8CEnpZyNMon9JYwUuyUj+Y5ecRf9mtrDb6sd3Ab1tjBdbl+D3Ej/TQtG95F6kBX+s9Mvwe4mbbcCx+mOFZkpgt/EW+gr83sL3kvvY3I+VpYZyvymuw+/famzuYwWjxtjfGRFugv79/f3lzP9PL1JO4p8JMDIbI7Ph51I/wfnb3++nX4r/AsPV+jOLUVqSAAAAAElFTkSuQmCC">
+      <div class="room-id">SMAC-015</div>
+    </div>
+    
+    <div class="qr-card">
+      <div class="room-name">ห้อง VIP 1</div>
+      <div class="room-meta">20C06 · ชั้น 20th</div>
+      <img class="qr-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAACcElEQVR4nO2ZQW7jMAxFnyoBWdI36FHoG8yRit5MPkpuQC8L0PizkNNlU8wAUwsYIoskf+Ev6ZP8oov4Ko6XL2H4j/8djgKgBgpquMKrJI1j8fxpft/AXRLWgWMBttxL29cqKS7B7yleysq+Hq897f1YGB/20i7C7zu4nXl8U8f6OI5/+fy/x2/3tza+xJkU//b5f4Y3QND2Xx+Nel8qDrD/wsT+8/y+gW+lFOAWDs6+sr81OEopyyX4fR16RIKkxJOzhEq6fP1kFHys1yChSuAKT1ONGeq/9Y9SEo6FGnwsG1AWGtuxXIHfk1CAqaqP5pt4Wk+8hs+w/8M2kNalPpSfuILEZ9D/C9aPxRs0uKkfZa0B+E3v7OsF+D0Jqaf10bAShngSsK4p9CM9nCdpOpdgfWTEDPw7+OcppKlKaR3ICfwzCqqEKU1jFWkCx6boXy/guRfdy2mY8caWUGMrZYr8VQ3HhPVxCsnoCJojf8OreuI81lLDh5Zm0A+SwGv4+TNcMW6USpuDv+J0oZjAE04LOoV+JKnXh4vAxs53zVP/0/pQEXbqf1wH5qj/ksKB/PwnXDFL/Uf6bLtd4VgfO49Nof8X9rXh7RxeATQT9q77eg1+T0IahkcKPlOA00vMoJ+gqgM1vAY5ZDOgOfSvkcLnRQyw8y45if5LKaXBsfjxKiD3lTHYugS/p/g5f76pK7YqNfxjeZTTC/B7ipeywnYslAX2ogC2MqbQV+D3PVz3wdyPhWZdsd3UL8Tva3x/a6aycLy+A+zrsfgc84dwSaOEjl4watEwpZevP5/vvzxNDM/G8D9TzE/K//enP4r/BvojA3yC0ciSAAAAAElFTkSuQmCC">
+      <div class="room-id">SMAC-016</div>
+    </div>
+    
+    <div class="qr-card">
+      <div class="room-name">ห้องพิเศษ 7</div>
+      <div class="room-meta">20C07 · ชั้น 20th</div>
+      <img class="qr-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAACfUlEQVR4nO2ZQa7bMAxEnyoBWdJADyTfoEf6+Dejj9IDFJCWAWhMF3S7TIIWaGyghDb2LDJRyOGQKeJR7F8ewvAf/zscDYA68nSNXiUpf5Ye7+b3At4lYR7m+wJsMUuba5U0TsHvKV7KylyBsM99IQ+ztJPwewU3AXVwk2OO+cn4PcW3Nj/KAnAbR1H808//Q7wBgjY/9oX6fal0gPkNE/P9/F7At1IKUEeHzlyZHw32UspyCn6PQ0d4QJWgB4eESrqAfs61QVmo8nspVd4g5rovtLmegN8z3Pxe1phrgzq4LxtQFhrbvpyB35PQIEyYY9LoQQ/zoNfR6zh//0WDOtAgIDM/6BoE/Qr5j+RBx7zKs351uCDXRe4/QKNDD8jkCcAuwf8L9DpooLFhYq7YJ+b58gz8Hofk0CUPUx2EqUphDsQF/HNanZ6nysM8TNCxS/QvNPpRAvIqTy0NepVfYX5BUkp9lWMKUwCmKl2hfvktlZj//i5hkvwa+SP96rZwpFNOlAq7Av/RNdKFOqajC6QFvUT+6EgbDdIFYQpzya/hf+SRUgnYkf/5eAX9T3wry4YpZtmXLYC5NlOVn4Tfg8jJK1dAqUJ584edfje/V+av2+htrvX7mq+aCftUPr6f35NIqdToaYSyBDBlXZz+/tFA8lx+pn/T6JHQRfqXpGNmGaTzz0XuFfK/MReg/tj2hfiqHaKtFdqPU/B7ZX7JErjJb2OrUqPfF+I0/J7ipayw7WW9LzCLBrCV3EKfgd+LuPltAH1faOYa2+0S/Wt06Mfy0zznd9LCXaB+Sbdc5XUgHWOLRurqFfRzAKRnIz0b/RhnLnD/5f//p2/FfwKOWgUrLrSNUAAAAABJRU5ErkJggg==">
+      <div class="room-id">SMAC-017</div>
+    </div>
+    
+    <div class="qr-card">
+      <div class="room-name">ห้องพิเศษ 8</div>
+      <div class="room-meta">20C08 · ชั้น 20th</div>
+      <img class="qr-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAACT0lEQVR4nO2ZQY7bMAxFn0YGsqRvMEeRb1b0ZvRR5gb0soCM3wUVdNVJMAUaCxgiC0Nc5Ev6/Pymi/gszrdP0/Cd/7c8CoAaKOg0RauSlNfS+qvxPYG/SapyBZgUKKi5i7g+/jeglI1jA/pRzpX8cZTlIvieyZvOd8f8Jscc84vhe5jfbx/bQgNuMYriv/7/F/N3/t+L914LE/F/L6VAuwULLMfG8WOBs5SyXgLf56ERns+d1hkSKmmC8z+2BcqKgrOUm3yBfmznynJsF8D3IPLkez4H3RwaNMwn6V9gAmo0Reu0bt5pNVqdoH7Jhit5+ocqddrwEhPwP/nTsmdViVTRaKmiE+APurkCaB2SPB2wSfBLilaDGg3T2IJ5lc/Cf0ySuqkG3VSlbg70KfRnWH26ueTdvJugjU29Gt8z/Ss18xa50hb2DjX2UqboXxpqL8fUTR0wTeLfUDTMk/ySRtsyST4Df5L/2W0h7XQ0SeMuXo3vKf+f/VeOaXQBZvH/6RyG/ndzLE/eNY/+D+WkYYP/kvo0+u93tvtYiaaYRf9JnuQr8NAiyLuYgf9vOflZ4Hz3XFpM2E99bNfA9yCSPEl47iWASfJJ9DMpRLaAnrTJ1Bz8l5Rjz1aDdP75LjkJ/0spZaGVlfNdQD82YLkKvof5dAvZsPYqLbRf65hIXAHfw3wpG1DWPcfOCmAvOYW+Ar6n8nsNagDtXFnMFftNfh18fwtFu/vPNNLeaaSFm6B+/3x/Gf5fGo40JtHPANJ8ivRspP+ZYn5Svr+fvjT/G6ODHl7Lx9JNAAAAAElFTkSuQmCC">
+      <div class="room-id">SMAC-018</div>
+    </div>
+    
+    <div class="qr-card">
+      <div class="room-name">ห้องพิเศษ 9</div>
+      <div class="room-meta">20C09 · ชั้น 20th</div>
+      <img class="qr-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAACOklEQVR4nO2ZS27cQAxEX5sCZtm6gY9C3cxX6zmKb8BZGqBQWVDjZDVjJECsBsydVAuVGsXip5t4FPvLQxh+8H/DUQBYeII0FGRX4gB4fje/L/B3Saah8OyiD0kKN0lxfv4vQGsbsL+O5dYs2Ff2FW5tOQm/r+C3beGaOPglrpc4G7/neN62S1yBj5WP9f9//+9xaQBLH+B72y7vb5eArjwJvyf4tbUGbu9vgMUB7K219RT8Hocq4jBSwMLB6/Xp/QeFKxw8+/jDSEdBU/BPXIGFW2ABfdQb+gznL9FFH4CFm6r4enbZHPo5GgbTkIZpWHiW+cxx/kMadJWLApULJs3S/wDZRRdgwT15mcN/NCycPkwju0wjcfpImEX/FpTysyv7yK5yVJvCPyVwuhR82o5p0Mcs+QteblPmQ/knk/hPUFI5Dr/MsyvxOfI33MKlkZWzQRXfqmsT8JekYYEC0z0LgD4m8p+8F2JJ2QU+j36qZ1NJqMrZ0Q5Nwr/UXj9S+k/Iefxfqs7Bj1qAZ5/H/4/+3+my8MoC8NoLTcD/vq0yHfyBOvxZ+AMJplFtQ+IWSFPMLy/cGviCf7S3ffWEBRJa2/b1DPyexO/9Q1mQxiH+OfT/wq211hZoK+1VcMwvy1n4PcVdqvn9mrctwd43ILm2tp2B3+O4jyrHIqgef18KfDe/r/K/D48cI9igj6n4H8qv+b2G3xn88/P+RYqjCtQgUxV5Bv7A0YKalCX7PuhT7H/az/3pt+K/AJvZGPZ7cTeyAAAAAElFTkSuQmCC">
+      <div class="room-id">SMAC-019</div>
+    </div>
+    
+    <div class="qr-card">
+      <div class="room-name">ห้องพิเศษ 10</div>
+      <div class="room-meta">20C10 · ชั้น 20th</div>
+      <img class="qr-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAACRklEQVR4nO2ZTYrjQAxGX40MvZRvMEcp36zpmylHyQ3KywaFbxayGRjoTmAWSUEXxgRr8yJ/+nUT353br2/N8GP/PzsaADZIOpCu9LDRAej5bL4H7F0SgH+kh10b+5ZgksZL8N21t7bhYt/eru+LyxQAe1tehO8R+95skP6RcGvb4vFifPfsHngs+3ZbsdE/2/ZifF+dBRAs0OiJboAHYnGxP5/v4fzT/7mAGfIPqjOw0U2RLo2u80zAP3qJH5eNroFJ0E2RU/h/ACQ9K+e46o+kC5/B/5JGL8+nywZV0RJm0U96pIdJ5XNACo1uU/BLpZwjiiXgKMGz6N8lRSknK6Krl5uC/3C40kMK/HgLGn2O+C1aRfkcDxtdlTxn4R/YqZlT/6WoGfQzwKMafhsVzpWIJqlfihq40lXBa6MnQJ8k/3ST8hBPVPOAR5WzKfg1MAVeNStO8aAp9H+0CmfBhfTQ6FJM0j9QajeFDaTyfBW1Kfh77UySnnToGoeoJonfGr6o4ludjylslvqrsOqcFTUL1B36NPkfbBw9Z9JtdJMqEU3AXzo5XkSvQaCuSfwvoMjxMMUppD5H//N3/0CR5zHIT8H/i7211hZ6wmfb8Hi7bgkL3NZX4Ltrr/3z5fY7TGJ/B9pKQr4G3/enpkVT9QyqKd4GzLF/OO37O1zaemFvcExhy769DN9XZzl/XG4rdl3N1fxST0S8/Pevc//sYYK9X9Zh11XwubDk8/kemh/BRscjXZIqkR7rlGfz3bO3n++nT7X/AfjMDO+T08pJAAAAAElFTkSuQmCC">
+      <div class="room-id">SMAC-020</div>
+    </div>
+    
+    <div class="qr-card">
+      <div class="room-name">ห้องพิเศษ 11</div>
+      <div class="room-meta">20C11 · ชั้น 20th</div>
+      <img class="qr-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAACXklEQVR4nO2ZTYrcTAyGH38y9FKGHCAXCahvNmf6bqA+yhwgUF42qHmzqHIWgZlpyKJdEGHoH20el/XzSl7EZ/b471M3/PP/nR81AGtAAOUqT2sBQNSr+Z7whySguJWnvS/s1wKT1E7B96V/Wa64rHF5f1tdpgTYl/UkfJ/ZOj73rTbu3/4PeKxY5XoOvmf9LlNe3q+PDWtxX64n4/vIVkCwcvuxRqEH4IlYXeyv53u6/sQfFzBD/UHdWlgLKXGphQ6bgL8FnngWYS3UMAnClDXF+TcgytUDCRcua1EufIbzl6wFRHmWqzdiSQWzxE95/n4KuAAp1cKm4Jfw7F+O4Ge04CniX9kDZkRRz+iu5abgbwGYVJ5H/eziLebI306rBArw7I2giJqEH0+TytVlM4w7snb++Bn+2pd1v14aBeW6bywb9+00fB+blOWJa9T8FtaiAGKO+tPiyNY0ZRcPeKoxSfyHNUxpo2dlufDsz2IK/hoNF5MKylMtpJxGPxActyD1k2dkxKv5ntQ/5QkUAaGGWgxF9Gq+J/V/D/46lg+mtFn6r5JDxfURYAwCxBz6R9llQ//ZpzCTeiGagL/X/15/WpSnSf2a5PzVu215Hi1sjDMz6J/f+wesRScvl7UYQuLVfF/792VZlhUKHssVz8v7tWCFx3YGvi/9Y//8+J4msb8By0b1ceAEfJ9bnxZNKY3MPbYQU+wfDv/+tmzctxv7AmMKW/frafg+smN/zk3cLj83cy1+O/7J07//om87e7fqM7sdKm6O/U8DRvEsl6QxDjRm0G/Lv/enL/X/Ajd1FgTkd8VaAAAAAElFTkSuQmCC">
+      <div class="room-id">SMAC-021</div>
+    </div>
+    
+    <div class="qr-card">
+      <div class="room-name">ห้องพิเศษ 12</div>
+      <div class="room-meta">20C12 · ชั้น 20th</div>
+      <img class="qr-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAACWUlEQVR4nO2ZQW7jMAxFnyoBXco3yFGYG8yRit6MOUpvQC8LyPizoJNuBk0wA0wsoIIXsf8i3xL5P0kX8d3aXr6F4Qf/NxwFQA1GdzCFVUnKY7HxbH4P8DdJVT6ghkmuoOZbxBz8wWowYICCAfmkTsD/indVOd1bd/I6Fr+7+KWtbw2A19iT4r/+/1/iDRC09TyaaV2EAay/6GJ9Pr8H8EspBew1aFhbz6xvDbZSynIIft8v7cvBJA1ssEuopMPnLyn4dClsQJXSBUbXDPpDWpWCKr+5GBjdJ/Gvq3jmtmOj+8Bq2Bz7H1+2lZE/MAUj0+HZ/B6IH89oqfJb8CusyiepHxjd07AGZPAMoE/DX2E1UBhd+yvkcUzAv4EVENpO0T7K6NEGG2yF0ezp/B6J/yq//R7dRxcYfRb/QmGjO90lH12kfsrn0H9pbwHkdI2uQTrCNP2L5HsKS7ttdUk+R/xIYDVsvw3LjnI/i2fze6z+9LzoArsZ8RzxI+0Nexjd6bnzrjn0P8Un63+yZq6RjQBjCv0JRheQ5ss1BabR/2vNdi0hPHd+72ieze8+vhagnHw7eT5qXfR3fZyPwe/OkpTdbo6t6Kp78Pgc+hlIXncJYlwbYWCW+E8JVZBTRLrX2LuYw/N/YS2llIZtC58nAWM9k4OtQ/C7i2e18F7lr3GpUsM+l5ziHoLfXbyUM7CV87bAWhTApSxsyzH4PYjvXbBtC6274vIqPxK/P6/r/N/IzqX7wMgSboL8/fr+ws0LwlKO5tDPgP3Lkciajax/ppiflJ/vp0/FfwN+zh2gJljyDAAAAABJRU5ErkJggg==">
+      <div class="room-id">SMAC-022</div>
+    </div>
+    
+    <div class="qr-card">
+      <div class="room-name">ห้องพิเศษ 13</div>
+      <div class="room-meta">20C13 · ชั้น 20th</div>
+      <img class="qr-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAACbElEQVR4nO2ZQW7rSAxEX6cFeEndIEehbjBHCnIz+ii5AbX8QAs1C8ozOzv4A0zUwCcMA3YtXE1Vk0W6iWdxvD2F4Q/+33CUAD3BAlzpXZLqsfj4aX7fwF0SFuM8xefY27JvXVJegt/zUDp4T5QMzvf6pucU+QfAdLxHVywW1Ota/F7jt6+PtgLc8rwU/+/v/x6+AIJlX1ld+yocYP8LE/vP8/sGfm+tleAXfNk39o8Fjtbaegl+z0OPAO8S+OAsoZIuf3+pgo+pSwPqCEofpjnqj8XRNuX9aO2W/FrvQFtZuB/rFfi9CCXDhEWXlD7wYTHwnj5D/s+GNSykKOUPXMnAZ9D/W9meBRa4KY629QT8pk/27QL8XoQU4+Ei6kEMfAAWmkA/b0BPX7grWUzsG/aJRU+Wi/B7GkoHJA2LustdGhbAmMA/IwWAxbDoimExTODYLP0LpUvREymqlg68K2aYX5D0aMGBaZgGVDue4f6eya+ESzrblkmKOfQjPbot1HGyJkoNm4F/uhSVbUxnFygLOoV+FMqaf31YYJX5kGIS/+P/mJ/yzD1d0pil/qcr+Xdgf1yBaeq/1NMHTvVii8o8NoX+39jbsXJLqv4Aiwn71Nd2DX4v4iyV+LAo29BP8cQk9ZOuAKoFjJJNQZPoX1K5oF7LQ4teXWwS/bfWFjhWjncBY9+oxdYl+L3Ez/1zVyjvXVrwX2ttcS/B7yXe2kblf4W9KYF7q49X4Pc9/PbVbgn4sbJYKO83xYX4Pcf3j2J+vH8C7Nux+hz7h3RJ/Zy/zrFFiXKS+pkANbNQno3yP1PsT9qf/09/FP8b5LwHLD/id2UAAAAASUVORK5CYII=">
+      <div class="room-id">SMAC-023</div>
+    </div>
+    
+    <div class="qr-card">
+      <div class="room-name">ห้องพิเศษ 14</div>
+      <div class="room-meta">20C14 · ชั้น 20th</div>
+      <img class="qr-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAACbElEQVR4nO2ZQY7rOAxEH1sGsqRv0Eehb/CP1MjN5KP0DahlAwpqFnKy7AQzwMQCPuGVauGyRBaLsonf4vbxKwx/8f+KNzOzpZmtO0DbFgDMzGw7Ab8noQxJRbVDyZCqkpJRJGX0d/N7BTfbaBvQ2WnbbeW2QrPlJPxewV14vX3WxSvjORe/5/jl+2tk/iVR/v/v/3f4AgiWtvaF8v0HAqD9wUV7P78X8N3MIC45mG+0rwVuZraegt/voSNqJyR1ohPlvnp6/UEZRcKrpA5FglBGd5Up9NOvvW29bWZ2SX7WHbCVhf22noHfk1BSpJIcDYvoXjtRMmbYf5R06F47jMzvhJKjHN7N74X6rRB4LaqP5FdGUZ3BPyDV7nU0rPtBRAd8Fv6SVDKUdNfxCeM4puCfgVep4rUk3VWk7hXoTMIfONpW7V67CwKfon99AEqkK34FIBb2DiX3OeYX6WjBgGuUAK5J5hceUlmSUcglo7ukOkP+IAkCoiSMcTJD0nEW7+b30vybjN3GBfFoxLPkj4b/ycArPna+ah79fzh//Mj/4aXn0H8Nwac/VjKUs+j/0ByU0b2OXjx2Hp8i/z9odlvDPutyX1pc+FXf2zn4PYljzvXheY4SwDXy6vT7P+avWpLRAvpImwFNkv/DQigpyXD+JY8p5vT87/fPYGv8fArobWNcbJ2C31N8uIWrVEvuRVqIn/Uupyfg9xQ32yBs3W2FZkpgt3ELfQZ+L+F7b5sSiNvK4lW5X1TPw+8J3r4Wl63cPq8AbbutQZthfrn/fzn8/12LlJPoZwKMmYXh2YhjqJ9AP+3v/9O34v8AzLQG1bO9yBUAAAAASUVORK5CYII=">
+      <div class="room-id">SMAC-024</div>
+    </div>
+    
+    <div class="qr-card">
+      <div class="room-name">ห้องพิเศษ 15</div>
+      <div class="room-meta">20C15 · ชั้น 20th</div>
+      <img class="qr-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAACbElEQVR4nO2ZQW7jMAxFnyIBXso36FGYmwU9Um+gHKUHKEAvA8j4s6DazmIQFDODxgJKGIIcLvzNUJ+fdBL3bD/ddcOP/9/8yAGyWpay06t6bdkNAOuPxvcFv0kCu6W0r7Y42dlXsiQ/BL77Jjew7IBljeD3quxkP378y8dO29rXF3NuhaV/1/P/n39fYbuklKhiO3/78//OXwBBwUp9KSCuy1vqxahiezy+L/ivKSUgv16yU7YL2OLsKaX1EPjum8KcXkVVZ2zCDn9+g3/Iah2oApOTJSDPgZ+IeXYAqqgKCqVOgd+yk9UUq5QlaqOqT1B/kZocuY1VrVcF/WuC+oUkagvl81vmN2AG/fMRf6iKNV6k11n4h+yDeQCpZY39JPmvOLZgHagtxynA+hz8ExRkUsse5N9GCzAFfo2aKzVqozYIIpqE/9Wi+epYH+XAOoBNwj+itg6/U2hUsRn4/wRXYJE6BuxP2lMqW2I7l9qOgO++ya2HCnXyOAstCvEM/H8CFre0klb2dF7cso/9ns6HwHfXIvJBPvnjX6hiDv4/wbVUle0cY5NS257S4tfslGPgu2+hn/toBCzmV3LrdZr8vz21UrWvtuh5eU2R/2ApzZD/bu/9b0yuWpbimkO/uWW36L8kaUw+ASbRD3qnoBilj8lt/DIBfgei/41CFirUsk+if9wkhXKmtqxG1WiHJ4j/CUjpPO62y22FLaX1mlYr2/H559NfgPq8vJ57VVYb46Dj4Puzfc7Pb4VeLn1jeUt99U7biz0c31fzP7qAqiE7IU7x4fP/nX/c3vErxnHxRebw+NPP99OH+n8B/6wT1abHMt0AAAAASUVORK5CYII=">
+      <div class="room-id">SMAC-025</div>
+    </div>
+    
+    <div class="qr-card">
+      <div class="room-name">ห้องพิเศษ 16</div>
+      <div class="room-meta">20C16 · ชั้น 20th</div>
+      <img class="qr-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAACgElEQVR4nO2ZTYrjMBCFP0WCLOUb5CjlG8yRmhxpbiAfJQdoKC8bZN4syullEmZgYkEXxpC8hZ/rz69KSTyy7fQQhh/833DkANmRk93kliUpwmL93fxe4G+SsprUqJJavEiW5MfnfwJSmllnQLfEOm8T2wRrKgfh9wpetU1sl1ZqI65j8XuKL+fbRwHg7HtR/Nfn/yVeAEFZ514s36aMAay/qGJ9P78X8CWlBHZ2wFhn1o8CW0ppOgS/x6bdWsckdayzt1BJh+8/RMOntix1yBKY3HpVHqJ/1vaVZt3mznJ2vqYFSBOFZZuOwO+JyZFEbbvbsV5bx7LbCP5HTocOUQJZ6picvRzeze+F+m1gWS1KIKIgt6w2gn5Aar22+GB1iOTpQB2C/wnIbgWTG1WsM/VKbdkZQf8UIGGd63b5ff5MvXrpbLAlerG383ulfrMDFuK519ar7j+PX78nYJuss2RfALDC0iH7ktJ8CH4PTRJYdgOo6lUdqBpkfgn90HpVdiTtn60YxAbIn93/hGyOcdJN0h6Ld/N7TX+2uFMF1mGXoIPkj9xi80Bt1PB8k9ow+idaJUbd819SRGEA/nvmtP79zx6LIfp/yE5Cc2a3eJGIxQj5f2Kdz25ntTQRIShV1Ktu8zH4PbF90HULIR0lcNcSI+SPxwhAdstRy24RiEHy/+7/4A/UFu10hPwvrBOQP9kmuGiDXuYM5fMQ/F7AQy1csyRfslSwr3stH4HfUzylOe5pgjXJgSXFFvoI/F7D5UsMMttEqU2+nNUOxO8xvn6kS6zQrwDrvE3GOsL8cj9/oTZpH1vk+17r8P3n+/zLehWh2fZdxBD7k/RzfvpW/A8EtAjMEtUiBwAAAABJRU5ErkJggg==">
+      <div class="room-id">SMAC-026</div>
+    </div>
+    
+    <div class="qr-card">
+      <div class="room-name">ห้องเครื่องมือแพทย์</div>
+      <div class="room-meta">20C17 · ชั้น 20th</div>
+      <img class="qr-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAACZUlEQVR4nO2ZQY7bMAxFn0YCsqRuMEeRb9AjFXMz+ihzA3kZQMbvgja6KSZBCzQWMIQXQf4iP9In+Ukn8VXsb1/C8I3/G446QO7xNPWWJSmupY1X83uCf5OU5epgklydHP+iX5//G5DSwrbs767PxLbslb3ClspF+D2Dm3IH82JOPNfi9xgv289UAW79SIr/+/t/hxdAULZKbfmzZhrA9gMT2+v5PYGvKSVouQONbWH7WWBPKdVL8Ps6dMagZQlafDi+fDW/x/i2FEh1zZ17SlleYGzLXinbcgF+j3Dze0rq7HW9de51BVKlsO71CvwehDpZyvKjYdGG+aDl3vIE/Qt1Bkg+IJQ/aOoM2gz6D+YtyzGP/NXhgnwG/3Cef2/QBoR4BmBT8H8DslTCiJrYFuwD89yZwf8gOTTJh0mdYcrSMAfGHP4ZzLHoXz7MhwkaNkX/CqvWwrDFLWBnRk9x/jpOO3cwDdMATJPMLxylMkYw6WhbMYhNoR9p0E7/SRR/ScddvJrfc/Ovh9vEdHQBZpl/UUfn8mGYY3HyLvk0/sf8WJjYoX9JY5b6Lx804Kg8ZwpMU//l6qi3Abk37DCi2BT6j/mrpcpNHudfTNiHPpdr8HsQkoYpzM/ZyEI8Pkn9JMuj/uTOCNkENIf+JUm9RRUN5x+L3En0n1JKhXWv7f4uYGwLsdi6BL+HeLgFz/q49TVLhXavjMvwe4intACpcq+wJXVgTbGFvgK/p/FYIe6VYq6+3uTX4veniMk9bAPmMb8TFm6C/P39/uWcAo5apD5J/ewA4dkIz0b4nyn2J+n7/elL8V//ogxPMK/+cgAAAABJRU5ErkJggg==">
+      <div class="room-id">SMAC-027</div>
+    </div>
+    
+    <div class="qr-card">
+      <div class="room-name">ผ่าตัด 1</div>
+      <div class="room-meta">OR 901 · ชั้น 9th</div>
+      <img class="qr-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAACcklEQVR4nO2ZQW7jMBAEi6EAH0c/yFNGP8iTFv4Z9ZQ8YIHRMQCF3sPI3tPaAfZgEcicDM+lSfY0m60iHtX+9rANP/3/66MAqIGCjiu8SlIei/dX4/tG3yVhDWsTYNe+lWlbqqQ4Bb7HpXDwGnSQmoIO+U+NIfYfABPW9pnJWp7FyfD9q6b7r8vvGXPg0te/ovRqfN/BL5i2j68JbUvHAbYPTGyvx/eN/lpKAS7hE0zbwvZrgr2UMp8C3+PSrVKIOt45JFTS6eeXFHysSepQcyHh3TSG/th1L4sCWC/B17wCZWZi3ecz4HtSCiTV4Nh2vFvreA0fYf8P/6Cbf6hSxw8vMQT/1cCrWlW7k1/hVU2D7H+3pgC8Q5KnAzYIfjWp1aAGmI4lWKtqw/DfJKmbFHRTlbo1oA/gn5GU5g1rUuvWugn8WNSr8T3vb6V+FgV9WyYAn1g71FhLWU6A70lJUjimg/+mDpiqNMb8hmMtbaek49oySW0E/pDOLR9cQIp/DkW3EfCHp4Qeg5y3QFrQMfiD1Gq4AqxhufN5KYyAXy3ZnpqZ/E8vPYj+38zD7c2eIzCM/kOZXUEGJljb53WfAdjOr/9vbEsNynsrZekATCbsqs/lHPieVDqffvDnGAFMORen5w8K6uE/vQbdpPA8iBH4f8sfghyBdP41jlfM6fG/sZVSyoSXmf1dQN8W7sHc6/E97adbuFapxlqlCf+aM8U9Bb6n/VIW8L2UfYatZJZSZkbIT+79td4uskyhFetF7Tz4/lW3/N/BsdZvXjojoNPPb/pPZX4iHc+WlKMx9DMA8s1CejbS/wyRn5Sf76cv7f8B7KIOMIh0OhIAAAAASUVORK5CYII=">
+      <div class="room-id">SMAC-028</div>
+    </div>
+    
+    <div class="qr-card">
+      <div class="room-name">ผ่าตัด 2</div>
+      <div class="room-meta">OR 902 · ชั้น 9th</div>
+      <img class="qr-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAACa0lEQVR4nO2ZQa7bMAxEnyoDWco36FHoG/RIH7mZfJTegFp+gMZ0QafLn6AFGguo4E0wC0+k4XBEF/HVOr59CcN//O9w5ADVqU5gcquSlMdi8W5+L+AmidYDFqDdY5RlbFWSX4LfU7yUjbEB0p2xHSvHCqMsF+H3Ct5E68DSOvn82/f/Nb4vYyurATc/i+Kfvv8P8QUQLOPjWNHYAgMYP2hivJ/fC/heSgGq2wLL2BgfCxyllPUS/L5eOlcHqxJYcFqopAn8c2wLlJXqfJZS1ReIsR0ry9guwO/JkjogJ6A60ToYGK3P0L+QUyWgSnILLFoPrLpVn4M/EK2ftKXAlFliCv23HtjNuTk39aNs1QG76c6YQ/8BcgMiDwILoHVNoh+pZ/6kKR5aqurT6L9JUrRenWiqUrQOxBT+I9WHeKp6tB5NYOefeje/F/pXgT0FA4At7AHV91KmqF/JLY+ApmgKoOlsB+/m94L+La2G1lNL1S2apD6DfpAUGRjyp5s8b5SKNgd/qedDy/zJGUEn0Y+kc/7QOi13vmsW/1dPtmfZulU3STGP/0fuecaGRwlM4v+cOsGi9eqWg6DI/jWBfr7l5CfzZ+7/0kS76+d2DX5P1uOmq4CMDfUUT5/DP/28Qla3zG/yRyHMoX9JkqPkD7Res4vNof9SSskRxOd3ATE2crB1CX5P8XP+XHWvvldpwT7Xs5avwO8pXsoGdqyWY2c5sJecQl+B30v4HqPcHLBjZWldvt/Ur8PvCT4+btKxcny/A4ztWG2O+UPmN/Uz/0tyk6evzuCfDpCZjcxs2O9LzeX5l//fT9+K/wIhtv2z6APsXQAAAABJRU5ErkJggg==">
+      <div class="room-id">SMAC-029</div>
+    </div>
+    
+    <div class="qr-card">
+      <div class="room-name">ผ่าตัด 3</div>
+      <div class="room-meta">OR 903 · ชั้น 9th</div>
+      <img class="qr-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAACVklEQVR4nO2ZwW3kMAxFnyIDOcodbCl0Z8GWtB1wSkkH9DGAjL8HytlTJgPsYSwghIE58PKHIv//ooq4F8fL3TT85P8vjwKgBh1T0Jt68xoGgPVn43sgb1I20Q2ocWPfOlRJcQl83+ZL2WgClqYFq3KAvSwXwXcvlvG7r4r1Y/3T4Vio3Zdr4Hs035zmr+/bsVLDPsp2MXxfxQIIFuxYrKMDaI5Ymtifj++B/K2Uwr69Bsu+vb5vy74t+3aUUtZL4LsfyghqIHlvUpjOuDx/ojCa09SbapiCKoFVeZ+A/1O/rDfVoANNNNWw3kSbof5SDathHfJfpKJ1mKh/UnCz5oDkCqtT4Jd6c6A3nc3PkOB5+l9Kz2Y9TwQDJplfA8vmqXLOU1DYNPMrlzxrTvMapiTPSfCTlcdyiknzLK8xSf80/yRPSb0lEU2iX/Kz+GN4UwvAJuEfGwWHKk/zQPNxl3w2vkfw16DKaalZfjYPmqL/h1U4BRd6c4VJPol/oGNAlSstdIpam8Q/y3vz3vQ5swoUNnzps/E95B/aaUGHEFDTTkwxvxrk36EGnButwajPxvcIfkUypwMdq2FVSiKaAH/2SXMFNaw3r1J+k9R/TK7kNM+DyOGdw//82z9YIj8v8lPgf2EvpZQF69w+ypZbuA4LHOsV8H2bH/vn45e/SuxvQFnp0K+B736c96/hH8ZFLGCO/cOZ399ov4/1xl5g3MKWfbsMvi9j1D/IFWKVBgvFNPVP5kzBPVbq+9bhY2WG94vP96/h/CXldSAXcZevf/l5P31q/i9LERTlp+9i0QAAAABJRU5ErkJggg==">
+      <div class="room-id">SMAC-030</div>
+    </div>
+    
+    <div class="qr-card">
+      <div class="room-name">ผ่าตัด 4</div>
+      <div class="room-meta">OR 904 · ชั้น 9th</div>
+      <img class="qr-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAACWUlEQVR4nO2ZQWojQQxFX6UMWaphDpCjVMMcYI5kcjP5KD5AQL0MyPxZqJPZOYHApAuijd3+C/8uS09quYl7cXu4K8OP/jUdBUCP8X6ZpqQuR363v0/oQxL2rBiK0Z68Bz3okuIQ/j7UW1uB20J7eq43twW2djqIv3tx2l+3tesytj89OOXld/w5iL9P6+O1netmXhdel//+/V/QJQcwB25tfbyeHwNMeRB/H+iX1hrweF2BHrtwa60th/B3P1QRKEhgZ+mojw/PTwqbMNIkqcsVI81LmsQ/kmMq8mOeDAXYDOcvYcK8y3uMrmq+I019jvyhS2nqgbTfRRZ85jh/l7xLlfMAjDTv0gzzD4qBeZowAT14K17m4I+8anYvYXkyME+YIf8f2M4UbSDhdQFzXc8nBtt6AH8fhGLvuQresdPlmE9Sv8rKIknyar4wpuFPUNjHiqIjTfUINkf9xugxFGTVbFDNt/raBP6lLu+xN7K9CgDzGfiz128yFPsIlyYYM+WPvOafNFctIsyZg/81/3t1sf72WyQko88xP789tkiSdnjaPPyPPfMLnrW/gqGYJP+lSpX+BlKgDn8W/wVPoAo5GT2Kq8f3/8DWbstoy0jGbRkJJ0hobb0tR/D3QfzbP8gVdPme/HPk/4ltAfoLzaKZTpC/HDi9HMLfJ/TaPzvAtib06wokl9aOP/8/UPvnbe3X1gO2c1uAS1vocQx/d6OWV5X2XY4pzat/TdJ/y78wT/P+PkjPwU+KMzU5Jzt/0qQYk8wPUGvnWrhBr/2nTbH/aT//n36r/he3bwPKC+WWcQAAAABJRU5ErkJggg==">
+      <div class="room-id">SMAC-031</div>
+    </div>
+    
+    <div class="qr-card">
+      <div class="room-name">ห้องผ่าตัด L1</div>
+      <div class="room-meta">OR 801 · ชั้น 8th</div>
+      <img class="qr-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAACVElEQVR4nO2ZQWrlQAxEX6cNfynDHEi+2Sc363+UHGBAXgZkahbyzzIJDEzcML0wxrVw2ZRKpe4mPlvHy6cw/Mf/DkcB0MO7RtpQkKbEAfD8aX7f4O+SukbiacKGJIV3SXF9/i9AaxuAjYUHcKwcK+xtuQi/7+D7tvDI/d7Db/G4xdX4fYl77vei/b7yvv7z9/8FLg1gsVd4HG27vd1vAaa8CL8v8EdrDehvd/AeJ3C01tZL8Pt0LZgAdnJ/sJILHY7Vq69N0L/2jX1rK8fqkm4aCWmvrTX27QL8vlgKEk9IUw96gI3EFWC6vP8jqSTUNXp4VzVfT1PXDPyDLknqgTTqK7LMZ47/P7oGpnJRADxtdGmO/CMBaQMbQA/SBqBAc+jHq2arECrIYSNhDv1rdA1pdAlT2kiTwsH7BPkThXcNbCj4sJ16Mk39hivOD+nhlH8yif8EiVNubzrN05T4PPXrqthQ/oOX+czx/yVp9Hg2suApnjGH/wRdI0HhaZKUJvB59EMPx8bThRw4e9kU/DUUXtfKn2ccncb/z8DQg8o8lX+m8f/gGThd4bV/Rd1PoJ8FEzu3ZIHldz1q2GuzuAK/b+bPcqEq4cR7IE0xv7ywN/C2eu73Y/WEBRJa2471Cvy+WKoVZUR0jVP8s+h/X4H+249f0UwL5K/BsxZ+nN83cJeEvS48ct8S+tsGJI/Wptg/OUeVHpRsqM0TmKR/OdThRY0tNYINbEzFXzW517WG3xn88+P8RTUClP+cI/Ak+YFn+OlSluxtYFPs/7T/56c/iv8BFsYHDiBqNlIAAAAASUVORK5CYII=">
+      <div class="room-id">SMAC-032</div>
+    </div>
+    
+    <div class="qr-card">
+      <div class="room-name">ห้องผ่าตัด L2</div>
+      <div class="room-meta">OR 802 · ชั้น 8th</div>
+      <img class="qr-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAACYUlEQVR4nO2ZwW3dMBBEH00B/7jqwKVQHaSkIJ2tSnEHq6MBCpPD0skp/h8JkC8CXuggYQ4aUsPhLFXEZ3W+fArDF/5vOAqAGmCuaIpWJSk/S+vP5vcA/yapyjtgUqCg5iji+vxfgFI2jq0GnR04V84VjrJchN8juOl8dWAxJ6//+/5/x29v35e8ibEo/u/7/w5fAMFyfHtfmo5VNIDjGyaO5/N7AN9LKcAtWGjLsXF8X+AspayX4Pd56aPyHlpnWKiky/sPafiYS+pQJWiK1k11Cv80P0vR2wZ7Dd7XHSgrC/u5XoHfnVKACXNMitZp3bzTarQZ5n9YZQfJU/mdpqDT5tC/vNNyz/olfkWr8hnyA5J3c0UDOqR4OiPOTcB/BDYUdNMYgnmVz6F/OSl18xxClbo50CfJzyn7bp5a6iZo2BT71wvQj036wbEB0Bb2DjX2UrZL8Pu0MjNgAjDlEsA0Sf+ComHeTVUuaWxbJsln0M+Y/xqtBmQ7GU3S+BbP5vdY/+s521jmT0YEnUI/8mzYU0hYzrxrHv/vaZWADf3n4yz+381/O8/HEpjE/5HUaZ2WgsE8Z37E6Wfzu48f5Rbc5Mux5fwvJuyH3rZr8LtTv60SciOrQzw+iX8ieQ2g1aCPLgxSWs/m9+j5w0eKzuSfdjqL/kspC5xrO18F9GMjD7Yuwe8uPtJCldfYq7TQ3lf6ZfjdxUvZYP917KwA9pKPV+D3GH6LPVfxubKYK/ab/EL8/lCKlvkTMkh7J3v5Wc5/xv+Xkf8lRUs7msM/AyAzG5nZGFl0Bv8sX/9Pn4r/BJpxGQPEpgbCAAAAAElFTkSuQmCC">
+      <div class="room-id">SMAC-033</div>
+    </div>
+    
+    <div class="qr-card">
+      <div class="room-name">ห้องผ่าตัด L3</div>
+      <div class="room-meta">OR 803 · ชั้น 8th</div>
+      <img class="qr-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAACaUlEQVR4nO2ZwW3sMAxEn1YG9ih3kFLkDlJSkM7oUtKBdFyAxvwDlX/72cUPkLWAED55Dh7L5HBIJ/FVHJcvYfjFv4ejBpAbFKNIrWZJis9S/dn8HsCrJIr5uLN7T0vfsqR2Cn538ZQ2+kbf1HbgWDlW6Gk5Cb9H8CKKAUsx4vrZ538fv368pRXg2kZR/Ozz/w9fAMHSX4+V/PEKFaC/UkR/Pr8H8D2lBOQWzDf62wJHSmk9Bb+vQyPMIUtOdYaESjq9fhKCT1GW4hWgqlUvym0G/S/v3pOzO3tu3NYdSCsL+7Gegd+dUENSbkTzdaoXc2pudYbzH1Lp46pRAmo4dY78l0GNnvU3+dVqlmmK85f5+ArVIZLHgTIF/wv9LcsWqhpLEX2jvFMsN2bwP0hGkWTB2UNIiwE+gX9Gsjz8c5XMi3kRVMos/Ssk1LIsy7yMd8myGeYXpHHaMX95kUO04xnqF7XqxaKFSRptq0iyOfJHcirU3ABC/CWNb/Fsfo+cf+R/cB5dICzoJPkj2WfaGCVO3uLmBPyj/8ocwjPnViX5PPqvVkOCYoUSJTCN/kseU0wjtxqLII/+NUH+XOjp2mpaOV7GCmsporzrYzsHvzsx5tzwnFSK8kgem0Q/YwQgtxr+Ta2OQpgk/yWNmaURzj+3McWcnv+FnlJKC6SV24sA7xux2DoFv7v42D9Ldm17lhbqbcVPw+8untIGpHW/rdCTGrCn2EKfgd9D+O7xF4N6rCzF1Par7Dz8/hXRfPPYwlnM74SFm6B+w78phi9pjC2fQ9kM+tkAwrMRno3wP1PsT9Lv/9On4n8AP+UO/iUCyc8AAAAASUVORK5CYII=">
+      <div class="room-id">SMAC-034</div>
+    </div>
+    
+    <div class="qr-card">
+      <div class="room-name">ห้องผ่าตัด M1</div>
+      <div class="room-meta">OR 804 · ชั้น 8th</div>
+      <img class="qr-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAACaUlEQVR4nO2ZTY7bMAyFP40EzJK+QY9C32zQmylHyQ2kZQAGrwva7aqZAboYCyhhOEDe5onizyNdxCt7vr2E4T/+bzgaAHVQpYAwhfU6HACP7+b3BdwlATEL1uu4MfeAKmlcgt+neCk7pueP3vCGV3WAWdpF+L2ydvzOTfdN3AKejRq9XYPfV3ET1tvcnxt1+KPsF+P3N2uAoEHBMRUD64hmYn4/vy/gt1IKc68D5l7ve5t7m/uzlLJdgt9rU9pwDao6Jg3XaZevn2g41rEepnqcQuBVPRao/2gQeOBhPchEVh0eJuz6/n/D1OB9UAeY6r0w97DOLCv0ryN+wnqV0ueA1DW8LhH/EtbrQNIZ/BwteJH4xySpDsAjbwQHFslfx1TVw6SjfqZ48xXyl4OtlM7Heh2uLJ5r8Pcq1eEB8Dv+JfU6rh8/b0BwC/sJXgc5wjw2ysZjuwa/lyb1sI4pTJm85134IvXHMQWO9aqe4gHrGqwS/xokeQ3PQoT1vIsl+Ad/mldAWNdwqa+hP6XAU3DWgZSeP5raGvxNKT7zIBpnUC2Rv+rgdbiGhymVT1Wvq/RfHWq/jmOXlW9yKPhufl+q/6T470DgNTuy+jL1UzpP4TkI5LOI/3MD7VI/W1jP5F1F/2Txb/OjDmLuj80bfmTBFfi9xmcppTRuAY+yY/39vgc0eG5X4Pcpnvtnf/74+S4xP4CyERDX4PfaclpM5aZMW8tZkhX674nPD7iV7cYscExhbe6X4fcpfnts1PuOqXHLf8L6dfj9zbL+H/N7zvKniltj/zMA6qn8c5GSWnQF/Vb+fz/9VvwXM7EIJb9oPdcAAAAASUVORK5CYII=">
+      <div class="room-id">SMAC-035</div>
+    </div>
+    
+    <div class="qr-card">
+      <div class="room-name">ห้องผ่าตัด M2</div>
+      <div class="room-meta">OR 806 · ชั้น 8th</div>
+      <img class="qr-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAACbUlEQVR4nO2ZQW7dMAxEHyMDXtI36FHkG/RIQW4mHyU3oJYBZEwXdLprftACjQWE+Ks/C4+l4WhEm/iozqcPYfjG/w1HAVACBYOqqEWSclvq+Gp+n8CrJLwBawDH6Lb0vUiKW/B7iJvt9B1vw1+Ac+PcoNtyE36fwV3nBrB4I3//9/n/jB/r67NtAGtcTfFfn/+X+AIIlv58brW8boUK0H/ion89v0/gh5kBJYBK3+nPC5xmtt2C38elq9qAIg3q4LJQSbf3T9LwcUnKV4CqqMNVYgb/9/ZmpjjMrARv2wHYxsJxbnfg96AUFAlvJaqiDurwNqgl6gzrf1nl8Ca1VP6gXlliAv0/4Q3qGiywqp22pxGteqHvN+D3oNJ5FEAdkOIZgDdNoh8pxQ+u6xW8FbVJ9F/JXfBWguEq0vAGjAnyM5Jw4Q1XURvehgvqdSJ8Nb/HeN/p++j74BgAdeEYUOIwm6J/pahQcwuGawCuIk3Sv78PLCRdx5ZLajPoB0mDSsZmUFRF3ig1fA7+udRSw3WdAhlBJ9GPIucPdXjDc+WbZvF/6T38kJm5RM0sPYv/p+Hk4ct7C0zi/xkeGNQMPHjLlcen0P8TfT+3ugb0Pf9aXPiLXvd78HtQ+l1BxoZyiafN4Z9BUcvMn/lNUa9GmEP/ufiXi2byz7vkJPo3M1ty7PlDwOg7Odi6Bb+H+DV/LlKJo0gL9W1j3IbfQ9xsh8Nsf9ugmwI4LKfQd+D3OVx6WQOo58biTXGsajfi94fK8F+uKVzLLE1GuAn6l0zLRQ2QrmuLIu/1M/hnAGRmIzMbmX+mmJ/Y9/fTL8V/AUyJCc2mRnO1AAAAAElFTkSuQmCC">
+      <div class="room-id">SMAC-036</div>
+    </div>
+    
+    <div class="qr-card">
+      <div class="room-name">ห้องผ่าตัด M3</div>
+      <div class="room-meta">OR 805 · ชั้น 8th</div>
+      <img class="qr-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAACb0lEQVR4nO2ZQW7rMAxEn0IDXco36FHoG/RIRW4mH6U3oJYFaMxfyM2yCX6BxgZKBAGiWXhCUcMRXcR3sV2+heEP/xmOAsACCxJXuEnS2BbPZ/N7AHdJ1Ja1vQSwZi9TX0xSHILfXbyUhb5sM1mvwDazzdDLdBB+j+BVFmwzU22Mz7H43cen/j4B8BL7ofjd5/8fPgGCqb99Tm4fs+EA/Y0q+vP5PYCvpRTgJQCnL/T3CbZSynwIft+HviJBEniyS6ikw+snQ/CpsvAEk8AVnmPl2fweyX/iCkxNQdYGDk5tZ+hfKJBkalQpPPGsLXELP0f+Y/9OGJU/tiPxc9S/WuKmZmq34le4qekk+c/aFA4kjOJJoJ6C/4XaLJhAwVRFX6jX2+IB+N2JkXmpZZWCrDIpawPyFPoj2V48LrWsLavAqafoX5fhnBVYrAD4xJpgsZayHIDfnZA0WvBoAVmVQJVJZzi/KHzoj6mNWrLwrJLaGepn92zgFgBD/CXte/Fsfo/kf6R6cAa/NeKT1A+K3e1QG3VkvkntHP5HGtUOu2e28HEdOIn+t68j8LUSrjiP/kMp5cv/O7Vt87rNAPTj6/+FvoCX13ZbmqqoV30sv/P8n+F7/Q/zMGyD7cXTTqKfSA0YLSD3WxiMv/Zsfo/OH8adJRjO32K/xRye/4VeSikT6zbz+Sog+8IYbB2C3118dwumq8Vq0oR/zuRh+N3FS1lgLTNlhl4UjJ/bfAx+D+J9UQA+ptCK9UXtSPy+xfs7eJnZXq8AfdlmP0P/Gv5Tpmb7IGto0T7XOrz+3N5/eVYxPBvD/5xiflL+3p8+Ff8HRhMBMG7OCmgAAAAASUVORK5CYII=">
+      <div class="room-id">SMAC-037</div>
+    </div>
+    
+    <div class="qr-card">
+      <div class="room-name">ห้องผ่าตัด M4</div>
+      <div class="room-meta">OR 807 · ชั้น 8th</div>
+      <img class="qr-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAACWklEQVR4nO2ZQYocMQxFn8eGXrphDpCLBFQ3yJFCbqY+yhwgoFoOuPhZqGqSTSZNAukyjBZNt7XoX/KX/reriPdie3o3DR/5f8ujAKjSwIABdB89t8XGo/Hdgd8kVentJ0BXlRTnx/8ElLIAWf/tkw9MLwtraSfB916048vNxPYcpVNFG97Oge/+/FbK5aXUYLveXsvy3///7/IH/8PAwAZUCWwe/t9KKUANanAJY11qsJVSrqfA935oD89BOiD3IldPX38UNrrXoMpr/FwffRL8Ug0bWH5KSiLVXH80vnv1N2xgo/uAKpe8BmMS/U2oCqtxWAiQfB7+7IaBnmVPF6QZ6t9Yr0Ksy1ivgtdntfhSRUltfjS+e/hDF13Zs5JGV5WTHf1ofHfwx6s0uks+MMnpnkNpBv1FAV2A5GCjq0pVTnf6DP27N6zVsNE9H+enHXo0vrv4E2S1c/IrLOs/w/xBh3LlRhxagKQ5+COvYVVewxT8QiHGFPgTZ9fonhZOYQrm4c+bZ04tcEl5qJkBfwMuun1ugLXhBdr3Kz1Ogu/O80sNS+bUsPQ/VT4H/+XZs9m82bmpwnPM/7B94GPpeehe94eaAX9qVspWUOUc5JnD/0fevFka0dEdTAHYJPqlfWAGg0N2U4In4M8TaymltP6tYRc566KXpUGD7XoGfH+I4/6NkWWXZ0cnhU5f/7ww3+fP3rZBXgTNor8A61fg9RrbWgR0bc1a92neH/VvAy4vC10NA+A21uU0+H4bb+9fah7kjxutieY/eWzp+xFgd6Rz+M/y8f70ofkf2/kXZYpFqYEAAAAASUVORK5CYII=">
+      <div class="room-id">SMAC-038</div>
+    </div>
+    
+    <div class="qr-card">
+      <div class="room-name">ห้องผ่าตัด M5</div>
+      <div class="room-meta">OR 808 · ชั้น 8th</div>
+      <img class="qr-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAACYElEQVR4nO2ZQY7bMAxFn0YCsmRu0KPQN+iRirmZfJTegF4OoOB3QXXaTSdBCzQWMIQXsbnIt0R9/k8X8VHcXj5Mw2f+3/IoAGrk5QqvkpTb4uPZ+B7A75KqutSrpEBBzbeI8+N/AUrZODaObRwFuF25XeEo7ST4HsmbsH770pt18joXvrv5vR1bw4FLzEPxX///L/MNELRjGw0d28ABjq+YOJ6P74H8XkoBv4Q3aMfG8a3BrZRyPQW+j0Mzev4GH0wKlXR6/iEJH5PCB1QJXOHDVBfgT6QOLvWqrmBYBwfH+iL9i9lt5xb4sD7wGr7G+gcDBkzY0sAVDHyF+n/JOrmoN7io38pWA/CLXjm2E+C7E1If1hUO/r4LA7C+iv6p4Y29Bpg4NuwV6zVYQf8gCeuShvUaDFOVhnVgLMI/WMc0ftbSMIFjS/SvF/D6fRvszXoD8MY+oMZeyhLnV78almmYBmBaxL+k/+rvp2C2LVM+XAD/+/rnbXg6yrkXz8b3mP7seWGaXYBV/O+snxpeYxIRpmE9Hy6BfyRVMjVzDZc0VuF/SeG/e/Y8AovwP1IKHq9Bvkiu/JTTz8Z3P39sqTzf17+ZsFd9386B705Moxs+nZepzuLpa/BnUNVT86d+SyMMLFL/uf459iSVfw5yF6n/UkppUK7+9kXAODZysHUKfHfzUy1UvV5ir1LD366M0+C7my9lA25Xz7GzAthLTqHPgO+h/D7SQuK3K826Yr+onwffnyKde3Im1tO/kxJugfP76/sLIE3bknS0Bn8GQHoWUrOR+meJ+Un5/H761PwP35QIVxNavMIAAAAASUVORK5CYII=">
+      <div class="room-id">SMAC-039</div>
+    </div>
+    
+    <div class="qr-card">
+      <div class="room-name">ห้องผ่าตัด M6(R/T)</div>
+      <div class="room-meta">OR 809 · ชั้น 8th</div>
+      <img class="qr-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAACW0lEQVR4nO2ZwW3sMAxEHyMDe5Q7+KXQHaSkIJ3RpaQD+RhAi/kH2pvTTxY/QNYCIuxlNQePJXI4pE18tq5Pn8Lwi38PRw2gNEqjV6l5kaS8Fu+P5ncHf5dUFFJQJYUaJd+inZ//E2C2sC1XW9TW60z+2Gw6Cb978KqiAC4NalDjh5//fXzaXmwGuLQ9KX72+f+HT4Bg2mZmyttzxwG2Z6rYHs/vDnw1M/DSHJi2he1lgquZzafg9/nSscCL1PHOLqGSTq8/pOBTQwqgSOBq3qvKAPqJFKW52q2EBTg4NQapX2S13QsW3mt0vDQf4/wbpSGFFP1IATU6PkL8P1HjfXabsZmL4mpLaYBf9Mq2nIDfF0uKfri4Dhk8Hagxgv9BR/Km5uyvUKMoxoh/BXiaz7TQReo1gD6G/qRaqlcVRa/Rq3JnjPyF0ta+WXkzAHxi7VDaajZE/iplkxp5C52000P0L+kfQruF0F62shEbIH6y+Dp4abDLkUva7+LR/O7rf0NH/wveYbegQ8SPQu1wOzWoefKhUfS/eT+qAHWPf0l9HP0/jj1uO2qj6P/N/3gaHmrkyVOHiP8ntmXCbaa8Lbk1VVFflX8fz++L9SGVcEuBHMQNop8URcmZ4TEC7QmNEf+SpIaSP1CzI/ZB4t/MbAKbef8joG8LOdg6Bb8v8XQL2bCsRZrw95l+Gn5f4mYL+Pu85thZDVgtp9Bn4HcXvgLZuV9nphpq60VxHn7/Wtl/lb0Li+zfSQs3QP5+fH/JLiBtp9o+1xqBP0D2LKRnw2924vT87ff76UPxv0j2DE8h/sElAAAAAElFTkSuQmCC">
+      <div class="room-id">SMAC-040</div>
+    </div>
+    
+    <div class="qr-card">
+      <div class="room-name">ห้องผ่าตัด S1</div>
+      <div class="room-meta">OR 810 · ชั้น 8th</div>
+      <img class="qr-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAACTklEQVR4nO2ZQaobQQxEX0cNWWpukKNobhZys56j/Btolh9kKoseBxLI/4Ys7IaIBi9qUyMkVUlu4qO4ffkQhv/4v+EoASyBAMpVPiwDgKhn83sAD0lAcZQPe2uce4FJypfg9yne2o4LH51oW5gGwNn6i/D7KPr1e2517uIQ3DpWo78Gv0dxl2n0c79tWMZ721+M39+iA4LOsRO4boAPRHdxPp/fw/Mn/njACvMHzUgswzRwKUP3WIB/Bj7m/FGGEpMgTKOWyH8CTAkAcOGyjHLhK+RfgoAoH+WaQiypYJX6MQ0lcOUckIYybAn+moaHq4sl4JLgVerfJckyIGp29PRya/APCJPKdZ+f07zFCv37BQ5LCvrZ3tsORyeK47ZRr8Hv45AGhCXlY9pmpnnWsFyifjCNAlyzi8tVLnwR/dLAx6z/2byWUXCJwrP5PdK/koqwxDSmecCHklqgf2fCwYddmjXuxYPWqP8oH5IuwYWaRk5jEf9A+ZiG0xJpZv4StUX4a37CfEqmkV6lf2fbzpxP52Matob+cumUCx+WcN8IIFaZ/0os5wmOIizDpDmIFuCfMT1bgWWUD5PmWyT/mszvQjx+rTNr+J/f7w9zHFnGZSSeze9z/GyttU4UvLcdH1/f9oIOt+0V+H2Kz/vz0b79MInzO9A2ikX8/7V/jVlH1yKWsMb94Y6f3ztH2w7OBuDDMvq5vwy/v8aV/+RSAemaQrlE/u/3Zx+3b+KMY0t72wTvnV7P5/fQ/QQsAx91HVKm/2EF/9b+/3/6VPwnatAOrRfSDkUAAAAASUVORK5CYII=">
+      <div class="room-id">SMAC-041</div>
+    </div>
+    
+    <div class="qr-card">
+      <div class="room-name">ห้องผ่าตัด S2</div>
+      <div class="room-meta">OR 811 · ชั้น 8th</div>
+      <img class="qr-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAACY0lEQVR4nO2ZwW3cQAxF3+wI2CPVQUqhOkhJgTsbleIOqOMCI/wcKDu5ZHcRA7YGMKHbP+gP9Ul+joq4F/vlLgzf+MdwFAA16NbAFV4lKT+L96/m9wR/l1TVOtRwqSmoeYo4P/8LUMrCtlS1bi/7TD5sZToJv2dwO+r4GmANa5/8/g/j67T9KjPANY6i+NT3/yc+AYJpW5i9vs7CAbafmNi+nt8T+FpKAa8B+LQtbL8m2Esp8yn43Q+9BXiVOt45Wqik0/cfsuFjraoBVcop0E11iP5pbS9L35bbTA1u8wqUmYl1n8/A70EoqFJVO9KOd2sdr+Ej5B8FNVDQob+VgIKOj6F/tY5Xtar2Ln6FV7UR/EPyPwZWhxRPB2wQ/vGXhEzHEaxVtUH071iTWjfVoJuq1K0BfQz/TA3HBC61bq2bwLEh5tcFuM0oVlgB8Im1Q421lOUU/O6GpGz1WMOUJYBpkP0l/UPrZBUcZ+kmqY2gH9K5kbY518lwSce3+Gp+T/nPOFxoVvH7IB5DP0rZoPBuDcvMNw3T/0m22TNT/5L6OP3/KIG3nT1LYJD+n/2TjtdjkLXMPDaE/i9sBTyvTToAkwl70etyDn4PItuOwhW8lwCmdESnz3/qvwF5BdFTNgkNov9jBAQ1SOdf49hiTs//wlZKKRPsM/sPAX1byIutU/B7iKdbaFdJsVZpwm8z/TT8HuKlLMCtLHntrADWkrfQZ+D3HF71cg3A95nJmmK9qp2I3z9C4eA1PEdw7u+khRugfv/8fyFnsY5ZkL5iBP4AubOQng0/lvoB8l++/59+Kf4bR14LDv8oAV4AAAAASUVORK5CYII=">
+      <div class="room-id">SMAC-042</div>
+    </div>
+    
+    <div class="qr-card">
+      <div class="room-name">ห้องผ่าตัด S3</div>
+      <div class="room-meta">OR 812 · ชั้น 8th</div>
+      <img class="qr-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAACbUlEQVR4nO2ZQW7rMAxEnyIDXtI36FHoG/wjFbmZfJTegF4WkDF/QXebBL9AawGfyCLBLDxShsORXMSjOm4PYfiPfw9HAVADrIErvEpS/i3ef5vfC7hLwlo/V3Hve5n2tUqKS/B7ipeysq9At/uxkB/2Ml2E3yu4CTgW5gBrWPvh538fnz/ep/wSZ1P87PP/DZ8AwbQvffL6sQgH2P9gYv99fi/gWykFfA7Ap31lf5/gKKUsl+D3uHRWO40I75wWKuny/kkaPtbOQSDlFOimGiP4v7WjlA5ADT6XDSgLE9uxXIHfk1KQ86tKCu94t9bxGj7C/qOgBt2a1FL5HVfQ8RH0f8PasfgcTDCrHWWtAfisO/t6AX5PSrn54eAdUjwdsKYh9KOWElLQTecSrFW1QfTvpPit5RKq1K0BfYD8jCLDm3dTVevWugkcG2J+3YC+r93uc2wdwCe2DjW2UkboX6mGY6pqmLIFMJ3j4Lf5vZYf0n/OtdTwbpLaCPpBUsfBawAoXJEnSnUbgX94RgipnY0MZwQdQj+S1FI2WMNy55uG8X9S7WfbhtdwSX0Y/8+0cCqHrxYYxP/Jq6r0n5RQ7jw2hP5v7KWGl7cG5P5PJuyuj/Ua/J6UlIHnPAJnC5AdMYZ/UtUy89fs5fhqhEH0L0mBwmuQyb/mFBtE/6WUCT8WPt8E9H0lL7Yuwe8pnmnhPus+x1alCf9czl6+Ar+neCkr8Pl17awAtpI/r8DvNXzaVwXgx8JkTbHNahfi9xjf36tUFo63O8C+HosPcv/gktJCcxaciTQG8c8AyMxGZjb8PNQP4J/l//vTX8X/Amq0/n82nlGwAAAAAElFTkSuQmCC">
+      <div class="room-id">SMAC-043</div>
+    </div>
+    
+    <div class="qr-card">
+      <div class="room-name">ห้องผ่าตัด M7</div>
+      <div class="room-meta">OR 813 · ชั้น 8th</div>
+      <img class="qr-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAACZklEQVR4nO2ZQW7rMAxEHysDWUo36FHoG/RIRW4mHyU3oJYFZMxfyG13TfA/8GMBJbKIPYuMlCE5lEz8FPvLjzD84v+KNzOzpZmVDaCtCwBmZraegN+dULikpNohhUtVQQpPksL7s/k9gputtDWpfrxe98L40Gw5Cb9H8Ky9kIJLQK7kejJ+9/HL7d0KwCVQ/P/f/zt8AQRLKxTU3sAB2htZtOfzewDfzAw8hS9AW2nvC+xmVk7B7+fQZ3Q8SR0fX46Xz+b3SP1MElkpAJIErvCelaaon/nam+lmHVLwUTbACgvbXs7A704oGJt/NCy859rxFD7D/qMgBT3XDl8poKDjc+hfteNJNal+iV/hSXUG/4CCztGwOuOP8A7kSfhLUk3hCifrWEKuSXUS/TsgiVxT0LOS1HMFOjPwl8gi1w5Jtefas8DJU/SvF9ram/XvN76wdUixzTG/SCn86L9ZPasDWZPML2P+qh0n17GWFN6zpDqDfpDE0W1hLCd8JEXPM/AfM68kVbLAvxrxJPoZFmJ4zkoeO181Tf2ngzQ616H/43GO+l9HChy24TMFJqn/fJPPNYXzaUTJU+j/hWbj2OQSjP1fsshX3dZz8LsT0uhZLtVhG9IhnjpJ/SSpAqMF9CGbAU2if0kKPwYxIB92ehb9m9nCZsX3VwG9rYyDrVPwu4v7Yf51TbElacE/ypHLZ+B3FzdbwffiHwWaKYDNxin0Gfg9hG+62SUA3wtLrortonoefnfw9m7F98L+egVo616cNsP88nn/kgLpGFuGqZujfgYcN0dieDaG/5ni/MR+70+fiv8BB8AHi3JkRoAAAAAASUVORK5CYII=">
+      <div class="room-id">SMAC-044</div>
+    </div>
+    
+    <div class="qr-card">
+      <div class="room-name">ห้องผ่าตัด M8</div>
+      <div class="room-meta">OR 814 · ชั้น 8th</div>
+      <img class="qr-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAACaElEQVR4nO2ZQW7jSAxFX6UEaEndYI5C38zIkeYG5aPkAA1QSwM0/iyopGfTTmOm0VEBTRiCXH+h7xL5+Ytu4lk8Xp7C8Af/fzgKgK7RpR6kKW30cAA8v5rfT+AuCfze2mPzNejBY6NLilPw+xRv7cLeVgnIvS37NW2wt+Uk/J7F8nGX+yZumB4La/6u5/86/LHxaNfWGib2y29//n/DF0Cw4NjfgLit31oujon96/n9BH5rrQHr23UNlv0KvgaP1tp2Cn7PQxXhaUpTQpqwY/n0+onCgS5hShO4gi7V4gz8SVzSITkmTD283sIM/Gv/h4KuIalL2MCUE/RfpAEoXIHCpVFVUIsz8FfaANL0r8wfwAz+BwXSUICprvVD0mbRH3o4JiBBGl0CBybJf/WoKvAEbPSqAjyn0B8NaRzKEyX+4zgCzMFfiuOKDWxQcqRJ9F9DGpgUnqDwHp4APof+SGmlP+NDQquLTaL/o7rth4UDetDDJ/E/njakoSIMaaMa8Qz6/wK3NWgbj+12b5c1vNfXdnm0yxn4PY/a+aOEdeR/GelZ9L8Mc9Eu59M1j/6H15lFwbHnNt6L4vz8XwDpdcHBu17Xt1b5D97aDPkfnqbDRYSnjS7VZw7/Ft7DsZGHl/Dv2BT5f8wfkGqUfkxua2UC/gHUtNYp/x9+vJQJ8uflmD/vlwXSxgKPvwaQ3KRxBn6f4q1dgAT2632DvbXt1jZf9vPrz3e8bTfsdX27VBfrcTJ+n+Fpg/2asL61++Zp476did8Poo5aNbN6bwRKqCo+ff2+6094V/FXD97z5/z825//T78U/wfACh0ZKTUrcQAAAABJRU5ErkJggg==">
+      <div class="room-id">SMAC-045</div>
+    </div>
+    
+    <div class="qr-card">
+      <div class="room-name">ห้องผ่าตัด M9</div>
+      <div class="room-meta">OR 815 · ชั้น 8th</div>
+      <img class="qr-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAACaUlEQVR4nO2ZQYrcMBBFn0aGXpYhB8hRyjfIkYbcrHyUHCAgLwfK/Cyknl1mmgTSFqToRbv/or+lX1+/7CI+qvPlQxj+43+HowZQG2rU5mpeJalvi+ez+T3A3yVVhRSYpOg3UiW16/N/AUrZOLazbMl+rvQPR1kuwu8R3IRFbdwaWGBxMX6f4vvtx2tZAW5tNMU//f8/xBdAsBwbq+tYKw5wfMPE8Xx+D+B7KQW8NhacY+N4XeAspayX4Pdx6V6JVynx/mX8+Gx+j/hnlTCNg0ACV/M01Sn80+KtlDxK+Rq18bbuQFlZ2M/1Cvw+KTXShMVYdjwtEq/NZ1j/HhtIkOK9BdRIfA79KxLvZ9a7+NW8KmbID6gvfgNI6OJJwCbhr5CiNlcD07gFi6qYQ/8jdiotaiNNVUoLIKfIz4oqdf1LkRZpAh839Wx+j/mPdxeSontp4lUxx/wiJd7zD6Y0JWCaZH7p81dIwkLSOLb6IDaFfiTw2nxcNu8T5diLZ/N7KH827lsg8IQRQefQD1LURm2eFlhf+XEozMDf00LqJ9fQ/7icxX8sMI3YcG+BafxfMXq2oeZY9JXHptD/C8dW1j6wjFpM2Hf92K7B75OSlPf802NDHeKJOfzz7j/9CM4umw7NoX9JGjNLoyf/Ojri+vpfOFag/tzPlfyiE3LZKiw/L8HvAbynhbgpbm2v0oK/reRl+H2Kl7IBZ9neVjiKGrCX/hT6CvwewxN6F58ri4XaflNciN/H+PG64GXl/Pod4NjO1Tm2y/D7bb2/fxn5f3hR99UZ/LMB9MxGz2z0/DPF85Py//3pU/FfT9cgE9gJEOIAAAAASUVORK5CYII=">
+      <div class="room-id">SMAC-046</div>
+    </div>
+    
+    <div class="qr-card">
+      <div class="room-name">ห้องผ่าตัด M10</div>
+      <div class="room-meta">OR 816 · ชั้น 8th</div>
+      <img class="qr-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAACZ0lEQVR4nO2ZQYrjQAxFX7UMWZZv0EeRb9bMkeYG5aPkAAPyMlDmz0JOLwY6HZhFXNAiiyTavFS+pF9yEY9if3uYhp/8/+VRAFjQcan1ql6bhQPg/dV8T+RdShGt+4xdC9vSwSTFKfgexgQUnKq9/r50Cm5aAbbZ/rye7xl+gG3WdRarYJ+w3qZz8D2br43apm3ZZyz8VpaT8X0VEyCYoIBoU4XaEFMV2+v5nu4//s8LGKH/oIxA4aZGlcJ1jwH4w1P8+V6BSeCm1oc4/3CF9ypTA6iiysJ7FXWE85csnCoFvcqCnGgdRtGPqfXa4DhzQGoKtyH4lYaHrGKTgENLQ+g/e06qCO9Z0TgwRv2qUZUSOn5LpHnzMeo3abNbArVZ+PFxDH63ewuCT/1Lahbn18+R76wdFHToVbeZMnObT8P3dUg5fF1xFK+FdwAfo/9kn8ctMLU0D9SW42wM/sDUqO0+y0Rt+V8MwH+3CtmIOvTaFC61MfyDWscBU07hPHlyqA3AHxytHjoOnncBBWPUr5Rla9KnizY1G2X+qgE9bUPA/UYJPor/SfKE77jlRM5d3Kv5numfh/hrs/BeDy3lUDg9/xu1TVu5hAP7+69LAGvfyl6WS5yB7/t8joDL9cOCvi232Sf8qIIz8D3Ob6WUMgGst7JQ2+W6dJhgn8/A920+98/r/q6LxPYBlJkO/Rx8jyNvi3kF0OcUCBhj/3DPbwusZV7ZChy3sGlbTsP3Vdz356zasOtsVaWuxze00z//uu+fa6OKzdc57DoLbhNTfz3fM/6N3D+r9WORcnjREfxb+Xl++tL8Xx/8A8Jr7GMnAAAAAElFTkSuQmCC">
+      <div class="room-id">SMAC-047</div>
+    </div>
+    
+    <div class="qr-card">
+      <div class="room-name">ห้องผ่าตัด S4</div>
+      <div class="room-meta">OR 817 · ชั้น 8th</div>
+      <img class="qr-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAACbElEQVR4nO2ZTYrjQAxGX3UZspRhDjBHkW8W5khzA+UouUF5GZD5ZlF2wywmHZhFXNAiELA2n2X9vFIV8cy2j6du+Pb/nx81gNoAxyJNaVGbA+D5bn0v6HdJtZEWCWokqHmV1M6v/wMoZcHEulyal9mrAmAt00n0PbNp/1/nhMeP3w7bRM2YzqHvVb9FlS736zZTmz/KcjJ9/7Q9/6XEq5SmbuPk/62UwrpcGqzL5b5M6zKty1ZKmU+h77nt4W7U5lKkqX+RbqePP2qORf+puRpVAq+KHKP/UxtpB0eYMNXmacJGiL+k5uBpkaY+iCUljJI/UiR8xhyQoo/gAfRLWPQUOpKffQQPkf8KcKkzm3f4AQdGqd8+fDFVBcdXUPNB6jdq6wXrCVjsgwDPUfQraiMh+cx/9fc6vf4P1us2kxaT6dLfwvSYKTOP+Qz6vjAp9hJue/HW5gngY/Sf5pj2Lqro8ICFGiPk/wege5m4Able4ZYWwDZT78sp9D21AxWit82E7CCnGIMfFGnqzKNGZwk1elKNoZ++fPDEwdXoID1G/R6Ttw/fTj6148QA9buj5rG2gmOjBT4G/+yVG1gAidfmVaqKEfonn8HvR+C0qFI9NhID6O/A0zwtjhEWvXhH4J+/9g9deZpq8x0k3q3vBX4rpZQJErayYHG5LwkTbPMZ9H3p955C289fVWK9AmXecfoM+p5bPy12ctvLdt9CDLF/OPzrdStlm2+sBfZT2LSen9+O/Tm3nKj3uZqK3foTEae//5oAwWRRBavf5lbvs+AxMeX79b20f4Da9suvfpfUT8Qj8Fv5vj99q/8P8X4eWOddmwIAAAAASUVORK5CYII=">
+      <div class="room-id">SMAC-048</div>
+    </div>
+    
+    <div class="qr-card">
+      <div class="room-name">ห้องผ่าตัด S5</div>
+      <div class="room-meta">OR 818 · ชั้น 8th</div>
+      <img class="qr-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAACaElEQVR4nO2ZQW7kOgxEnyIBvZRvkKPQN/hHCvpm9FFyA3oZQEbNgu6/TDdmgIkFDOGNXQuX5GKRoov4Lo63b2H4h/8ZjgKgBjUYmMKqJOVnsfHT/F7ATRLdBzSg38de2r5WSXEJfk/xUlb29Xj3wXYs5MVe2kX4vYJ31YDut4DudP/L7/9jfGv72jDgFmdS/NX3/ybeAEHbP74a9XMdGMD+H13sP8/vBXwrpQC3MKDtK/tHg6OUslyC3/ehR5xGhA1OC5V0ef8kDZ8uyYGaCwkbXTVm8P9+P8p6en7wtWxAWWhsx3IFfk9CAV1AlRQ2sNF9YDVshv1HgYLR/aQtDUzZS0yg/ze6l8Ua3IKb/ChrDcBuurOvF+D3JHLzFQYMyK8wgO6aRT9SDWrY6DqX0L3KZ9E/mOSjew1GV5VGd2BM0D+n/ztdA6vy0X10gdFnqV8Akiuo8tHzLGBVPsP5JcVvYDWgK1OArrMc/DS/V/TzKFjnWjKRJZ9DP1JW2/M2TJEnSo0+B/+00OQMNuBsQefQDwpqmCJPjrnzrln8X0q1D86euYZJGrP4/6kcH/8/CVPM4/9yHi6ksFzIyPo1gX7e2Few8u7t8ah10e/6XK/B70mc+s/8xeiqp3h8Dv8MJM+eP/s3hWUuTKJ/nSUgrAbZ+desYnPov5RSGlYWjncBY1/JwdYl+D3Fs1u4S15jq1LDvhbGZfg9xUtZwcqy5dhZAWwlp9BX4PcSvulzTQs6Flp3xXaTX4ffE3z/eKTAHWBfj8UmmT+YpCqnu3QeW7Kpm8M/AziHD2TPRvY/U8xPyr//pz+K/wLvuAjmsoFWeAAAAABJRU5ErkJggg==">
+      <div class="room-id">SMAC-049</div>
+    </div>
+    
+    <div class="qr-card">
+      <div class="room-name">ห้องผ่าตัด S6</div>
+      <div class="room-meta">OR 819 · ชั้น 8th</div>
+      <img class="qr-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAACaElEQVR4nO2ZQW7rMAxEnyoDXco36FHom/Vq8lFyA3pZgMb8BdXsmgb4i1hAiSAxMpsJMSSHTBGP4nx7CMMf/n84coDqBCYnmqL16gaAxav5PYGblCLageo7xxZQJfkl+P2Kl7LRVNXLaqV8VnWAoywX4fcolvF5rDo2sRucCzX6cg1+z+Kt0/pybOdKdfsq28X4/RQLIFiwgtF0Aq0jliaO1/N7At9LKRxbdTi299u2HNtybGcpZb0Ev8ehDLfqVPVokpu+4/L9E7ml+PNZTpXAqnpM0P/H/JIUEEATTdUtmmgz5D+z7RYQTdXJiRb5o17N7xn9SD0HbuYckLrc6hT8JVqvTjR9i58xgqfQvzpNUno2i6xoDJikfo0hnj5+i6d5s1nqt/qoYoDW66gIiyn4Z/49BXPX/1DU5fm/AVU92AN7d7KLfq2Ula/1GvwehtQz1fJRvDkLwOboP240SarqVT3NA62PXfLV/J7Sz62UdT9X4viEPVoHzpV62y7B72FodM7RNgOi9RzKs/iHaB1M6tVJLyEnRTUBfymaoimwwMDkw0hPUr9UqTrVySsEUNNOTFC/w2oOw+zw/Q42h/9Rj3xqHQisulUpd8kJ+KfPT/PgFq1XKV+T5F935rQcYT2Ldwb/c78/UN2SeTSlnZiB/xtHKaUsEOxn2Wj9/bYFLHCuV+D3K573ZysfksTxCZSVcY64AL/HkdtiKkdZtuMKMcX94Rs/Ps+Pfq47R4GxhS3H9f3bHd+r837baFrY85to/Tr8foocvjWnsBtNdxc3x/3HIfff1iMXGU//wwz+rfz9f/pS/B8IPA88w81ePwAAAABJRU5ErkJggg==">
+      <div class="room-id">SMAC-050</div>
+    </div>
+    
+    <div class="qr-card">
+      <div class="room-name">ห้องผ่าตัด S7</div>
+      <div class="room-meta">OR 820 · ชั้น 8th</div>
+      <img class="qr-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAACYklEQVR4nO2ZQYrjQAxFX00ZspRvMEeRb9bMzSpHyQ3kZUDhz6LKgVl0umEWcUGLEIL/5kdW6X+pingVj18vYfjB/w9HAVADcAVpSms1HADPd/P7Bu6SgLQ/QI0r+5ZQJcUp+H2Jl7JhAsrqpXxUNYC9LCfh9zIUDl6DhLQmqSe/BjWmqB8ATFXtctseKzX8XraT8fssFkCwwGNxTA/AGmIxsb+f3zfwaymFfbsE7Nvlti37tuzbo5SynoLf61CPoAZSw6RwHXH6+kfhWMNaWlO4giqBV7WcoP93/XKFSy0BE6Yanibs/Pn/hSmhrACY6q2wb2mNvcygX/TMSw1GzgGpKbxOUf/qhoc0HcXPkOCJ6l/qFi4PRQbmOL8j4UprR//s5s1nOL/0zA8LCliroxd5TsE/vKr1/MOz/iW1ifzbvZQaTxeq+0pZua+n4fd5jOZpyuPw1vAE8En6j2NKUw16IYFjbcyS7+b3Lf0KsFaHZrU0Ya2/iyn497FrCG6fwoYoT5F/0obmKuguTgE2iX+W0lr/C4n3LcooqlnOLxwSoO58qlqdRn+H1CrGLqt/g0/if1qOhAMkXsOr1BvRBPzDMUmtrw3TWpX6Z5L89w20p7WuAr0Rgc/gf/7ZP3Tmaarhw0i8m9/X+F5KKQue+L1sWLvctuwbrfUM/L7Ex/65/P5zkdg/gLKSfRw4Ab/XMfa3anoeW+uzJDPo74HvH8teHuuVvcCYwpZ9Ow2/z2I5flxzod7Waip27U9EO/39V9//qG8LuxbUeIra+evnef81nH8f5w85Pn//LD/3p2/F/wL5whZaM2nczQAAAABJRU5ErkJggg==">
+      <div class="room-id">SMAC-051</div>
+    </div>
+    
+    <div class="qr-card">
+      <div class="room-name">ผ่าตัดติดเชื้อ</div>
+      <div class="room-meta">OR 821 · ชั้น 8th</div>
+      <img class="qr-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAACeklEQVR4nO2ZQY4jKRBFHwWSl5E38FHIG8yRrLoZeRQfoKVgWRLozwLcms2UrW6pnUgdK5u/yGf4GXxwEN9V//hWhr/67+o1hBBSDX07qDt1TwCEEELYT8D3VM+SsAKEa4Gj1ZDqHiX5Kfie6iHs1D06uod+LX2jb1BDOgnfK7oJ6NdycbAyluNPPv+39SPV23D+xZH/8ef/op4AQaq3r5TjfRMZoP6Difp+vhf0I4QAXBzIqe7UW4IeQthOwfd96VHjcyM3cnwMtnfzPef3HCVMUgGiBFmemyl6Pj3/B1Z6CI0j1V3O13YAYSNx9O0MfE9KjqSoEj3LcyM3K40cPa8w/8jHTygNhvMbWU4jr+F/lUaOKlj5aX55jipaYv5VmhU5kBsM8zTAluD/AOL9lkBOMlF37BMr0Vkh/yQgmEPpV0/30MxTo0MPtJTfzvfK/vVIazmqNCvNBBlbZv9qZKnMLmTCHm805/f/zAyM2GZqpgaYorTC+4s8T89YkTS3LZNU1vDPf+cfRvOXNNfi3Xwv5U+fKRTT3AVGBF3CPyp6hB+sYGPm5+AK/Go28//IzNGzpLEKC/A7jcygnSNjLRbp/z+n2sqw0PiKLeH/D2pI5IvKxedQMmGfuu/n4HtSmofHcX7MmOI0T1mjfzpRJTrRc3TasM2QFvH/3AIGP2Czna7g/0TdgPiDvsFVHVraI6Qfp+B7QZ9p4SJFP6KUyF8b7TR8T/UQdji+wj6uneXAEcYt9Bn4XtOjH9GB3DeSFflxUTkR3/d6vSVy3+jXT4C69y1T99Pw/W+NtDzuT6R5bHlcCq3QPx1gZDZmCppZdIX+Gf7+f/pW/V/OTQRK+AC6YQAAAABJRU5ErkJggg==">
+      <div class="room-id">SMAC-052</div>
+    </div>
+    
+    <div class="qr-card">
+      <div class="room-name">ห้องผ่าตัด L1</div>
+      <div class="room-meta">OR 701 · ชั้น 7th</div>
+      <img class="qr-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAACb0lEQVR4nO2ZwY3cMAxFn1YG5kh3sKXQHaSkIJ3RpWwH9HEAGT8HaXLL7iABMhYQ3ux/8JdMfX5SRXwW59unMPzH/w5HCVATLJSu9CpJ/bd4ezW/J/i7pKpogEmJktpXkdfn/waUsnFsWOijnO9xrpwrHGW5CL9ncBOAxS3BAot//P2/x28f38sKcMtxKP7t9/8MXwDBcnw7V68fq3CA4xsmjtfzewLfSyl0CcKXY+P4vsBZSlkvwe/z0IgAqgTeGBIq6fL6Qxd8TDXhsQSlN1OdQj8tzrK1o5zvoeS+7kBZWdjP9Qr8vgglVcICk9Ib3iwaXtNn2H96wW0gRc/8hitp+Bz5rwCvCix+Jb/Sq2IG//DY/HSgQU+exrBzU/BXek2UjmkswaIq5sh/BSYpmoWSZqpSswDaFP5Z6ua/PVbRTODYFPXrjWO7r94AdgB8YW9Qcy9luwC/L0JSl82aYGqm3shM0r+g9GbRG0ZJo2yZpJghf5AEDt79Txd/SeNfvJrfU/1vMiyodf/JsKBT5I/UJaimNwus73xoGv3vbNUYnrmmS2qz6H+6FFi0R8/ej8Ak+o/UZz4uhdKx6Ds/7PSr+T1Rv0pZvayUsvVXiwn7oY/tGvy+CEm/PH+3DXUkT0yin4zmPb0mbXRh0I/2q/k9O38YY0+68685upjL83/jKKWUBT9Xv78LaMdGH2xdgt+XeHcLcdOPmnuVFvy+0i7D70u8lA32+2PsrAT20h+vwO85fHmMEM+VxUK53xQX4vebUHbz6Zh6FW70Xn6W+c+4f6mKXguGI81J9DOBbj5F92x0/zPF/KT8vz99Kf4TAzgXur+PwTAAAAAASUVORK5CYII=">
+      <div class="room-id">SMAC-053</div>
+    </div>
+    
+    <div class="qr-card">
+      <div class="room-name">ห้องผ่าตัด L2</div>
+      <div class="room-meta">OR 702 · ชั้น 7th</div>
+      <img class="qr-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAACaUlEQVR4nO2ZwW3rQAxE32YF+Eh1kFJWHaSkIJ2tSkkH1DEAhfkHyv6nHxs/QKIFQvhgeA4er2a4Q7qIz2p/+hSGX/xrOHKA6mAdk7xVScrH0uKn+T2AN0lYj+OTNbYybUuV5KfgdxcvZWFbqhNb2Z/7PrPPsJXpJPwewU37DNYvnkLq3/z9X8cv769TvvHDFN/7/f+HT4Bg2l4+JrS9QAPYXjCx/Ty/B/C1lAJcvE3AtrC9TrCXUuZT8Pu8dK0ASUELjhYq6fT9k2z4WD8uAgmavIWp+gj9395iW+SU5y7nY16BMjOx7vMZ+N0pOWGqTl6+QQvrQaveRjh/5MgJ8tWqFDQ5QRtD/+pBq+pYv4lf3qq6Bjn/OMzbAlI8Adgo/Juk6i2NcPwE61V9DP2r3yJoTS9LYR2IAfIzcqqT4pF6WA8TNGyI++sJ+JgJe7s4E0CbWAOqr6Usp+D3aWVmqFJVx5QWwFSlUfxLasZ6Grl6C5PUR9DP9fy9VYdsR552VtgI/L3lUUsd03ELZAQdQz/IW/VDSFiefNcw/V9ByxSBHfrPcWCM/p/M4TazpwUG6f9IR2y+SShP/ojTP83vPr6VMnPR353JZMLe9L6cg9+dkhSmMGUETQtgkvog/ROpZwTK/CZvuUscRv/SMbM4mfyrH1PM6fk/sZVSysRaZvZnAbEt5GLrFPzu4kdaqHqTr1WaaB8zcRp+d/FSFmCfW5lhK3LIxzGfg99D+Cpf08X7zGRdvl7Uz8PvXyVvXLc9WM/5nYxwA/j3Or+rV3XpGFtyKTRG/3SAnFnIzEbmnyH2J+X3/9Mfxf8AzsMQ/CJscFYAAAAASUVORK5CYII=">
+      <div class="room-id">SMAC-054</div>
+    </div>
+    
+    <div class="qr-card">
+      <div class="room-name">ห้องผ่าตัด L3</div>
+      <div class="room-meta">OR 703 · ชั้น 7th</div>
+      <img class="qr-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAACcElEQVR4nO2ZQYrkSgxEX44MvUzDP8AcJX2zOtO/gfoodQPl0pBF/IWy5q+mumEW5YQRBWWITSCHpJBcxKt4/HgJw1/8z3AUABaYNGBUjeoWDYA23s3vG3iTBIxeqG7xST8GmKS4BL8v8VIOqoCP+62Um8kBetkuwu9VbPO/74Lzn38bPDZs+HYNft/Fq6j+cT8eOxbtLMfF+P0uNkCwwWNrA5UK1RFbFf39/L6Bf5ZS6MdHsPXD7sfWj60fj1LKfgl+r0MZgQLJqVI0PePy/RNFo3r2H0VTYBI0k48F+j8KBiiScBayLNqooq6Qf8miWTTJR5UFOdEGrKIfyUd1kzLngOSKZkvwl0b1fHiKnzmCl9C/PAWTyslagAYsUr+N6jYllP0zzVtbo36DLN5MPtVnLdPGEvwlC7Lbwy/9S3KL6+vnB/04f/q5Z+bJFebcKTvnfgV+X4TkVLd0CznIog2Atkb/iTaqFC1VlOaB6grW0P/0PG5zZvmoonq+iyX4j+r/D1wY1XMor+Ef5M/562mhRx4l6hL+eeKj+qPcyt5KuU0Ldy+lHFfh9/vIPm8xc57Ox+S2yvxVGk5ZYAHPixa0NfyPXEFaIGDQLJpJ2YgW4D/7/zRCuQjkb5H8CybzfAuWb4S2hv/JFQY+7jcLRj/OvW20WQVX4Pca76WUssGARznyCjfyorVfgd+X+Lw/l58uiX4Dys6AcQ1+ryO3xZT9LNt5hVji/vDE++2xc+6f9AJzC9v6CvM38x+M51eY2YViifw/78/VqUFvn3vYfRecG9t4P7/v7O+ARaP6qPq1Ds9zyrv5fYWXv99P34r/B870CdoHPoKkAAAAAElFTkSuQmCC">
+      <div class="room-id">SMAC-055</div>
+    </div>
+    
+    <div class="qr-card">
+      <div class="room-name">ห้องผ่าตัด M1</div>
+      <div class="room-meta">OR 704 · ชั้น 7th</div>
+      <img class="qr-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAACcElEQVR4nO2ZQW7cMBAEiyYBHUc/8FOoH+RJhn9GPcU/GB4XoNA5jDbJJd5FAsQikDkJ6INasz3NHm4Sn9Xx8ikM//G/w5EDZEfOoMprlqT4Wer4an5P4FUS1oDFgX30VPqWJfkl+D3EU9ro27FyW/fjtR0rxwo9lYvwewY3YQ1rixMPF+P3EN+Xj7cCwOLnUPzT9/8hXgBB6W+3UtXXTAXo3zDRv57fE/ieUgIWp1DpG/2twJFSWi/B7/PSvQZIGtTBaaGSLu+fhOFjLTtAlqDK6zBln8H/rd3SNmCAnNu6A2mlsB/rFfg9KPlpntmrvA7qsDao2esM/UeRHKxJLZQ/qGeWmED/L1g71lqgwKJ2pC07UBe907cL8HtQZ/MdqANCPAOwpgn08wJkr4V6DkLfsPewoxnyD/KKNUnDWnaGKUvDGjAmyM/IKwAVa1ltWBsmqNgU59epH/k++jYAamEfkH1PaYb5lcLqsxqmYRqAKUszzO9d//cpOI8tk9Rm0M+Z2fI5BcirPDZKDZuDv5zoNqbzFIgIOod+fo4A1rDofJPaHPlHLdQ+qNj5IbEOzOH/cU/yy84eIzCJ/yO1WFgiQmMtOo9Nof8X+pad9NryR5xfFBP2ro/tGvwelKQRrQbuI0BMxBT+6WQ1IHuN/Hb/FibRvyTJq5zsRPKPXXIS/aeUUmzrt1cBo2/ExdYl+D3Ez7SwqGXfs1Sot5VxGX4P8ZQ22I+0pRV6kgN7ilvoK/B7Dv+xBR8rxZp8X9QuxO83Ja/cb3uwFvs7EeEmmF8iLYeFSufaEpdCc/inA8TOQmS2e5yYwT/T//9PvxT/DhDf/RdyPg05AAAAAElFTkSuQmCC">
+      <div class="room-id">SMAC-056</div>
+    </div>
+    
+    <div class="qr-card">
+      <div class="room-name">ห้องผ่าตัด L1</div>
+      <div class="room-meta">OR 601 · ชั้น 6th</div>
+      <img class="qr-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAACRUlEQVR4nO2ZQW4bMQxFnyoDXspAD0TfLOjN6KPkAAXoZQEavwtqnFUTAyniERBBC81wMX80n1+fnCbeG7cf74bhO/65OAqALk+M4TmUw3sYAJbPxvcAfpPUJQVgPUxysC4p1sAP1gMwhhT0sBzqtXg2vo/ih/tK11P+vNjQ7cAxv+r5/y1utxNcX1prDHE9f/XzPxGXHC6HIbhIfnxtf04wlDvB90H80loD66/nY9jh+gJ2DG6ttdMu8L0/VCMsh9ee5xBj3t59/pb+0OUM5RCYgi4BfRH8ChJLSGCIoZJQxhr450Le5XWWMbm0f/1H8oTiv8Ikz1KeuvlsfI/kbw7vQdbhO5nvwCL+Z06GK6gsVr3OEvkr9YCh7dK7BAYswn91ueQlQQwvC5pYrqE/KKxvU0GXzxJgCfwSWGIKcjjD2YqCRfC7VJxRCWkPSwBbQ3+kLi/m3yV0q8iWwO95P22nBaKKrzX8T9FGc+cT7gfxCvr/g2s7hrXTpZ24tfMxrAe1vrXzDvB9MBSVwmJ4v3+FIVbR/83wlHko59O1jv4HYAnVQqn+1bSjC/C/jiqvgrHLe1Q5b5NCz8b3CP7a86Q6V96lmmv4t7AexvBNRe0ttgT/Z/9hJnI556riF+E/QJd6kOX/w+ZHWYQ/VcIUi6qRUk2JRfZ/9p832fEtYiv0n+9xOwDj1/H1nGMK6a7w/WO89c8T8vCSV46/W54i8dvBno7vUf5XFTA0bSdUFu+eP5v+xPz5NXN58mf/+Nv3/9Onxv8CKE4x5T12dpAAAAAASUVORK5CYII=">
+      <div class="room-id">SMAC-057</div>
+    </div>
+    
+    <div class="qr-card">
+      <div class="room-name">ห้องผ่าตัด L2</div>
+      <div class="room-meta">OR 602 · ชั้น 6th</div>
+      <img class="qr-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAACM0lEQVR4nO2ZQWocUQxEX+c3zFIDOUCOotwgRzK+mXwUHyAgLwMaKgt1t70ItiHGMx8sZtGMFl38XyqV1It4LS7fXk3DV/7/8igBhgJcijKVxUgHwOva+N6B3yUNSQpMI10K8CEp58APPhJM4EpGeplGP1wb31v59XiqdREPmC4rp/qs938Yfge/rABluT79+qT3f0ReCgC7X/GhOD0uf85gqhvB90b+YVkW4PR4NxKe7sBPyWVZlvNN4Hs91JGORZmAMmHb3zdfv60/m/7XIUESMObAz0ivbl6AqbtA38IM+L0Ai4Kh6F6GBaaaov8q2KoglLuF6NQE/QtJWIxE0gvmBzCJ/6FPHgslmMqkpGwa/RktnniBFEMCB+bgf3qTp/Fj0Ra08JpCf5r2O4uUDMU2AkyCfyRtmLHAgn0omAR/7JxR7eVQ0I50BvzCQoq+hZbQbSKbQ//judua2sL18DWH/2naKPrkC8q2RjyJ/jO6VPHCj/m9ZtF/hY7lw24h2kjPov9NdfXaQQEMzaP/iZLuvNuZWyi9bBb+H4T3oTaiccxiU+Bvwy/FSC+LIfVvjvp99p9sg/wRU/B/3z9IvUrfNrdqU3ptfO+pX3ryTWdn0XYpk/CnLagSLIYCUxvpSc6/98+upPCy2DM+w/75Ob/8iNXuT48/u4uNvDF8/44X+/Pv1HpXT5x+L3XOIi6rXx3fe/kvDUWZNtsJXcU3z59df9J3/BrJzp/bx798fT+9av4v3349uo1R9KgAAAAASUVORK5CYII=">
+      <div class="room-id">SMAC-058</div>
+    </div>
+    
+    <div class="qr-card">
+      <div class="room-name">ห้องผ่าตัด L3</div>
+      <div class="room-meta">OR 603 · ชั้น 6th</div>
+      <img class="qr-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAACW0lEQVR4nO2ZQW7cMAxFnyoDWco3yFHoG/RIRW5GHyU3oJcBZPwuqCSrZgYt0LGAELPx/IW/JOrzky7iqzh/fAnDN/5vOAqAGvkzhVVJymOx/mh+d/A3SVUueZUUKKi5irg+/x9AKRvHdq68rfv57OfKucJRlovwuwdvyhR6CmhO84vxu4nvy7GV1YCnGJfiv77/L/EFECzHxkp93ToGcPykiePx/O7A91IKWA0jF3L8WuAspayX4Pd16D2AKoF1hoRKurz+kIJP8yrnfQkK6011Cv1sL2cpHd5WFLytO1BWFvZzvQK/G6GgNwE0KaxjvXnHatgM+5/Vlg6DttQxBR2bI//lYFmzPpJfYVU+g39AQQeFgX2cQgfaJPzTuQU1oGksoXmVz5H/EiB5b16D3lSl3hzoU/jnzH/ywnpv3pvAaNPUL8YqqPLexBAin6N/kYbay2nqTR1omqR/Sf/gvakGkkbZapJ8jvyRPswn2U6GSRpn8Wh+d/nPGC6UplEFmKX/RYHCaqQRclrufBaFOfj35tL7tQ2rYfk4if6rY2Pb858wxTz6L/9IoRpG89z5Yacfze82fmwLVlbOZ8/9X5poL3rdrsHvRkjqLeXH0zbUkTw+h34Go/MNS/+msHER5sh/6XPsSTr/HOROkv+llLJgZbXzWUA/NnKwdQl+N/F0Cy65Yq/Sgr2t9Mvwu4mXsgFl3XPsrAD2klPoK/C7C98z/8HOlaW5Yn+SX4ffnyI79xqWU4js30kLN8H9/fz+AkijbUk5mkM/AyA9G+nZSP8zxfykfH8/fSj+G2/FF1dED4k+AAAAAElFTkSuQmCC">
+      <div class="room-id">SMAC-059</div>
+    </div>
+    
+    <div class="qr-card">
+      <div class="room-name">ห้องผ่าตัด M1</div>
+      <div class="room-meta">OR 604 · ชั้น 6th</div>
+      <img class="qr-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAACaUlEQVR4nO2ZQWrlMBBEnyLBX7ZhDjBHad8gRwr/ZvJRcoBAaxmQqVnICTOb5DOBfAvSK1u1UFkqVXfLSXwU+8OHMPzgX8NRAOQgB1lSeJaksS3e783vBv4uKatKNUtSVZDHV8T5+T8AKa20lba+LhuwL+wLtFROwu8W3IRVoABWx/N3zv9lfCvtqQBwieNQfOv8/4kXQFDa2ovn58eOA7RHTLT787sB31JK4JcAKG2lPRXYU0rLKfh9HDqigkvqeOewUEmn9x+G4WPK4UCWwBXeTXkK/7Qrbe0twZaDYaFpobDtyxn4fRIKuuk9+Xa8W+14Dp9h/Q+rlKpUh/I7rqCP43Bvfjfop3a8QFq4qO5pzQH4RVfaegJ+n4RUu1UF4B2GeDpgdZb6JwcFFBQTbcWuWB2Dp+D3YSgckCqm4yxL3SrQp6ifVXM4VjENLXUTODZN/hqGc1iQaZzorDpH/yKBv29BN3XANEn/gsK71bcWTEfaMkl1Dv1Ib9kWRjsZLunYi3vzu6n/PcQvTEcWYJb+FwVDNgq6VWysfB2+NAX/fqhoFHKew4/XKfxnqH2wfR+JefxfFTj8JxyrY+WxKfT/QFtzePlrqJiwq57X75n/aziS+pAKjLIhH+Kpk/gnWRUAz0EfshnQHPqXJAUKz8Go/PPIYhPov9AWIL+QoP/SDr2sGcrLKfjdgI9qoUq6xJalgr8u9NPw+xRPaQXfUxrXzgpgS+MW+gz8bsI3YHTu+0Kxqtguqufh9wnengq+L+y/rwBt3Ref4/7h7f/LUf9LR0Uak/hnAOR/qqBR/0xxf5J+/p/eFf8De7ENfL+9urwAAAAASUVORK5CYII=">
+      <div class="room-id">SMAC-060</div>
+    </div>
+    
+    <div class="qr-card">
+      <div class="room-name">ห้องผ่าตัด M2</div>
+      <div class="room-meta">OR 605 · ชั้น 6th</div>
+      <img class="qr-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAACTUlEQVR4nO2ZQYrjQAxFn6cKeinfoI+i3KzPNDeQj5IDDJSXAYU/iyo3w8CkA7OIC1oYYqLNp+rr60texKO4/3iYhu/8/+VRAygNcDXSlBalOQCer8b3RN4lAcmGRbku7JeEIqmdAt+X+WW5YCqKile8KAD2pZ4E36Oo43dfs5LrzyTulZJRz4Hv2bxFUbxdL/eV0vy2XE6G719RAUGFe6WY7oAFoprYX4/vaf3xvx5gBv1BPZqX5lJgUnMdMQH+5lhgkbiaq1Ek8KLIKc6/AaQdPsKEqTRPEzbD+Uud8GmRptGIpYSJ+KMGjDMHpFDzMgV+KS36y0F+Rguehv8uDeZkvxEcmKN+FZiKlKZDP7t583nql25BASx6I0g8p8D/2XAt4JP/kqK0GfjTSNOogtbLWWnqHW0C/Io+cKUpj+tIAJ9EfxxT4kBRdPPQO8Is/FfryHvPioM8aA7+e/7RvBLSQs2lmMM/KDrbDyHtJw82jX/ugpOQ+FCh5sMRvRrfk/VbOnlM3fkURZmm/4aaJ14UpcExEYBPo/+M/QOQeGlepC5EE+A/OldCn2KK1J9Jzl9df9Ki30LRGGfm8D9j/0Bp3pGnqTQfRuLV+L7O78uyLBVPtttyweLtesm+0VrPgO/LfN8/b/f3eJPYP4BlpVfEGfA9jj4tHuZnDGJDSCfov0d+/6hst3VjX2BMYXW/nAbfv+LYn7Np5+3XWkyLbeMf4vTfv479s8X9Xey+ra1cV8GtUvP1+J7bnwzxTFN3oYeXOL9+Lt/fT1+a/w0UIxL9RZb+WAAAAABJRU5ErkJggg==">
+      <div class="room-id">SMAC-061</div>
+    </div>
+    
+    <div class="qr-card">
+      <div class="room-name">ห้องผ่าตัด M3</div>
+      <div class="room-meta">OR 606 · ชั้น 6th</div>
+      <img class="qr-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAACX0lEQVR4nO2ZQW7cMBAEi6YAH0c/yFNGP8iTDP+M+xT/YHgMMELnQG6Qk71IgKwIhIcFqD6ol2z29FBFfDbOl09h+I//Ld5LKWXr5dxv9IN+bACUUko5LsDvi6FwSVUtAVxqCmp4lRSez+b3CF7KQT+wlvYOnDvnDr1sF+H3CG6qAbAB1rD2j9//9/jW34byXwPFv3//n+EbINj6nhv1YxcO0L9joj+f3wP4rZQC/hoOvvWD/rbBWUrZL8Hv86E5GrikxBOv96eX9x8UXiVMCgeqBK7wNNUF/BNNwqS1GqQ1cHCswQr8A0yDrcITT2uJ1/A11j/mb8JQfo7tGMfh2fwe0E9LHGtV7Zf4FV7VVsgPSC2tKQBPGOJJwFbhL6nVmAdh/oWxHWvwb5ikliYFaapSWgNyCf+RhlsmXtXSWtp4skT9eqGXGreEzd4B8I1bQo3bGv2LdC/BDVOaEjAt0r+guBcsNUmzbJmktoJ+GJmths9p+Ogo5148m9+D/jkjqGlWAVbpf1Gg8BrM8GZj5ZtW8f/wtCaNyjX1P6dL+P9c9ntsuB+BRfx/+CdpAmqMQkaO+rWAfl7opey+QQ3G+m8m7F0fxzX4fTGkUbN8RFBMdYqnreGfwcifNbwGOWQzoFX0LylQ3CVkrcbsYi7P/37/DOfu5zcB2Q/GxdYl+H2Jj7QwGpZblTb8xz7P8hX4fYmXcvDbtbMCuJUxvQK/x/D6MZj7ubNZU9xe1S7E73O8v5Xdy8757R2gH+fu9BX6l/v3F0CabcuwozX8MwBGZmNkNkb+WeL+pPz/fvpU/CeZqgf+YfgVMAAAAABJRU5ErkJggg==">
+      <div class="room-id">SMAC-062</div>
+    </div>
+    
+    <div class="qr-card">
+      <div class="room-name">ห้องผ่าตัด M4</div>
+      <div class="room-meta">OR 607 · ชั้น 6th</div>
+      <img class="qr-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAACeElEQVR4nO2ZwY3dMAxEn5YC/lEGUkBKoTtISYvfmVzKFhCAOgaQMTlISU7Z/5EAWQsIj56DR/KQHNJJvBfny7sw/Mf/DkcBYAGlKlzhJknjs3j/aH5P4C6JUjukDcq9t5TbbpLiEvwe4inttN2CXu7AuXFu0FK+CL9n8KJzw4IMlEqpF+P3ED9ub69pA7jFTIp/+v4/xDMgyG1nw9424QDtC0W0j+f3BH6klMAtHDy3nfaa4UwpbZfg937oR4CbBN6ZJVTS5esno+BTZBIwjqDwXmSxQv0v9UxJcfSWLPi2HUDayBzndgV+D0JBLzJVkxTe8V5qxy18hfufpbKXKtWh/I4r6PgK+n+hVPAMGW6qZ9otAL/pTtsvwO9BKOigcKDDEE9n2rnL3z8Kl6qNnls0j1Cqqa6hf1WKpNpLtZnL6qUCfQH/jDQr/89T9CJwyhL964WWaEmq9pYygGeODhZHSivkr6RwcFOlqBd1GO14lfztpSrcAkmzbRVJdQ39lJrbawYgpdShgwVp80X8g4+rlkQZ/pNpQRfRjwILV4zJURQNO7FG/Z9qF0zPbOGS+ir1P3yahx8z+3yyRv1nXLUkCyx8LIL66F8L6OeFljKe235+rh2AXES5622/Br8HoV9Rh22wKZ7aywr6CUwVsPDh3xQ+PsQq+pekYLTg4fwtfGTx5fln2gbYVz83+ied0PNukL9egt8T+Ng/303V4jAp4982+mX4PcRT2oEz7WPtrACONLbQV+D3HJ5LvQXg50YuVXHcVC/E7zcxzf/cwtUxvzMs3AL5O/ynbIzwmmOLAsUi9TMAxszC8GwM/7PE/iT9/3/6ofh35XwBSJ/GVxwAAAAASUVORK5CYII=">
+      <div class="room-id">SMAC-063</div>
+    </div>
+    
+    <div class="qr-card">
+      <div class="room-name">ห้องผ่าตัด M5</div>
+      <div class="room-meta">OR 608 · ชั้น 6th</div>
+      <img class="qr-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAACbklEQVR4nO2ZQY7cMAwESysBc5R/kKfQP8iTFvMz+Sn7A/oYgEbnQC+SS3YGWSBrAeFx+uAeiWx220V8VMfLhzD8xz+HIweoDn3QJbcqSXktFl/N7wn+JqlqBIBJQ07Nf+HX5/8ClLKyr/Qh3YFj4VhgL+0i/J7Bu4BjoZGNNP7x8z+Nb7e31wbAzc+h+KfP/0u8AYK2r9FM+3cwgP07Xexfz+8JfCulgN2cBuwr+2uDo5SyXILfx6WzRmCSAgtOCZV0ef0hBZ8+UvOrBCa36KpT6Ge/x15iX9lLdX4sG1AWGtuxXIHfg5LnmXMuLCz6CKy6zXD+p1RGHwHZ+YHJOcfhq/k90T8jsAY3jZvGUdbqgN10Z18vwO9ByYk+5IDFeREWQB+z+J/6tjZMDl3sK/1OHzXXwRX4fVjSAFNKqBNdVYo+gJjDP1Ol9G/SiD6iC4w+xf56AWNf5VucntMaW0D1rZQZ5leSG1h16IquALomyS/ILSW0akg611aXNGboH9KzneefcdJznBV9Bv5u8tOF0nVuAWbJv0hDGtWtOtEHPU/+/HEC/m7xvgXoZ/9Liln0XyMysL9n9hyBSfT/nN8UnHpqEZH7a4L+ecn3PC0jPACti37X23oNfg8qZUduv48AXdKYRD+pGun5qxPZNglN0v9pIeRUJ51/zS02Sf+XUhpbWTi+CYh9JV9sXYLfQ/zd/GvItyo17MdCXIbfQ7yUFayU17LAXuSQ17Fcg99T+CbdMwUfC60P+XbTuA6/P9W7+Tcw+sj8Tlq4Ceb31/eX6khnbJGTpnQG/gCZWUjPRvqfKd6flP/fT78U/wlwJQI3VB6mXgAAAABJRU5ErkJggg==">
+      <div class="room-id">SMAC-064</div>
+    </div>
+    
+    <div class="qr-card">
+      <div class="room-name">ห้องผ่าตัด HIBRID</div>
+      <div class="room-meta">OR 611 · ชั้น 6th</div>
+      <img class="qr-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAACXElEQVR4nO2ZQWrkQAxFX0WGLGWYA+Qo5ZvlauWj9AEC5WVA5s9CdgYGptMwi3ZBRG+6tflUf/3/S1XEvdpf7rbhp/9/fdQBrGNSQLjCm/UKQI1n43ugXyUBwQrYrbAtASapXwLf3ZqAQsW1T+B9+qimFWCb7eP5+B7BD7DN6nP8WoO2T1i06Rr4Hu17w9vrbdlnrNfPslwM379qAgQT7BNCxcEbYnKxPR/fw/pT//oAI+gPyupVvUoNl3rVWQPg7xVvuA7kHZOgmloMcf6doIYr8rsLl/UaLnyE85eCCjW8hcs66WiRrWfje5A/abh55oDU1KsNgV8ZeAjXSX5MDRhEf1oSJpkT+Y9QgVHm91Ablx36meGtjjC/L4B1AqZt2csC60QN1n0mLoLvbkmykzzwxX9Jzfr1+fPCVoAcYXXyCvM5U2Y+5yvg+6akZjnC/Rhe6zWANIVn43tE/8OlUzYzPOBNnRhgfsnMgzc7PKuFKx1NA/CfgzZq+nOFb5lFB8kPZP5JFZLy5MFHyc/HziQHFqr6Saoh5lfNlOSHtOAc5DH8l0w+B+E7nDdKqGPkn2Nym3WAoFqvJqUQDYA/eeLtCAzeLBOFNMj5KyCRpwscs0AdI/9wyP7rbbFObMvnXCfqMQVXwHe/v5VSygQBe1lyCxe50ZqvgO/bfu6f1/1NktjegTITDJL/e5pvyyeAvMWnFo3gv2d/e9/f2j6veR3Am/U6bctl8P2rzv05q7bZbrO5iq/HL7TLv3+l8yq3hekFXylujP1PB7DcYrkyTpx2fH39Lz/vp0/t/wadHgoSoYuKfwAAAABJRU5ErkJggg==">
+      <div class="room-id">SMAC-065</div>
+    </div>
+    
+    <div class="qr-card">
+      <div class="room-name">ห้องผ่าตัด L4</div>
+      <div class="room-meta">OR 609 · ชั้น 6th</div>
+      <img class="qr-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAACY0lEQVR4nO2ZQW7jMBAEiyEBH6kf5CmjH+yTgvyMekp+MDoaoNB7GDo5bWzsAmsRyEAHQ31wi5xpdktJfFfHy7cw/OD/hiMHyI6cjsktS1Jsi/Vn83uAv0nKalLLktTk5HgKPz//FyCllX1lXzsbcCwcC+ypnITfI3jV8dqOhQLURm0n43cfv3y8lfjhYyj+7///HV4AQdmXXtC+ZAxg/0UV+/P5PYBvKSWwi1vB2Ff2twJHSmk5Bb/vS6NaxyR1rDMkVNLp9YcQfGrLEpAlMLn1qjyFftZ2TUkf67Fs2bkuG5AWCtuxnIHfnZIT59dYdqzX1rHsNsP6D6nsECOQpY4NLzFF/w/a7TYCJg8X1GbwD8jptckB6xDN04E6C38LwyanV41HqC2rTdL/Rm2SYhd6VZZ6bUCfwD+H5bFUHSi9wXZdvPBGdTRF/tr6nvqeLh53rLB1yL6ltJ6B3/clCYyq7FAVI0DVJPnlq/+zmqRxbFVJbRL9V8cI2zzkyCSNvXg2v8f8Z4uLqnEKMEv+5RbYx0FGjZVvmkb/Cba3KbbsEQSm0P+RX4DPzB4jQJ0kv6h9LnhoUaw8dYr+f2FfgQIXtbhVqqjv+ljPwe9OfUllbZ8jQJXU5tBPR2pAdstOj7YJaI7+l6SRWZxw/tlHijk9/xf2lFKKtH59FdD3lZsxPQG/u3i4hZb1nn3LUsGuC/00/O7iKa1AWkgL7EkObCneQp+B32N4h+yAHQulNvl2UTsRvz+U3MCyGxi1RX4nLNwE8/v1/eWWAkKLxnutGfgDRGYhPBs2Qs0E659+vp8+Ff8Nz8UPTmUvnzcAAAAASUVORK5CYII=">
+      <div class="room-id">SMAC-066</div>
+    </div>
+    
+    <div class="qr-card">
+      <div class="room-name">ห้องผ่าตัด ROBOT</div>
+      <div class="room-meta">OR 610 · ชั้น 6th</div>
+      <img class="qr-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAACUUlEQVR4nO2ZQWrlQAxEnyNDlm2YA8xR2jfL1eSj5AABeWlQqFnIPwMD+fkwi7ghohc22hTlkrokT+JevD/dTcNP/v/yKAAsSDrNsymbW3QAen43vgfyXSoRbQrsdWJfE0xSXALf3ZiBiU4T2qYW81s3bQD7Ym/fj+8R/AD7on3NX1vi7zOWPl8D36P5Jpo/v67vCxb9mNaL4fs0FF2SyZMuOU0VJimuX78f/af/c4AR+g8n3dEVN/6j6xYD4I9Oc5qykAcmQS9FDYH/owSgClkWPZtoI/B/si0F2WRB3WgJA+knm8PJOSC5otsQ+KVsXg838XNqaQj9y0swpZysL0IHRqnfs9s0t7N/lnnro9SvySVPOkBzi16vOQZ+p8mCbCrbTJlnuQ3gH57YX5LtWGBfn4OEbDoWpoVjuQK+L0LybKdtqOK16AnQx+g/0bOpxG/yMg80r+tsCPwKaE6rO8uzieb1LQbAL2XzsqAmJWTz8qKD+Afy9AyyQCrmqUFmBPw96eV/6ihuohqiflWG+eS8nI/JbZj717OsDljAbaKEPob/kSdQ5geSbtGtJvoh+I9enq3WhtncpDqD8F/Lwxre3eQmr+Idw//cJpd5f7Eg9/VY+kw/q+AK+O7n92maptoWHtNaW7iEGd6XK+D7Ml/75+347SaxvwDTQkJeA9/9uM1f+lu25xZiiP3DLb+vsB3Lxj7BOYXN+3oZfJ/GyX+gwGr/UF0ohuB/BgRzc5rY+7aEvS6CY2bO78f3iP8E7NxiqVxo8T+Cf5t+/p9+a/4PWdMfqAzZfEoAAAAASUVORK5CYII=">
+      <div class="room-id">SMAC-067</div>
+    </div>
+    
+    <div class="qr-card">
+      <div class="room-name">ห้องผ่าตัด L5</div>
+      <div class="room-meta">OR 612 · ชั้น 6th</div>
+      <img class="qr-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAACSUlEQVR4nO2ZQWpjQQxEX0cfvOx/gzmKfLMwN5OPkhvoLw1tahZqz+zigcDkN0wvgkMtXIhSSSU38dl7vH0Kw3/8azhKAEsH6KFkdA0cAB/fze8v+LskUyhd6YAkpZukPD//N6C1K/DY2bjVh8cOR9tOwu9v8ON60c+Bm3TJ2yXPxu8l7vd2rfrfd+77P//+L+BSAPQY+KNdLx/vl4SucRJ+L/Bbaw24fLxvYDmBR2ttPwW/T99GF8Bx08F9Y2wYPHavuXb6+cXTNp0uexrp6FHQ6f0TpQ8YAK7EcjaCEroW4K9ZdnpYuqmGr48u0wr8cw5cQApTWPoo81mj/iGFSaV5AHz0MGmV/Yceo0cZkSXP5kVL6Edh6fQwxegyxcDpMWAN/Usm1V+6Ro/Rqx3clvBPlXJ8Cr7/saNF+ldWI6CrzIfyTxbxn8TS6SUeTfPsGvga/Ztek1eKUf4z/9Ua9Zdqfy7DUfIUTyziP1GeWcld0ugCX0c/mEQPKeih5yGCZfw/lF5TzHLqf8BYx/9Hr8pTI6D2n2X8P92yUoBbzi4Ar7vQ6fm/VVrZ4PfNZDsa/Wf7Eefg9+JJYm4RUWvDwC3nXnT6+tf90y194LW/1TirRLwA/3ozhWGKKf5V9H+01toGbb+1H4KZX7az8HuJ+1x1gOM6wD6uwODW2vUM/F7irV05Ws0vjve2A7e2Y3kOfp++GbUU9IotFcHmOeX0+v/Nfyq/8nvtoov4p0+rn7SjUqRyEf9MAMtnwcHq/tmXuP+0/7+ffiv+C8xCAYftBkdmAAAAAElFTkSuQmCC">
+      <div class="room-id">SMAC-068</div>
+    </div>
+    
+    <div class="qr-card">
+      <div class="room-name">ห้องผ่าตัด L6</div>
+      <div class="room-meta">OR 613 · ชั้น 6th</div>
+      <img class="qr-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAACaUlEQVR4nO2ZQa4bOQxEn6IGvKRvMEehbjb4N6OPkgN8gL0MoEZlwf7Jar6NGWB+C4jgha1auKwuFYt0E5+t49unMPzB/xuOEqBnvVzpXZLqsfj8an4v4C4Ji1kb9jb3tu2jS8pL8HuKtzbYBxaTB3DcOe6wt+0i/F7BTQAWG2CBxf/8/f8W336/ex9YArf5+G1KX83vFVwK9nHcvX8fEwfYB6Z5EX5P8EdrDegJsO2D/e8Njtba/RL8Pl86V4B3CXxyWqikBfxzHxu0Oz05WuuKDeY+jjvbPi7A78mqk9dZv5gW4OBYrFC/UNKlnnRJ6ROfFhPv6T3X4D9hWpy0pYkrmfga+rfY8FtyS26Ko42egN/0xr6C/pMJSgc/HwQ+AQstoR9J6RU+q2aVlrpiDf1LgBTTQsk0dWlaAHMJ/1F8BDavXzFN4NgS9QslSp8WUkgxrXoB74o1/F9SOqaeYJoV20xnOfhqfi+cv3dFxU5JZ9kySbGGfqQzMNTHdGV1lJq2Bv86aikwnVWgIugS+lFIUbLBAquTPzeX4D/tY2Bip/4lzWX8X2dmLuf5uALL+L9i/roF6TUImlW/FtDPN/ZxS9/20dqorc2Even7uAa/J+u0SlxJqaif4ok1/DOrhaSn92SWbApaQ/+SVCmoJ5X8a5C7gv439jvQ370Bf+mAuY0O2/sl+L2AV1p465Ly0aUN/3FnXobfU7y1AX60VmNnJfBoNYW+Ar+X8IcUtwT8uLNZKB83xXX4/dOqzv1X/qn+nYpwC9xfKi13BRbS2bYoy1dX8M8EqMxGZTYq/ywxP2l//j/9UvwnXDcKwDwbfJEAAAAASUVORK5CYII=">
+      <div class="room-id">SMAC-069</div>
+    </div>
+    
+    <div class="qr-card">
+      <div class="room-name">ห้องผ่าตัด M6</div>
+      <div class="room-meta">OR 614 · ชั้น 6th</div>
+      <img class="qr-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAACc0lEQVR4nO2ZQW7dMAxEnyIBfynfoEeRb9AjBbkZfZTcgF4GoDFd0M2u+R8t0G8B4c6YhccSORzSRXwVx8uXMHzj/4YjB6hOdaJLPqok5bWMeDa/B/AhiW4BbV9hi720fa2S/BL87uKlrOwrEGx0OxaOBfbSLsLvEbyLblXWgG50uxi/u/jW9teyANz8LIr/+v6/xBsgaPvrsYz6/jMYAPtPutifz+8BfCulANUhS3h/bXCUUpZL8Ps6dIYBVQpGcEqopAn0c18blAX5OEq5yRrEvh4LbV8vwO8e3t/YS8Dx403Ox7IBZaGxHcsV+N0JOXRVhy75CEZ0C0b1Uf36/Rc5AXIky8wPhpxgzJD/n7StyqoEQz7ko8o0xfnL4reLC8jkCaBPwt+RVB050XV+QrcqmyH/G90KI7DSxXuJ7i044ChEG0/n98D5D7rBoKvKolt05eMc9ZtS49BNsug5C4wqm2F+QZJ8kLatK0uAripNUr+nVFaZpLNtdUk2R/5InN0WIMVf0nkXz+b3yPln803OMAJOCzpH/iBZ6j/d6Hnypjn0H6XhkUVKqI/qQ1LewgT8fQQDxufMniUwjf7L0kIEVB+5CMq7mCH/X9jXsoy2rzdZANC66G96X6/B705IyrVhfLqIM3lsEv089SdbwPktCc2R/5IkR7nCBbpVP6eYy/N/YS+llFxBfPwQEPtKLrYuwe8ufroFSdW3KjXGx0Jcht9dvJQVOErJtbMc2Epuoa/A7yF8o9vNgXEstG7y7Sa7Dr8/RZr/tA10y/mdtHAT1C/plmtaOJ1jS8rRHPrpADmzkJ6N9D9T7E/K9//Tp+K/AGd9CvSzpoR6AAAAAElFTkSuQmCC">
+      <div class="room-id">SMAC-070</div>
+    </div>
+    
+    <div class="qr-card">
+      <div class="room-name">ห้องผ่าตัด M7</div>
+      <div class="room-meta">OR 615 · ชั้น 6th</div>
+      <img class="qr-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAACWElEQVR4nO2ZQYrcMBBFn1KCXqphDpCLBMo3G+Zm8lHmAIHyckDmZ1FuklVPk0DagqmFMa6Fv6Rfv76kIu7F/u1uGr7y/5ZHAWDSwKU+gNZHy2Xx8Wx8D+RdElDbWwULZ1sqmKQ4Bb5P86UswNhe2Zb9ysD1vrCVehJ896LeXlYXoNI6oo5ez4Hv8fxelrotFuzX9aMs//3/f5evgKBuy2Ad1T8KNihAE9vz8T2QX0sp4JfwS3AJJ1ehlHI9Bb77oSO6ggGkBOH59fT6icJH6xZu6tkLMkabBL9EjgIfuCQLLDDJYob+tRUF5QpAe9tLofXROlv5uJ4B3yehcItj/i0cjiqQ+iz8sYAmmmjdgpFDaBoT+B8UKPx4SqPJwiXRNIN/44DapHBLzWwydfA56hfsvQyore9lgbWyDjyJdAp8d0PhN+b7wEeTSaZO67QZ6jc8CW/htK6ApmzBk/D/2HOBm7rUFZ7zP4n+OHhq5gALBq446noC/OrJHHAF4zeFGJPgz7JN2bRbO5iIPzfapBZ1SUcvmwK/0jMcnj8tBGmep8Af/idzLI5aNvVZ+C9ptA5kz7JA2b8mmf+00NmwUotMfbSuCfwPSqjZtgJT50aeOfx/cFgFnJZE8uPjHPzXIZgpodl2OXYEp8f/ja2UUvLw9qLOtuh9qVBhv54B36d5l8S27N/7Xl5pb0CuxSzntwWn9R8viHV/CVjrz7XAqM/H96D/TMM/mgYojuuMOeo38avnFib37yYNmMU/SDIpBZPbjdJU+o8FeQqqOIrX5vBv5ev+9Kn5X2zNCPOvwjIkAAAAAElFTkSuQmCC">
+      <div class="room-id">SMAC-071</div>
+    </div>
+    
+    <div class="qr-card">
+      <div class="room-name">ห้องผ่าตัด M8</div>
+      <div class="room-meta">OR 616 · ชั้น 6th</div>
+      <img class="qr-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAACS0lEQVR4nO2ZQW4bMQxFn0wDWWpu0KPINwtyM/oouQFnGYCD3wXlLp2gBZoREO1sLvxGJj8/OU08O8flaRh+4v8WRwFgMUxucgXZlQwARn433xf4hySTJ0MS3SUphkmK8/NfgNZu9aG1xn47No4N9nY9Cd9X4vvt2t+SYdJL3F/ibHyfx3N/LeyPjY/t///+38Uf+R+DLgUwLIatlP/31hpg77crw2IGjtbadgq+p+dKF8BO7nc28orBsY3qawv0r/3GfmsbxzZMepEnZH8rLToB3ydHQUKCSRZYQPdkKKDr9PmPJLosMHmVbTJgZJdpBf5AkiQLJK+nyK5klft3yemS/PHdyO4mreJ/gOxeQmRBdufxvyzAL7dp25w+jRzdq6IX4I9h04Iqu7J7dilGNeIV+IEBWIx8yI7J6b5M/QaKMkJuMSj9ZBH9CZJR/i27pnh21TizAn91K8+q2aCab/W1Bfglk1ugwDQtdALdF9Ef5vAbI7skZReMZfJHsoByO92rndGdVfS/9EeyGOU/k5HMol6AP8g++295nirnZfQ/yJqCqxHX4zBqLl6A/7GtMqn4gbr8dfjLf3rZhmRYVcQS/EHlvGYLdmp4ZKyR/3ViCpHJZ/Kvkf8X9tZau8KxcfwSzPnleha+T+Nz7XxlsN8S7P0GJPfWzr8/uVD75/11Lk/217YB97ZhcQ6+p2eOWnLFMDlzBHO6L9J/i18mz+41v8911gL1++f9i6TC9lpeTTn9br6v6T8WjwuvQXiuU86fP+3n/em3xn8DkTcZXusgqjMAAAAASUVORK5CYII=">
+      <div class="room-id">SMAC-072</div>
+    </div>
+    
+    <div class="qr-card">
+      <div class="room-name">ห้องผ่าตัด M9</div>
+      <div class="room-meta">OR 617 · ชั้น 6th</div>
+      <img class="qr-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAACaElEQVR4nO2ZwY3rMAxEnyIDOdIdbClyB7+k4HdGl5IO6GMAGfMPUnJMgr/AxgKWJwNz8IiihkMpiWexn57C8It/D0cBkAPMoShKlqS2LaV+mt8b/IukLK+QJQUKcltFHJ//CUhpYVuy/JYS5vvMPsOWpoPwewc37TOYT4A55j/8/2/j6/l6mQA4Rz8UP/r//8QnQDBtl9tEvs6iAGx/MLF9nt8b+JpSAs5RoEzbwnaZYE8pzYfg9zx0j/YNpdIlVNLh9Ycm+Ji3JWSpdYFqykPop/meFl2XNK8KbvMKpJmJdZ+PwO9FKMCU5ZgUpVKqeaXkKCPkHwUVKkjeKr9SFFTKGPUvh9J61qP4FSXLR/APKKjmigKlQiueCtgg/CVJOWia05dgnuWD1H/BXPJqnoNqylI1B+oY/hkAU1Ohal5NULAh+tcJSg4Ua90SAGVirZBjTWk5Ar/n0TxDjpIDTO0IYBpkfqFLZTvCUm9bJslHqB8k1Uf+2zgZRVLfi0/ze2/+9W5BTb0LMMr82xOeozeyJkTVXKPov7yxBbBe/5LqMPpfuuA323DfkUH0n4fydBdk3jLf7fSn+b3GtwRlapM8AJMJ+6vrcgx+L6IPulEUNNuQe/H4IPqJ5DloRqL2KQxaa/g0v7fz3649ac4/R59iDs//xJZSShNln7l9CajbwuM4fJ7fS7y5Bc/yc6xZmii3mXoYfi/xlBZY97S0a2cFsKZ2C30Efu/hU3vFoOwzk7liPcsPxO85vl3aFfr+9RdgW/a5sI0wv9zfX/oUcO8FikH0MwCaZ6N5Nkof6gfQz/T7fvpR/B8GCxIuFib7kwAAAABJRU5ErkJggg==">
+      <div class="room-id">SMAC-073</div>
+    </div>
+    
+    <div class="qr-card">
+      <div class="room-name">ห้องผ่าตัด L1</div>
+      <div class="room-meta">OR 501 · ชั้น 5th</div>
+      <img class="qr-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAACUklEQVR4nO2ZQW7jMAxFnyoDWdI3mKMwNytyM+UouQG9DKDgz4JyZtcUKDCxgArZyFzkQ6Ye+ekivlqPjy/D8Bv/WRwFQA2XWgcF3dRxALy/W9839LukqtZxSViTpPAqKY6v/wMo5ZybZSts58fKY4WtLAfR9534dj7pcl+9Sqe4nuJo+l7G/V4+U/Z95b7+9///QVxqwGIX4F7Op9vnKcDUD6LvRfxaSgHq7RN4Zs6jlLIeQt+Xa8EEsAFXVvpChcfqWdcOX79QuMKBbqpSVVN4t5ahw/MThddwBeA1qAHWOq4A0wT6NY4dqOFVWXw9X8cE+gNJHa+B1KpaDe8JnznOv0kNU1IUAO/WqjRH/yMB3VqCqAb75UVz5I/XcEySuo1GDmsdJsl/r1JmUTd1a92kcPA6BT+lTPVE6LMKYG2S+yuF9wHPVsNJfjIFfz7YymNlMQH3NQtx69bGG3m/vhdL4R1PzT35gyd8Zjj/zP8GJHDGLQCszcEfteeZ952i4GmHJ9AfXqVx2tayF8Uas/BfbfwCxcj/Dn0a/rduwloNlzTgafPwP3YLY0ojkPmfc6HD6x/+celtieejgl2KxRH0fYufMUYQ2TbsXmAa/zIMF47pX+XN7bv1vY5benaqLrqVfX7iiaMD6HsV30opZeFaVn/82b0MLEfR9zI+xs5wXbZzh3o7A51rKecj6Pt67VZlUDS3z48Ch8//Xb/aaOSGBWtZ0ebRr6rWraV/z150En76QP2Q3dJFZkWeQT+QY0NVKY3kPk45fv6U3++nb43/BYKrAGZSFO3+AAAAAElFTkSuQmCC">
+      <div class="room-id">SMAC-074</div>
+    </div>
+    
+    <div class="qr-card">
+      <div class="room-name">ห้องผ่าตัด L2</div>
+      <div class="room-meta">OR 502 · ชั้น 5th</div>
+      <img class="qr-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAACV0lEQVR4nO2ZQYrjQAxFX7UMsyzfYI5SvlmuVjlK30BeBmT+LFTuxUBnArOIC1oEAv6bX7Kk/1Uu4lkcH09h+MH/D0cOYI5J5kRV1G7eAGjxbn4v4E0SEHuJ2s3v7FuASfJL8PsnXspG1bFSym3Zb6YOsJflIvyexTL+91W+inujHwsWfbkGv1fx2ql92bdjxbw9ynYxft+GvEkyCZBEVYZJ8uv379f8aX/9gBnmDyPd3uSYOlX5RjIm4O8tiz/q1ykEzdRjivw7ATEIQxVV5i2qqDPkX4IGTepRZU4qWsAs9RO1R+0mZc4BqcubTcFfaXiQdBY/Q4KnqP+cOZJ5gxbZ0TRgjv5VB0w9ah9n8TRvbZb+Nc9TNIDazZtyeE7B34Ex84Ov+pfUbQL/8AHNpOAeYKkFVY+VsvJYL8HveUg9Rs0om9e8BaQoXD7/5JyXN8DUs5CoXblLvpvfS/wdarehWT2qqD3fxRT8YwguJgVE7fIm9Un8AwGcC7uUmSdFbQL+UtQeVUCkkXPSSM/Rv0N/lf7NTjm2efT39DyYw6lo0GbxP6lcST5o5s2kHEQT8M86ATnmLReBUU5z5D9voJvUUwVMPZt3Ev8zNpdlv5kT+/ZY20IbXXAFfs/xvZRSFgjuR9mo/dfnFrDAsV6B3z/xcf98/JZJ7DegrHkpcQl+zyO3RdNYgYcKOMxx/3Di++1YKeudvcDYwpZ9uwy/7+K8P+ceC/a5WlWp93wi+uW/fy2AYKmd6uztvrp9roLHwhLv5/fq/ns6/1znsx1m8G/l5/vpW/E/TFIVdRHeXmEAAAAASUVORK5CYII=">
+      <div class="room-id">SMAC-075</div>
+    </div>
+    
+    <div class="qr-card">
+      <div class="room-name">ห้องผ่าตัด L3</div>
+      <div class="room-meta">OR 503 · ชั้น 5th</div>
+      <img class="qr-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAACcklEQVR4nO2ZQW5jIRBEHwHpL+EGOQr/BjmSlZvxj5IbNEtLfNUsmszsYmtGmnyktLyxauECqqsLHMRXdb58CcMP/m84MoBoyIhWZTVKkh9LHd/N7wm8SiI34CzAMXpIfY+S7BL8HuIh7PQdkB3kdhbOAj2ki/B7Bs86Xxu5JSA3P44r8XuMbx+3UAA2m03xf3//7/AECFJ/OwvqJVIB+htZ9O/n9wR+hBCAaDVR6Tv9luAMIZRL8Pu6NKsNiNKgDqaFSrq8f+KGT56eHyWosjqyoq3g/7ndwy476EHGvRxAKCSOs1yB34OSEaWo5sN3UEdugxqtrrD/yBgwcpOaK39QZQzqCvp/ITeom5FgUzvDHg2om97p+wX4PSjffx9YfhCDOoDctIR+JFl18ZM1l5Cbd8QK/Jub58hNxsiK0sgNGAvk5wTEjwC4ZuC4F0vcyIZWuH/1270wAF8MNXEMiHaEsEL/uv6lqEbWyBpAVpTW6F+rUpPVqCZpjq0sqa3g/0iCisdmX475jVIjr8Ffav4hC+qAGUGX0I+Lx6rMb46+803L+L/GZ3j2zBytShpr+D+SBhXqjA2fLTCH2nfze0Y/HjU9MJCb7zx5Cf2/0PcEqe/wOcWyyO/62K/B70FNq5ziqWTFKZ62hn8aUc0zfzSGy8ahNfQvjxAyos0U53F6Ef2HEELiOEu9vwoYfWdmuSvwe4jPtBD1vtkRpUT9nUivwO8hHsIORyjcC/6K4l9XeD/5g4++bwbUs5Bykx2b2oX4fY3322b1LJyv7wB9P0td5P1hDl9AmtcWGbJF/NMAPLPhmQ3PP0u8n4Sf/0+/Ff8FPL0BiF3HFpgAAAAASUVORK5CYII=">
+      <div class="room-id">SMAC-076</div>
+    </div>
+    
+    <div class="qr-card">
+      <div class="room-name">ห้องผ่าตัด M1</div>
+      <div class="room-meta">OR 504 · ชั้น 5th</div>
+      <img class="qr-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAACLUlEQVR4nO2ZUW7bQAxEn7IC/MncoEdhbhb0SL0BfZQeIAD9T2P6QSlJA9Qw2iL2AlkItrH80IjmDmeoRVxa54eLYfiK/1scJcBQFC5FmcpipAPgdWt8V+B3SUNSMtJHuhTgQ1LOgR98NHipYKSXqXfuHv/6+qtOR3F0cV451Gfd///Fz4+cl+dlWTBxevr0+/9dfAXUX/YDjuJ4eFlqdUycbo/vWv5J/3ABc/BPr6QsylRQJmzbngB/OtDMUyZwJUPaNm+N7yr+T5ReUIAJU1MoNgf+kYxEiqHoXoYFppqj/mPLv4VylxAdmqB/IaksgDK9q/wA5uCf3P4CTP3ZD1I2C/8wFJiAok+BwIE56j8ZkhSFA1i0BC28puAfqfCRTaRN/rFZgEnwN/9IgQUW7KZgEvwxFKPVwtYOvAB8Dv6RyqLaQu4UujuyKfAHFkPaDqwJeLNjt8Z3Zf4lafePr414Dv5vwrfmzzf/XtPwf6c6uuF2/beQnoX/N88llamVz9A8/J8U3hJuy7nFJkenqP/07rZKH4o2Av0gc/B/Otb6pydXMaS+Zjm/I320i5G0TR4A5qj/ff4g9Sh9m5z0zgT4E2BILXuk/SzkFPrnAVwSp6UAixXO3wIojlLcA77L63X+/DuR0r14hvz38hWw74efT93FRt4Xvj+sd/NzgtNznTi8LPWYRZxXvzm+6/RPE35LoND+FmMO/Z/Q8+ddwo1kr5/7x798vT+9afwX0rhFaomYdeEAAAAASUVORK5CYII=">
+      <div class="room-id">SMAC-077</div>
+    </div>
+    
+    <div class="qr-card">
+      <div class="room-name">ห้องผ่าตัด M2</div>
+      <div class="room-meta">OR 505 · ชั้น 5th</div>
+      <img class="qr-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAACU0lEQVR4nO2ZQYrjQAxFX6UMvZRv0Ecpwxxs6JuVj5IDDMjLQJk/C1U6zKKTMAMTF7RWBi38S/X19S0ncS/20900fOf/LY8cIDtyGkVesiTFtZT2anxP4C+SsqocTHLk5DiFHx//CUhpYVv29ypfsbrP7DNsaToIvmfy1vt4Aqxi9T+//2/z0/Vh/fFrxhx4a+tNlF6N71n+O1DyrRcG4v+aUoKSHWDaFrafE+wppfkQ+O6HrgFkqVEaXUIlHb7+BFUw5esRoMhLM+Uh+GMfe1p0Tm1Lci7zCqSZiXWfj4DvQcjplfciL43SrDZK9jJC/bt/kGr4h2iB7iWG4L9qo2RVrH6SX15CRQfBH7dQGgR5GmCj4Jec7GSnmfoRrGbVcfhfpNpMcYQsNatAG8Q/Y8LUTFJtVpsJCjbE/DoBOi/y9e2cACgTa4Psa0rLIfDdDUlQoGA1bqFBjOMx+tdLsyoJq5L62DJJdQT+3Oof/jPEX+odMQB+L1HqwNynAKP4//DPNcxPtACmZlXD6H9ne4PwzPEV1kbRf9VmwmpXnmsLDKL/SJVeebIXrEblsSH4f2JboEzbEsiByYR96LwcA9+DkPqoCiOEKXfy1EH0s1MoRkAL2kRqDP4rLLS8ZCecf8jpIPxPKaUJ0szlXUDbFj4Xc6/H9zDf3ULWR/Y1SxPlMtMOg+9hPqUF2OcSa2c5sKbYQh8B31P5FdbYgu4zk1X5+qZ6HHxfhTzMZ2zhany/ExZugP69/X/J/scskA+inw6xfJMIz0b3oiPoZ/r+f/rS/G9nTyNEGSLSCgAAAABJRU5ErkJggg==">
+      <div class="room-id">SMAC-078</div>
+    </div>
+    
+    <div class="qr-card">
+      <div class="room-name">ห้องผ่าตัด M3</div>
+      <div class="room-meta">OR 506 · ชั้น 5th</div>
+      <img class="qr-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAACVElEQVR4nO2ZQWrkMBBFnyJDL2WYA+Qo5RvkSM3cTH2UPsBAeRko82dR6swuCTMwsSDaNX/h33Lp1S+riPfW8fSuDN/6v+nIAapbgNTlRFNgAFh8tb9P+DdJVV1u0UTrkuRWJfn5/T8BpWz54+I39u1YOVbYy3ISf5/R9608/4z9WqWL3y5+Nn8f67FvCzfgdeV1/f/P/3td6gCtB3aU7XK/Xhya4iT+PtBvpRSwy/26QPUhHKWU9RT+3l0LTQA7sd9igZUKx2rZ107fv5CbfNC+/gFpT+n0/ERuAQGBVaf6OAhyaJrAv1QlWgeqW1U2X4umqhn8O+m5qku9qle3SPjMsf+9qldpUBTAovUqzZF/JFqPpgRRdR6HF01RP+p5ZqtEU1UPjNYD5qn/nhE0mqL1aJIbWJ2Enzxo/4adqk7r05xfNzlgCR+Sn0zCHyeBn9gc8GwKbI7z65aBQU4kf7CEzxz7/yB/NrIspGAQaQL/TjIz519J0QQ2Uf1k/knmjCyacWgS//kJQm7yUf+PODoD/x8FU53MPJl/puG/20BoG68g/06+lAn8PwI/TY9GRm7+LP5H5nwc4RzEcq45vf+FfWW1y68X7S/H6vGDBWKnYMfqX+7vc/1L2XCzF4zin6P+n9hLKWXBysrxLBjzy3IWfx/qJon2M2DZt4B634DgVsp2Bn8f6qVs7Fu9l+qwX8sK3MpK9XP4e3eNUUt9BLkxgnVan6P/Dv85xfdkaQ6/M/Dz7f5FI/+r5xQpt0nyA0CGnypF3oW1Tpvi+0/5vj/9Uv03ZZ8Pe+mSUHUAAAAASUVORK5CYII=">
+      <div class="room-id">SMAC-079</div>
+    </div>
+    
+    <div class="qr-card">
+      <div class="room-name">ห้องผ่าตัด M4</div>
+      <div class="room-meta">OR 507 · ชั้น 5th</div>
+      <img class="qr-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAACSElEQVR4nO2ZQYrbQBBFX08ZvCxBrhMo32zIzdpHmQMESktDm59FtSeb4AxJiN0wjRAt1UK/per/f5WauDeuL3fD8Bn/uzhKAFMfxPA+XMO7ZQAQ49H4PoA/JJmkBMIkqc9JroEfwhKrVahbxnBZYgvgP7zPLg1x/volLweO4389/1/G49peD3vDxX56wPP/JH4ABAfi4L2BjfPxexuHwMX+eHwfiJ9ba4C9nSxhf4U4JtfW2vYU+O4P1cgY3nEBw4XP20+/f4t/MKlgQygxad58NL6P4LdkEPPahasoFF8Df5Hl8G7qpWV4xzWW0F91JZKUpcV9uGpFa+ivyvDMJdwyvwOL+J/6BIFLCa7hUjJ8Ff5hJjwMkLpJEMAi+S/LkDQpyLvVLiDGGvxTzDOdpxJTnyXAEvjVIYp58F6JVEXBKvin5yfGlLNShFiDfyRTV4L3Yh6TbhXZEvj7zP+M4RouoIqvVfzPmCocJg0Y3ms7rMD/L8Axo23RNq7tdMywpObXdnoKfHfHNPrqw2cXYnrpdfifmf8MVzkf0zr8n5RsDe/znXuvcmyF/EcZ5faVYSoj2msha/B/xsx/sIzi0jrW8G8ZlmHqo/Zyxs/YEvl/6z/oVrPUuYqyBfAngEnVc7650LBcxP9U/znDsoh07uVF3v8L0NqpLsb+etlgb207ty0O+/Pr78/4ZQP/dnw7lYpZPhm+38a9s78OOL61yxbD+2V7Kny/Hu//X6B6Dl1SacEa/j8BpgS4JFlyy5/nx98+/58+NP4DPUQyZwSvtsUAAAAASUVORK5CYII=">
+      <div class="room-id">SMAC-080</div>
+    </div>
+    
+    <div class="qr-card">
+      <div class="room-name">ห้องผ่าตัด M5</div>
+      <div class="room-meta">OR 508 · ชั้น 5th</div>
+      <img class="qr-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAACQklEQVR4nO2ZQW7jMAxFn6IAXso36FHomxVzM+YovYG8LEDjz4JKlkkxBaYWUCGLQH+RH5p6Iukinq3j8lSGX/17OuoAtRtQ5epEU2AAWPy0vy/4N0lVLkndgPxSJfXz+78ApWwA+3blVuXHyrHCXq4n8fcVfd/K25/P1Y7Vln5b+tn8vdZj35ZO7XyufK7///f/XZccoHnAUbbl433p0BQn8fdCv5VSwJaP9yvUPoSjlLKewt/zpVyd2glgsNRy+/T8Qd0Sm8AAabdontIM/glMnXp/CjTPHdoM8ZdoStu1W1VevhZNdY78QVJgtSN5lddukfCZI/4uOU2DogAWzas0R/0jAdFEE1A798PLJPwZZ1byaKrywPIumyT/LYvPKo+maB4tC1Grc/DTYMDngZ0qp/kk51fqJnlg0vgXYNPwp6NuNNEUTQOeTYFNcn6tdguQPJI/WMJnjvhrkD+Bo849eXwO/sjvMbdokhRNYNPkj7xKI9rNHzhiHv4nf/Iiy2cRENPwn7xwJZc04Nnm4f+Iv8ZF0Mn8z80J/EtZKuQnx3EZ/Fn8R8Kzk2XDvReYon+5sJcrtnTL4VXAFQJK2Y71DP5erMf8YSBIPpJ/jvy/sJdSyhWOleMtexkHrmfx91K3LHXA2LeA+rEBwa2U7Qz+XuqlbOxl6bfaYX8vK3ArK7Wfw9/TNVotec1CbrRgnh3N6fP/4V80j+bZv2ctOgM/H+9fdLft2UVmUzODf8ixcw7coOb8s00x/ym/709/VP8L7gMdmfgKpZYAAAAASUVORK5CYII=">
+      <div class="room-id">SMAC-081</div>
+    </div>
+    
+    <div class="qr-card">
+      <div class="room-name">ห้องผ่าตัด XL2</div>
+      <div class="room-meta">OR 509 · ชั้น 5th</div>
+      <img class="qr-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAACXUlEQVR4nO2ZUY7bMAxEHysD+ZRvsEehb9AjFbmZfJTcgP5cQMb0g87uVzdBCzQWsIQRIJ6PjOUROaOY+Kr2H1/C8I3/K76ZmU2b7fO6z7AtEwBmZracgN+DUrikotaBKqkpKOFFUnh/Nb9ncLOFbSmBbrbbss/sM2w2nYTfM3jV/tb2tzbVRl7n4vcYv9yWCUpwCRT///f/Dp8AwbTNzJTbLBxg+0kV2+v5PYGvZgZewsGnbWH7NcFuZvMp+H1dOqp1KFLHO17ud0/ff1B4kbJz5iOAK7xXlSH6Z72ymW7GtlyC93kFbGZi3ecz8HtQCnpNE+QK73ivreMlfIT1R0G/f6byO66g42PoXw28qBW1D/ErvKiN4B+QWq9NAXiHFE8H6iD8AwUlZ27V8Qi1FbUx9K9GbVKjqgS9qki9NqAzAv8gJ2/Hi1qvrVeBU4eZX6kZjr0gsn+qMcT6Sx0HLwFVvSqDzCD5BYVzaAZJx9jKIDaEfiQ+1j/jZLik4128mt9z+bflRdUxBRgl/372/xL02qi58k2j9P8Pq4NTD/1L6uP0/5y8ZHK8b4Fh+n/qHJfa0Ysg38UI+v/BZsAENh+3pirqVbflHPwelJQzy9NI5xY44uQY/ZOiVoIcAT1lk9Ao+pcUKLwE6fxLHCnm9Pzv58+4zexvAvq2kAdbp+D3EE+3cC26lliLNOHvM/00/B7iZgvwfj92VgCr5dcz8HsOTwsBvs9MtSnWi9qJ+P2hFGk+8xSuZX4nLdwA+/fz/5cSSEdsSVMxRv8MgMwspGcj/c8Q5yf2/f/pS/Hf/nMIbkzwX50AAAAASUVORK5CYII=">
+      <div class="room-id">SMAC-082</div>
+    </div>
+    
+    <div class="qr-card">
+      <div class="room-name">ห้องผ่าตัด M6</div>
+      <div class="room-meta">OR 510 · ชั้น 5th</div>
+      <img class="qr-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAACZ0lEQVR4nO2ZQcobOxCEP6UHZtkD7wDvIoH2zcx/pNxAPkoOEOhZBtpUFhr/ySaOyXvEFkQYY6YWU5Kqq0tyE/fG9cNdGP7i/w1HCWDqkoBylXfLACDq2fwewEMSxLU1k9bEkuuGScqX4PdLvLUTe1szgOKy7Ofyzt6WF+F3byzvv2q/1Pbp4z/5dWGtP/X+/w+/bsF+XvaGi/30x9//e/gCCBYCf1u4WF3WL62WwMX+fH4P4JfWGrB+PlsG+xliTa6tte0l+N0fGiMp7+UqKBd+PH55/0QZgElF4IJQYtLx8Nn8HutfIemwHBcuyxi7MAP/KMB7eR9d2CS846oJ+i9SV1IuJcqQjipgTO3Z/B6pX7zDMYWb8jswQ/451l8J3pXgGhMpn8R/3gVPFEjdJBhZaIb1zx/CM+DdRhUQNY//DM6Ww/z7cQSYgr+kRJIl5X3UsjKkSfxfg3OMjVCGjY5ATOI/MnWp84OFjqKexP873g+2rnIBlljGDPnnA/u5hvPAmrC38mE+b/US/H6JX9akbbSNr+20ZljSNq7tdG2nV+B3fxz997uKMA0VzeL/wFGzuEbyMc3j/xnKUFIjMLjKuzLK+xz5J8PUIYowdRtaIg4JPZvfQ/nBJfWRH8q7SeMzSX4Ly7CjiqXj5hNgDv0f9w+h25llfI/pTMA/Ydw/ZzDyf8bYlFn0L8lGbPNu6riGI02y/gFhiSUQ5f2GhE2Q397xuP7by9/Wz6dyDSN9KX4/Gd/vz7VvtZ9rZ/3SasuiX5d4Or9H9S/h/dYIdJwoJ9DPzX8ybvxlyU0/r8+//f3/9Kn4N/t/I1876d9SAAAAAElFTkSuQmCC">
+      <div class="room-id">SMAC-083</div>
+    </div>
+    
+    <div class="qr-card">
+      <div class="room-name">ห้องผ่าตัด XL1</div>
+      <div class="room-meta">OR 511 · ชั้น 5th</div>
+      <img class="qr-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAACWklEQVR4nO2ZQW7jMAxFnyIBWdI36FHomw16M+Uoc4AC1LKAjD8LKV02wQwwsYBy5eAv/EOTn19UEt/FcfkWhh/833AUADnAag5XeJak8Vm8v5rfE/xdUlbtgEmqCvL4F3F+/hcgpZ2256C3dKT92Dg2aKmchN8zuAmrWC1Wx8PJ+D3Eb6XtBXJwjdkU//X9f4nf6z+A2bxZVSvV/y2lBJ6DArSd9qvAkVLaTsHv+9CMCmSp450poZIWyH/bC6QNBZ8pXVUL9LYfG6XtJ+D3IDRzTreag24VHByri8wvJGF1NizerXY8h+cF+hcFI/kdRuV3XEHHV6h/pAqeVbNqloaKKnyo6AL8g25VAfcuGO2ALcH/gikHBVeAibZj71id4+D1/B7EUH5Jd/1RlrpVoC+hPxKm+3PtVrsJHFtlfqXedql2KABeuHXIcUtpmfmVNfyzumkcZBbxbyj8XjNImmNrHMQWqB8kgefw+TN8OOr5LV7N7yn/GYxsY5pTgFX8/2Sew6d5s5H5KtVl/I9N/99t1r+kvoz+1zF5h4Xj3gKL6D9fqQYUzt2IYkvU/4WWcniBr51JMWHv+r2fg9+DGLKj8GFBMeVZPHUN/QykmsfOcPRy+GyERepf0jyzBMP5j0XuCvVfaBuQPzg2eNMBvewZyscp+D2BD7fwfpUUtywV/HOjn4bfQzylHXwu3FpSALc0ttBn4PcUflMwtqDHRrGquF1Vz8PvAd5+FdOxcby9A7T92Jy2wvnlfv/C8P9Ti+Ze6/T683X/5ePOa+xvh5FYQT/Tz/3pS/E/2bgUiE2RvowAAAAASUVORK5CYII=">
+      <div class="room-id">SMAC-084</div>
+    </div>
+    
+    <div class="qr-card">
+      <div class="room-name">Tissue Culture 1</div>
+      <div class="room-meta">5C ติดเชื้อ · ชั้น 5th</div>
+      <img class="qr-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAACSklEQVR4nO2ZQY7bQAwEa3YE+Ej9IE+hf7bIz+in+AfUcYExOgfKTk72IgGyGmDnIMDqg1sU2WxSTTw7t7enMHzj/4ajBOjpXYGFkmEaOAA+vprfJ/i7pK4Y+DABkpTeJeXx+b8BrZ0BLJatdcVt5bbC1paD8PsMvp1PeRn4bfVTXk55NH6v8Y92PiU9+Vj5WP////89LgWABfUU1/dTgmkchN8L/NJaAz9d34FH5txaa+sh+D0/qpMoGQD0dPC6fXj9QelKBx8WJaRKHxYFzcB/v9Zb6AkWA1eCzRB/SRKARU/vqubrw9TnyJ+94WIhRVf09FHiM0f8i7Yq54GqhS7N4n+AYcIE9ORevMyhP4quwCQFths5LAbMkf+KLt1TSMNimEpR+xT6KWF75B+yU7PAJPUrcGUNAlHNF3wS/Xlja8BiWuC2Vi3HsKiHOgC/F6f8Q6noKP2p1yHNEP/qv9GTEhwl9+SJafQnGeXWTJKGCXzgc+h/sm8epGFR7axmmTnin/cVRHr5z4EPGPPo/x8rIO3iafPof8W82lZ67a+gROn4/BdMC75w/uNWw342yyPw+1z/pRKmCnngPZGmmV/uhsEx/e689fOr+b3GTVKUiura7vuTckRH4PcK31prbeFyWy/txz2XYDkKv5e4l9UB2M4D+vUMDC6tnY/A7yXe2pmtlXiyvbcVuLSVnsfg9/Tso5Ziv+4jWNQ65fD1++AvLIZFze/lRSfRT9+lnrLQUVOkcgr9fHz/ugcceu0/bYr9T/v+fvql+C/qjgIcAKi39wAAAABJRU5ErkJggg==">
+      <div class="room-id">SMAC-085</div>
+    </div>
+    
+    <div class="qr-card">
+      <div class="room-name">Tissue Culture 2</div>
+      <div class="room-meta">5C ติดเชื้อ · ชั้น 5th</div>
+      <img class="qr-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAACbUlEQVR4nO2ZQW7dMAxEHyMBfyndoEehb9AjBbmZfJTegFp+QMZ0IafpKv+jBRoLKOGVZ+GRTA2HlInP4nj5FIb/+N/i3cwsd6MbQN8yAGZmtl2A34NQuKSkJrUULjUFKTxJCh9fze8Z3Gyjb0flXvfDtqNyVOiWL8LvGbwoBZSWS2M+1+L3GM99y5CCW6D499//MzwDgtwrFfWacID+nSL61/N7At/NDDyFZ5y+0V8zHGZWL8Hv89AZDUjSwAee3t8uoD99y2CVFNzNbmoZRt+OSu7X1/8Xytvom35swC241x2wSmY/6hX4PQgFSUoBuMIHPkobeApPC9QvFAwYILWZ+QNXMPAV8h+pgc+alaT5FxSe1FbwDygYpSkAHzCTZwBlEf6/nFswis4llJbUFsl/p0gSpaVgFCVplAYMVuCvmfbMPR+ljSI4F7UA//AUDEiB1EYRUz/VWGP/NaWe0iiaR4CiRfoXFD5KUzi/rWUUSW2N/JE4qy3MdjJc0vkvvprfc/1vOy1o0VkFWKX/RWrzCM9CRpk7fxaFBfiHD3z6/1HO/Jc0ltF/DZzTdsL7EVhE/19gv8Wu4BbcwintqPtRAegr9C99u1fPcNg29z8XUd5mR3MBfg/iQyph2oZ0Jk9bRD9JagD49G8KPw/CAvn/Pn8IVzCNEGXaaV9B/9/nz2DV798EjL4xB1uX4PcQn27hLaml2JOU8XtlXIbfQ9xsA46KVeimAHabU+gr8HsOHydzPyq5NMV+U7sQv8/x/nqTrHJ8ewPo21F9hfr1cf+S1KSzbVGgWEQ/A2B6NqZnY/qfJeYn9v/+9Evxn/2QAOGlPkgMAAAAAElFTkSuQmCC">
+      <div class="room-id">SMAC-086</div>
+    </div>
+    
+    <div class="qr-card">
+      <div class="room-name">ห้องผ่าตัดย่อย</div>
+      <div class="room-meta">- · ชั้น 5th</div>
+      <img class="qr-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAACSElEQVR4nO2ZQYobQQxFX6caeinDXCegudkwN5OPMgcIyMuAzM9C3SabmCEJsQsielFGi1ZXSU+/5EXcs+uXu2747/8zP0qAoSh8JGUqi5EOgNej4/uE3yWBD71fT74lI7meGJLyKeK7b0oHHwkmTFKM9DKNZOTz7/96W9W61Mv560t+X9nqX73/b/qdy9t6WTBxeX3A+3/HvwKCFcfe4SzO27elVsfE5fHxfcJ/XpYF2D7etvT18ga+JddlWU5PEd99U1uCRZkKai9kSXr6+m3+MBTNH3AlQwLGHPFTIB06woSpEYpNEb+PZCjKYigkDQkLTDVB/0UKJZLKQunSXgWAJuhfSMJiJF3FR+YHMIP+Qbk/WCjBVCYlZdPwZ6Q3eQAphvb1JPmvIUkBXoDF6CrAawr+qAX/fhC6sSh9Dn5KHF2sLLDon9Ik/FfcNH8d5VAAPgd/JCka+E2eIe1FMQf/o7ut+ghMQF++JtE/XhZSqAOGWyOeg/8N/FY7eMOzWToL/w/9o5uEKBNz8P8LsOLr5XX7WK4nVovrsmx5Hsn6JPHdNSUjOeYNXcJxFMXz7z9Kb81QpqEWotEfMgf/02nBCSO9LIbUzxz1u+vP/RajffIJMIl+0A1BQCvnvsVPkv8AQ6H06naQvh/KJPkjaWSPcKMHKcqJ9n+fP/eiLA6PzzB/vvl95Yy9bx+vN5A+VXy/sJ/m5xdqfasL27elTlnEdfWHx/fZ/Jdo/d+yE7qKnz5/Dv6kD0VLuB7HjWQG/iz//z99qP8Huf4pn0hDC6QAAAAASUVORK5CYII=">
+      <div class="room-id">SMAC-087</div>
+    </div>
+    
+    <div class="qr-card">
+      <div class="room-name">HOTLAB</div>
+      <div class="room-meta">03B13 · ชั้น 3th</div>
+      <img class="qr-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAACP0lEQVR4nO2ZQYrcQAxFX0WGXqohB6q+QY405GbVR5kDBORlQM3PQvZ0FqFnIMOMC6YwprEW/i59ff1SN/Fo3b49DMNX/P/iKABMA3pCutKHRQeg52fje0O8S4KuuC6uU2DB7YxJikPgezXe2oW1tXNnvSTXZX1KH6xtOQi+R2t5+aX1LK637/F74ZQf9f73w387c1uAlh7L+uOD3v8ecWkAi2uhm8bpuf0+gysPgu+V+LW1Bt2eLxawPkE/BbfW2vkQ+B4v1QrSBy4gXfj2+PD6iaKz6z9eQopJgE2Dv0syDQAXLoteWZgCvwILFJiGJJPwgSsn6L9IwwJFl0bds5QHFFPgL8NDuv5i/gBm8D8oqJ3HhwJc9SHpk+iPZAE+ErLoJEEH5uB/dIvNgibgw6oK6DmH/pAui25Vv4FpbEeAKfBLtf+1+figRFWT6L9GcaZks+iUAH0O/ZHShzRM40VCq4tNov+jnJsqBS7AAos+i/9JH5JUgCF9a8ST6H9JzQCgtHRss4gp+B99tz2VBUzFokn0X3fC45uLNs2j/0HS82WE5Sr+VzpmwN/xYVv9Dgu0f8gc+h8dlzSqkNOHSXXNUr+2m+dS0XtsCv5v84eyoJRzrlP8JPwHsDoF7O1gS8ok/Nks6FbIm5eYZ//73naV9NwaMfXw8Pjv8dba4j9Pz5d0lZAeC9+/133+nAu5POXK6VfLcyTjtvRPx/dW/mubfG62E6oiDs+fXX+i46NmJhbs/Dk+/vb1/+mnxv8AJOkwRmx+9nIAAAAASUVORK5CYII=">
+      <div class="room-id">SMAC-088</div>
+    </div>
+    
+    <div class="qr-card">
+      <div class="room-name">ผลิต COLD KID</div>
+      <div class="room-meta">02E16 · ชั้น 2rd</div>
+      <img class="qr-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAACZUlEQVR4nO2ZQW7kMAwES5GAOVI/yFOknwX5Gf2U/EA+BpDRe6CD3dPMYBfYWEAIH4zpg1sS1WxykrgXx8tdGH7wf8PRAMiDPMCk0bIkxbG0+d38nuDfJGW5BllSvMQqxvX5vwApdfZ+VD7rdqR+VI4KeyoX4fcMbsI8D4o58VyL32P89vGWasuD2zgvxf/9/t/jkrP3z0r+6JMGsHdM8yL8HuBbSgm4DYCyd/a3AkdKqV6C3/3QGT5BErTJKaGSFtCfvRdIlZv8SCnLC8y9H5Wy9wvwe4Sbsyd99KNyG3zWDUiVwnbUK/B7EBpE/ToLFm2aT1oeLS9Qv06pnOYnbWnSNJi0NfLffNIK3EZcgZ4H0G56Z79+/qPBBI0GbcZB0CZgvor/yVJhy4NiYu/Y++klLsLvboTmSx6cpylL0xyYi/jnLIcWq5jm0wQNW6J+fWW+hf/3aeIUIl+jf5FC7THHNMO2mRbpX6L/8mnKckln2TJJvkb+fO1/HhDLGU3SeRbfze/J/Y8H01kFWKX/RX+kTVwBTNNc8jX8j/Tb+du5kPhxDf2XvizcOYqLK7CM/ssnTaMBkUKx8zHLujz/F/YOFPMsnwAUE/auj34Nfg/ilMqwQDRM+UweX0Q/yXIAWvg3jRYHsUj+K66wBnkQzj9HFVsj/1NKqcBROV4FzL0D5Sr8HuLhFjzLNbYsFdpnZV6G30M8pQ4tpbcYO2sAW4op9BX4PYVvGlt07kelmGtsN/l1+D3A97f0qlQ5Xt8B9n7Utsj8oX3Nr1w625aQozX0cwBEz0J4trATa8xP0s//p9+K/wLBlga3Acd8PAAAAABJRU5ErkJggg==">
+      <div class="room-id">SMAC-089</div>
+    </div>
+    
+    <div class="qr-card">
+      <div class="room-name">ควบคุม</div>
+      <div class="room-meta">02E15 · ชั้น 2rd</div>
+      <img class="qr-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAACZElEQVR4nO2ZQYrjMBBFn1qGLGWYA/RRyjcLfTP5KH2AhvIyIPNnUUrPbCYJ09CxoAsTiP7CX1L98i8piVuxv9yE4Qf/Go4cIDvZkZvcsiTFtlh7Nr8H+JukrCqHIjlycszCj8//BUhpYVv21ypf95l42NJ0EH6P4KXreCqVeL73/V/G19P7kmayc/Iuim99/3/i1/x3a1j+o4WB8n9NKQEnB5i2he08wZ5Smg/B73aoR22YpIY1egmVdPj1J1KFUqXaIEtgcmtFeYj8KXVPSwO2JTuXeQXSzMS6z0fgdyfktKKsSpHcGtZKDS2PsP69VMoJCWSpYXK6HJ7N7wH9VjBKzaqfyS+3qKJD8G/XXWgQydOAMgp/yS17F0KfQmzHGPxr/Lai3LWsVirQBvDPL0BWTTMTUCqsl5lpOxNF6Qj8bobcslvvYlRbEVE/VcfoX6Qom/EJCAlQNIh/C/9Zo2EMI5rdWlEMDsBfahhY/+sWjrrvxbP5PVY/uwulCKxBt6Bj5E+kDXIolRIrXzVO/W9X8xyeObqwNkb97/0j3TlcR9wog/Qvqn8bNkqNle92+tn87uPbAkyl7mmJoamI8qb35Xve/zUcSa13LoBRlHvy1DHqp5NVswMW/u06FwbJf/VPgFt2wvln713M4flPbDOQP2yfab+0Q5uWDNPHIfg9gIdbqCfV7GuWJuwy0w7D7y6e0gJc0jmOneXAmuIU+gj8HsJXWEPF+8xUqnw9DdC/XPHtPBWlmf31DWBb9tnYlsPw+2d83r8Q/l+SW9zCjFE/HSB/uiCsEf5niPOT9HN/+lT8NyGCJTnpnJisAAAAAElFTkSuQmCC">
+      <div class="room-id">SMAC-090</div>
+    </div>
+    
+    <div class="qr-card">
+      <div class="room-name">HOTLAB</div>
+      <div class="room-meta">02E22 · ชั้น 2rd</div>
+      <img class="qr-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAACQklEQVR4nO2ZQW7cQAwEa8wF9jj6QZ5C/czIz2af4h9QxwAUOgfOAjnZRgLEGsC8LfqwLaqnyR418V6dL+/C8I3/G44CwMKB7ENBdiUOgOdX8/sEf5dkGgrPLvqQpHCTFNfn/wK0ttePezwsODfODY52uwi/z+DH3n78zOP13Pwej3tcjd/HeB77DSz4tfFr+/////e4NMBvfSScbb+/vd4DuvIi/D7AH601wN5eq/9VZ2ttuwS/d+tGF8DxMDg32DA4N6+5dvn5hcIVDp7wh5GOgi7vnyhIkEbiFlhAH4kroGsB/lJ2WWAaFm6q4evZZVqBf2DPR5BGPUWW+azR/yENukrzAHj2YdIa+49EH7X5ABY8Dy9aQj8aFl5rG12mkTh9JKyhfw2TyjmzK/vIrnJUW8I/NaVu4fm0HdOgj2XOb3ipaGqJOc7W4B+AT7fpmubZlfga53fKZkgjy3/wMp81+l9qhzKceh0J9LGM/8yee3bVOgG+jH40TIMuk+hD4cCcZYvwL7UrXDH1n5Cr+P/zqNbyOc2zr+P/4eB6jrC6vwKve6EF+Gt23mLyB6r5q/BPyD5sHuQZxKRl8ksFLoU/U0C9BV9D/1XTgjCNKf419P/C0VprNzi3x/lDMPPL7Sr8PsS9Ihj47dgT7G0Hkkdr+xX4fYi3tnPsdfnM8do24NE2LK7B792aUeu5/zMj2KCPReZv8a/8OCq/1y66iH/6tPq5Qo8KMtNOv5rf5/IXFs+Gg9X9Z1/i/qd9fz/9Uvw3GRUYxgOISC8AAAAASUVORK5CYII=">
+      <div class="room-id">SMAC-091</div>
+    </div>
+    
+    <div class="qr-card">
+      <div class="room-name">ห้องผ่าตัดฉุกเฉิน (x-Ray)</div>
+      <div class="room-meta">- · ชั้น 1st</div>
+      <img class="qr-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAACc0lEQVR4nO2ZwW3sMAxEnyIBe6Q7SCl0BynpYzuTS0kH1DGAjPkHeYN/2l38AIkFhPDFmoNH8ogaUknci/3lLgy/+FfxllJKpaV92QrQ1gJASiml9QT8HuIuCasAbYWtt1TamiXFKfjdD4WD50CBVDt0GCM5vP80v2dx0/5agWKV8Xzv97+OX97XtJCDS6D4/u//H14AQWlvH4X8vggHaG+YaD/P7wl8SykBl3Dw0lbanwJ7Smk5Bb/7oSNqxyV1vOP5Nnr6/YvCs4TVrNohS+AK76Y58o9daauCfSEHH8sGpIXCti9n4PcgFGACcrjCO96tdjyHz7D+R6q8nVyepY4rOLbDT/N7Yv9W8KyK1U/xKzyraor1V+23v9BhiKcDNgX/FyCHl2GETLQVu2I1B+Uk/O7GoC1VTDnopix1q0Dn/OvPYZ5tnF+1W+0mGJM6//59oaXe1g45NgC8sI3XGeoXJI1Un1UxdVMHTFmaYf+i8GF++Gcu3STVGfTD8Gyj4GJMJ0ZFqW4z8A+X6ngwgX8exJPoBw39B1jFxspXqc7hf6T+6X/s0P8YnCP/B33kf6v9GPHboTaD/jU070AOxw4jik2h/xda6re2yVj/YsKuel/Pwe9BSOqmblIwbEO+OaJJ8ucoARgpqA/ZDGgS/UtSoCAHw/mPWnIW/aeUCp4W318F9LYyGlun4PcQP/rPWVfFlqWCfyyji3sKfg/xlFbYPhb2BVpSAFsar2fg9xye39dLAL4vFKuK7aJ6In738fYnvWpf2F+vAG3dF6fNUL+ES8qqWVU6yhYd1xkz5M+A0XyTGJ6N4X+m6J+k3/vTH8X/Asdn/HgJcBW4AAAAAElFTkSuQmCC">
+      <div class="room-id">SMAC-092</div>
+    </div>
+    
+    <div class="qr-card">
+      <div class="room-name">AIRLOCK</div>
+      <div class="room-meta">- · ชั้น B1</div>
+      <img class="qr-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAACbklEQVR4nO2ZTYrcMBCFP40Es5QhByrfIEcKc6TcQD5KH2CgvGyQeVmUQsgi0yaBtAVTeNH4LfpVqX5eyUl8ZMfLhzB84v+GIwfIDrVlSW5ZkuJYrD+b3wn+JimrdchucuTk8MKvz/8FSGllX4Fe346FeNhTuQi/M3hVVjsWSm3Ecy1+D/Gt7GuB7Lz6KIr/+v9/iRdAUPZvx0K+LcIA9q9UsT+f3wl8SykB2Q2s7Cv7twJHSmm5BL+PTT+tY1kCix/j5bP5nemfWaI2OR3CBbn1qjxF/6xv7Em3Ubz3ZQPSQmE7livwe2ByelV2qJJbx3ptHctuM8R/tMoOUovM75icjs2R/4N2C/0TyS+3rDaDfoj8aXID6xDJ04E6DX+5ZSd6znChtqw2Q/4XsFQdWqrf8y316qVzwJHoxZ7O78z8yg4MCddr61Vg1Cnm1wt7ui9RxVsHsMLWIfuW0noBfg9MUnajitqoihKgapL9JfavJjdqC1+yW6+S2gz5gyQwQjaHO26Sxlk8m985/dki2lSNKcAs+28EnOxjkFEj8k1z9H9C+UsNhmbObpLiFCbg7yY3oP9eApP0/9E/Q0JkN2qLyA85/Wx+J+dXAaADUKqob7qt1+D3wMai66MEqGOcSW2O/ulktUie7PSxhUGU9rP5nY7/UNGh/KMiZsj/wr4A+Z0E/YsO6GXNUN4vwe8EPtRCll59y1LB7suo5Svwe4intMJ2T2tcO8uBLcUt9BX4ncNLfZMDFrfQ8u1V7UL8/mCxuYdsoLbY3wkJN0H9/vr+MvR/zAJHPkn/dIDYWQjNho11ZoL4p8/vp0/FfwCNihEX/Iii1AAAAABJRU5ErkJggg==">
+      <div class="room-id">SMAC-093</div>
+    </div>
+    
+    <div class="qr-card">
+      <div class="room-name">เปลี่ยนเสื้อ/ควบคุม 2</div>
+      <div class="room-meta">- · ชั้น B1</div>
+      <img class="qr-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAACb0lEQVR4nO2ZQa7bSAxEX7sFeEndYI5C32yQm7WOkhtQSwM0ahbUN2ZlfyRArAZCaOOuhctsslSkm3gVj8tLGP7iv4ejAOgBNhJXeJekuhbPT/P7Bu6SsJFwDWDLvS37rUuKU/B7HQoH74GCtJGQUCc9psg/ACZs9GCxQT3n4vcW35b91lZ6cI2jKf7o9/8ijsIl9fBn83aNo4vnqJ+ttQZcgwXYb+z/LvBora2n4Pc6dMQoIUo8OSRU0unzT5UKph4kdAlc4WmaQ39s3FtLNqAH93UD2srC9ljPwO9NKOgSNjApPPG0kXgPnyH/h1Tm8XiXEleQ1Q6f5veN/h3gXQMbz+JXeKnoBPyD/P8t2Eg8AZuC/wW8SwuuYDGx37Afh5c4B7/XUf5NUtroQZq6lDaAnMA/oyjzL6BrpI00gWNTvL8u4PfVFVuPOvGFLaHH1trtDPxeR5m3yj+mNCVgmsS/lX8YifP1W3p4mqQxQ/1Qnq2HHx/Dy1Efd/Fpft/yn0FlGxP480U8R/1oSKMfKjSwynwdTsG/2B6aWfUvKefQ/wuUYd4A9vZYtwT222LqGmfg9zqkmly8CoZjheKHnf40v/f43u6rLzbaWpsfFhP2Qz9v5+D3Jkp2niNwtQAmacyhn0HXAGrnlscUBtXan+b33f1DeBm5cv49jinm9Pwv7K21tsBj5fGPgNxvwHIWfm/xY/98lXpsNcvcv3r5DPze4q3dgEdr9xX2pgC2tjLD/uSJb9K4BuCPlcWGYrtO8f469v9eK/Sa3ykLN0H/fu2fNbAhHWOLAsUk+hkANbNQng1X+CT7k/b3/9OP4v8BVK8GDTxS88IAAAAASUVORK5CYII=">
+      <div class="room-id">SMAC-094</div>
+    </div>
+    
+    <div class="qr-card">
+      <div class="room-name">PREPARATION</div>
+      <div class="room-meta">- · ชั้น B1</div>
+      <img class="qr-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAACSklEQVR4nO2ZzW3jMBCFP4YCfKQ6SCkjYAtISUE6o0txB6OjgRHeHkbK3uxgF9iIQHix5XfwEzH85odFPFrby0MZfvR/05EDVLeqLnU50RQYABbf7e8L/k1SVY8mudG6JLlVSX5+/y9AKUs+lNeP6mwz2wxrmU7i79Ga9s91qXHV+rbNPsX1l7+dxN/X9XtZJqjOfeY+/////3td6mBT68C9LJfb+8WhKU7i74l+LaUA9fYOXHwXtlLKfAp/D9dEE8B61co2w0yFbbbMa6fPX8hNbkCSs6rLLVpP6fT8zPxleQSqUx1aD0wOTQP4l6oEVPXqVpXJ16KpagT/TpUk0brU8y0i4TPG/qdtSf34zaL1Ko1S/9B6NNE6UJ3j8KJx4ocmSdFU1QOj9YBB4n+vnKsUTdGOQhSrg/CzugG584mdqk7ro5xfkvaY1KsbyU8G4Y/nEVbGzw7PpsAGOb+W+y/1SP7sjxpj/6WqXp0ETgZSAK2PwZ/DvNzioCjYOPHzh/+0/lmLMgr/pQz+LD4z/gNiFP5L0XrCU9IOzzYO/51gn1nJLedX5PdB4gd2/lfPREZu/jj+CQCybAis+t7XnN7/C2sJ7OImt222gAkCSlm2+Qz+nul7zQztQ7dyzE9MjvwM/p7paymlTFy3mfIq2PuX6Sz+nuqWmQuIdQmotwUIrqUsZ/D3eB2tCtr5Y0c5zRj5K/2r50Fgb8E6rQ/lP68wevbvWYuOwM/P+xcdtnsOr7KpGcE/kGNDVSky7FunDTH/KT/3p9+q/wZx7gykO7PToQAAAABJRU5ErkJggg==">
+      <div class="room-id">SMAC-095</div>
+    </div>
+    
+    <div class="qr-card">
+      <div class="room-name">ผสมยา (เตรียมยา 1)</div>
+      <div class="room-meta">10R · ชั้น B1</div>
+      <img class="qr-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAACQ0lEQVR4nO2ZQW7kMAwES0sDc5R/kKdwfjbIzzRPyQ/o4wAyeg+Us7eZYBfYWEB0MtAHt+RWs0kX8Wztv57C8IP/G44CwMIBCxT0qo4D4P27+X0Bd0nUd0mPN5W3ZoEFJilOwe8lXsoV2Mt14W7BvrKvsJXlJPy+gm/Xpb737bavfon7Jc7G7zXet+slsOCx8lj///v/HpcaOFVwf5Tr5eN2CajqJ+H3Ar+XUoDLxxX8Uzl7KWU9Bb+na6EKYKNvPBb6gsG+eta109cvFK7w8SyZmsJ7bQmd3v9RuAUdOp7OT20dV0DVBPwlk6jN1CzclMXXe5VpBv6BSb2K2qSxi57mM8f5N1OjKjUPgPfaTJoh/yAJ6LWlEVlwXF40hX6G/iW1XmVqHae2DnPoX83CpaZDRb1K4eA2i38e/tMP2zE1apvk/krBp3gsnPRPJvGfAPITqFcN86zq+Bz3Nxxcagp6+g+e5jPH+UtSywgxesYhnjaN/ygDj/cqZS3GJ9KPBQzmbWTR2pjH/1NCuZHU/xFHZ/B/qQP4KAQjfM7j/+FAP8wz51e5nTn0L42adfAH8vDn4Z/mmUG6ZSOWuW4C/nFcVfzoAvIr+Az6/8XIzJje9VGO+YkrmGP+uZVSygJlpbwdvQwsZ+H3YqXPmNqwHbWcqIwg8d38voKXcmW75fCf7VZW4F5WLM7B7+karZZax+1PC9aobY76O/gP5Wf/nll0Ev/0YfWMKpDDK8UU/vn5/+s4cLCcf9Yp5j/l5//pt+K/AYmaCy5uy3wuAAAAAElFTkSuQmCC">
+      <div class="room-id">SMAC-096</div>
+    </div>
+    
+    <div class="qr-card">
+      <div class="room-name">ผสมยา ANTIBIOTIC (เตรียมยา 2)</div>
+      <div class="room-meta">11R · ชั้น B1</div>
+      <img class="qr-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAACO0lEQVR4nO2ZUYrbQBBEn3YE+mxDDtS+2eKbjY+yB1hofy60qHy05A2BOCYJsQe2EUJSf6g0U1NT3ZrErVhfbqbhK/93eRQATT3xhDSl9RYOgOej8d2Rd0ngLc6LtLwdW7AeaJLiKfDdDoWDtwATuNRbeJpa0OL5x3++XuU8ifP6LT5mlvxf7/+XeV+n1/kyYeJyfMD7/yQ/A4IZZjvBWZyX9ylnx8Tl8fju1Z/wnw5gBP1BFQEmTCWh2PZ4APzhQJMKNriCJm0PH43vHv4krnCpJ9sslIRiQ+CvAe9Sb+qSmoR1TDkG/3sLFJ7Wt1kwlfxrgP0LSVhvQZp+YH4HxtCfQOqlP3WuD0kbRH+k3fyQRScJHBiD//viBU/Aetu0yHMM/UHhTVL4VYu2EmAI/OrsKprWsf1Wg+i/CrNX/aXwFp4APob+SFhP6/ApobWLDaL/Pa1jUnia0gRU8TWI//G0LvVaxQnXjXgE/X/BTkswHVgPrNNxCW91Ox3X6fgE+H4TpZ/Fouo5bF56FP1XGeb9Qh1oGkf/g9ydw7bnWt8XxRD4vakXZ1p56fISRaFH47urfjRp9wy1CuoYxL95TUFWLb91HgDG4P/ef9Bes9RZwSD8B2jqCt/8f81IDOJ/wquEaUFab9q8xDjjv/WfFZ54GTkAfIT+8zXvs51mOy1vx6uQPhW+X8Rn//xjIufXvLC8T3mIpK+zPxzfvfzfqgBtthNqFT89fz77zzt+tWDnz/Pjn77+nz40/x1oRzerzmUtVQAAAABJRU5ErkJggg==">
+      <div class="room-id">SMAC-097</div>
+    </div>
+    </div>
+</body>
+</html>
